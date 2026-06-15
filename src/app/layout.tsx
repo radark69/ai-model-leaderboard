@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s \u2014 AI Model Tier List",
   },
   description:
-    "Community-ranked AI model tier lists for coding, image generation, reasoning, writing & general. Based on Arena AI ELO scores from blind user votes, updated weekly.",
+    "AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare top AI models by community preference.",
   openGraph: {
     type: "website",
     siteName: "AI Model Tier List",
