@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getModelBySlug, getModels } from "@/lib/models"
+import { CATEGORIES } from "@/lib/types"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -31,10 +32,20 @@ function formatContext(n: number) {
   return n.toLocaleString()
 }
 
+const TIER_COLORS: Record<string, string> = {
+  S: "bg-indigo-600",
+  A: "bg-blue-600",
+  B: "bg-emerald-600",
+  C: "bg-yellow-600",
+  D: "bg-red-600",
+}
+
 export default async function ModelDetail({ params }: Props) {
   const { slug } = await params
   const model = getModelBySlug(slug)
   if (!model) notFound()
+
+  const rankedTiers = CATEGORIES.filter((c) => model.tiers[c.id])
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
@@ -42,7 +53,7 @@ export default async function ModelDetail({ params }: Props) {
         href="/"
         className="text-sm text-zinc-500 hover:text-zinc-300 mb-6 inline-block transition-colors"
       >
-        &larr; Back to leaderboard
+        &larr; Back
       </Link>
 
       <div className="bg-[#18181b] rounded-lg border border-zinc-800 p-6 md:p-8">
@@ -50,6 +61,23 @@ export default async function ModelDetail({ params }: Props) {
           {model.name}
         </h1>
         <p className="text-zinc-400 text-sm mb-6">{model.provider}</p>
+
+        {rankedTiers.length > 0 && (
+          <div className="flex flex-wrap gap-2 mb-6">
+            {rankedTiers.map((c) => (
+              <Link
+                key={c.id}
+                href={`/tier/${c.id}`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${
+                  TIER_COLORS[model.tiers[c.id]?.tier ?? ""] ??
+                  "bg-zinc-700 text-zinc-300"
+                } text-white`}
+              >
+                {c.label}: {model.tiers[c.id]?.tier}
+              </Link>
+            ))}
+          </div>
+        )}
 
         <div className="grid grid-cols-2 gap-y-4 gap-x-8 text-sm mb-6">
           <div>

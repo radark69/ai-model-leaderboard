@@ -2,7 +2,8 @@
 
 import { useState, useMemo } from "react"
 import Link from "next/link"
-import type { Model } from "@/lib/models"
+import type { Model } from "@/lib/types"
+import { CATEGORIES } from "@/lib/types"
 
 export default function CompareForm({ models }: { models: Model[] }) {
   const [slugA, setSlugA] = useState("")
@@ -11,81 +12,23 @@ export default function CompareForm({ models }: { models: Model[] }) {
   const a = useMemo(() => models.find((m) => m.slug === slugA), [models, slugA])
   const b = useMemo(() => models.find((m) => m.slug === slugB), [models, slugB])
 
-  function formatPrice(n: number) {
-    if (n === 0) return "\u2014"
-    if (n < 0.01) return `$${n.toFixed(4)}`
-    return `$${n.toFixed(2)}`
-  }
-
-  function formatContext(n: number) {
-    if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`
-    if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K`
-    return n.toLocaleString()
-  }
-
-  function badge(val: string) {
-    if (val === "open")
-      return (
-        <span className="px-2 py-0.5 rounded text-xs font-medium bg-green-900/50 text-green-400">
-          open
-        </span>
-      )
-    if (val === "closed")
-      return (
-        <span className="px-2 py-0.5 rounded text-xs font-medium bg-red-900/50 text-red-400">
-          closed
-        </span>
-      )
-    return (
-      <span className="px-2 py-0.5 rounded text-xs font-medium bg-zinc-800 text-zinc-400">
-        unknown
-      </span>
-    )
-  }
-
-  function Row({
-    label,
-    valA,
-    valB,
-    better,
-    format,
-  }: {
-    label: string
-    valA: string | number
-    valB: string | number
-    better?: "lower" | "higher"
-    format?: (v: number) => string
-  }) {
-    const na = typeof valA === "number"
-    const nb = typeof valB === "number"
-    let aClass = ""
-    let bClass = ""
-    if (better && na && nb && valA !== valB) {
-      if (better === "lower") {
-        aClass = valA < valB ? "text-green-400" : "text-red-400"
-        bClass = valB < valA ? "text-green-400" : "text-red-400"
-      } else {
-        aClass = valA > valB ? "text-green-400" : "text-red-400"
-        bClass = valB > valA ? "text-green-400" : "text-red-400"
-      }
-    }
-    const displayA = na ? (format ? format(valA) : String(valA)) : valA
-    const displayB = nb ? (format ? format(valB) : String(valB)) : valB
-    return (
-      <tr className="border-b border-zinc-800/50">
-        <td className="py-3 pr-4 text-sm text-zinc-500 w-32">{label}</td>
-        <td className={`py-3 px-4 text-sm text-right ${aClass || "text-zinc-300"}`}>
-          {displayA}
-        </td>
-        <td className={`py-3 px-4 text-sm text-right ${bClass || "text-zinc-300"}`}>
-          {displayB}
-        </td>
-      </tr>
-    )
+  const TIER_COLORS: Record<string, string> = {
+    S: "bg-indigo-600",
+    A: "bg-blue-600",
+    B: "bg-emerald-600",
+    C: "bg-yellow-600",
+    D: "bg-red-600",
   }
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
+      <Link
+        href="/"
+        className="text-sm text-zinc-500 hover:text-zinc-300 mb-6 inline-block transition-colors"
+      >
+        &larr; Back
+      </Link>
+
       <h1 className="text-3xl font-bold text-white mb-2">Compare Models</h1>
       <p className="text-zinc-400 mb-8">
         Select two models to compare side by side.
@@ -130,7 +73,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
 
       {a && b && (
         <div>
-          <div className="grid grid-cols-[1fr_1fr_1fr] gap-4 mb-4">
+          <div className="grid grid-cols-[1fr_1fr_1fr] gap-4 mb-6">
             <div />
             <div className="bg-[#18181b] rounded-lg border border-zinc-800 p-4 text-center">
               <Link
@@ -153,15 +96,70 @@ export default function CompareForm({ models }: { models: Model[] }) {
           </div>
 
           <table className="w-full">
-            <tbody>
-              <Row label="Context" valA={a.context_window} valB={b.context_window} better="higher" format={formatContext} />
-              <Row label="Input $/M" valA={a.input_price} valB={b.input_price} better="lower" format={formatPrice} />
-              <Row label="Output $/M" valA={a.output_price} valB={b.output_price} better="lower" format={formatPrice} />
-              <tr className="border-b border-zinc-800/50">
-                <td className="py-3 pr-4 text-sm text-zinc-500">License</td>
-                <td className="py-3 px-4 text-sm text-right">{badge(a.license)}</td>
-                <td className="py-3 px-4 text-sm text-right">{badge(b.license)}</td>
+            <thead>
+              <tr className="border-b border-zinc-800 text-left">
+                <th className="py-3 pr-4 text-sm font-medium text-zinc-500 w-32">
+                  Category
+                </th>
+                <th className="py-3 px-4 text-sm font-medium text-zinc-500 text-right">
+                  {a.name}
+                </th>
+                <th className="py-3 px-4 text-sm font-medium text-zinc-500 text-right">
+                  {b.name}
+                </th>
               </tr>
+            </thead>
+            <tbody>
+              {CATEGORIES.map((cat) => {
+                const infoA = a.tiers[cat.id]
+                const infoB = b.tiers[cat.id]
+                return (
+                  <tr
+                    key={cat.id}
+                    className="border-b border-zinc-800/50 hover:bg-zinc-800/10 transition-colors"
+                  >
+                    <td className="py-3 pr-4 text-sm text-zinc-500">
+                      <Link
+                        href={`/tier/${cat.id}`}
+                        className="hover:text-zinc-300"
+                      >
+                        {cat.label}
+                      </Link>
+                    </td>
+                    <td className="py-3 px-4 text-right">
+                      {infoA ? (
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold text-white ${
+                            TIER_COLORS[infoA.tier] ?? "bg-zinc-700"
+                          }`}
+                        >
+                          {infoA.tier} ({infoA.score} ELO)
+                        </span>
+                      ) : (
+                        <span className="text-xs text-zinc-600">
+                          &mdash;
+                        </span>
+                      )}
+                    </td>
+                    <td className="py-3 px-4 text-right">
+                      {infoB ? (
+                        <span
+                          className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold text-white ${
+                            TIER_COLORS[infoB.tier] ?? "bg-zinc-700"
+                          }`}
+                        >
+                          {infoB.tier} ({infoB.score} ELO)
+                        </span>
+                      ) : (
+                        <span className="text-xs text-zinc-600">
+                          &mdash;
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                )
+              })}
+
               <tr>
                 <td className="py-3 pr-4 text-sm text-zinc-500">Use</td>
                 <td className="py-3 px-4 text-right">
@@ -188,7 +186,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
 
       {!a && !b && (
         <p className="text-zinc-600 text-center py-12">
-          Select two models above to compare them.
+          Select two models above to compare their tier rankings.
         </p>
       )}
     </div>

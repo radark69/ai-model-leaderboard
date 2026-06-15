@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { getModels } from "@/lib/models"
+import { CATEGORIES } from "@/lib/types"
 
 export const dynamic = "force-static"
 
@@ -15,6 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
+  const tierUrls = CATEGORIES.map((c) => ({
+    url: `${BASE}/tier/${c.id}`,
+    lastModified: new Date(),
+    changeFrequency: "daily" as const,
+    priority: 0.9,
+  }))
+
   return [
     {
       url: BASE,
@@ -22,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 1,
     },
+    ...tierUrls,
     {
       url: `${BASE}/compare`,
       lastModified: new Date(),

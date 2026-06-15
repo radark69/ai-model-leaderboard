@@ -1,7 +1,7 @@
-import { getModels } from "@/lib/models"
-import LeaderboardTable from "@/components/LeaderboardTable"
+import { getCategoryStats } from "@/lib/models"
+import HomeCards from "@/components/HomeCards"
 
 export default function Home() {
-  const models = getModels()
-  return <LeaderboardTable models={models} />
+  const stats = getCategoryStats()
+  return <HomeCards stats={stats} />
 }
