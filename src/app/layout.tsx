@@ -5,10 +5,23 @@ import AdBanner from "@/components/AdBanner"
 
 const inter = Inter({ subsets: ["latin"] })
 
+const BASE = "https://ai-model-leaderboard.vercel.app"
+
 export const metadata: Metadata = {
-  title: "AI Model Tier List \u2014 Arena Rankings by Category",
+  metadataBase: new URL(BASE),
+  title: {
+    default: "AI Model Tier List \u2014 Arena Rankings by Category",
+    template: "%s \u2014 AI Model Tier List",
+  },
   description:
-    "Community-ranked AI model tier lists for coding, image generation, reasoning, writing & general. Based on Arena AI ELO scores, updated weekly.",
+    "Community-ranked AI model tier lists for coding, image generation, reasoning, writing & general. Based on Arena AI ELO scores from blind user votes, updated weekly.",
+  openGraph: {
+    type: "website",
+    siteName: "AI Model Tier List",
+    images: [{ url: "/og-image.svg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 }
 
 export default function RootLayout({

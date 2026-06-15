@@ -16,9 +16,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const model = getModelBySlug(slug)
   if (!model) return {}
+
+  const ranked = CATEGORIES.filter((c) => model.tiers[c.id])
+  const tierStr = ranked.length
+    ? `Rankings: ${ranked.map((c) => `${c.label} Tier ${model.tiers[c.id]?.tier}`).join(", ")}.`
+    : ""
+
   return {
-    title: `${model.name} \u2014 AI Model Leaderboard`,
-    description: `${model.name} by ${model.provider}. Context: ${model.context_window.toLocaleString()} tokens. Input: $${model.input_price}/M tokens. Output: $${model.output_price}/M tokens. License: ${model.license}.`,
+    title: `${model.name}`,
+    description: `${model.name} by ${model.provider}. ${tierStr} Context: ${model.context_window.toLocaleString()} tokens. Input: $${model.input_price}/M, Output: $${model.output_price}/M. License: ${model.license}.`,
+    openGraph: {
+      title: `${model.name} \u2014 AI Model Tier List`,
+      description: `${model.name} by ${model.provider}. ${tierStr}`,
+    },
   }
 }
 
@@ -36,7 +46,7 @@ const TIER_COLORS: Record<string, string> = {
   S: "bg-indigo-600",
   A: "bg-blue-600",
   B: "bg-emerald-600",
-  C: "bg-yellow-600",
+  C: "bg-amber-600",
   D: "bg-red-600",
 }
 
@@ -68,10 +78,9 @@ export default async function ModelDetail({ params }: Props) {
               <Link
                 key={c.id}
                 href={`/tier/${c.id}`}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${
-                  TIER_COLORS[model.tiers[c.id]?.tier ?? ""] ??
-                  "bg-zinc-700 text-zinc-300"
-                } text-white`}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-white ${
+                  TIER_COLORS[model.tiers[c.id]?.tier ?? ""] ?? "bg-zinc-700"
+                }`}
               >
                 {c.label}: {model.tiers[c.id]?.tier}
               </Link>
