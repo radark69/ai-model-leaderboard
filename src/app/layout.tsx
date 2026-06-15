@@ -5,7 +5,7 @@ import AdBanner from "@/components/AdBanner"
 
 const inter = Inter({ subsets: ["latin"] })
 
-const BASE = "https://ai-model-leaderboard.vercel.app"
+const BASE = "https://bestrankingai.com"
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),

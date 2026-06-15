@@ -4,7 +4,7 @@ import { CATEGORIES } from "@/lib/types"
 
 export const dynamic = "force-static"
 
-const BASE = "https://ai-model-leaderboard.vercel.app"
+const BASE = "https://bestrankingai.com"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const models = getModels()
