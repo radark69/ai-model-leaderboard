@@ -60,6 +60,16 @@ export default async function TierPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <section className="max-w-5xl mx-auto px-4 pt-4 pb-2">
+        <p className="text-zinc-400 text-sm leading-relaxed">
+          Compare the best {cat.label.toLowerCase()} AI models ranked by community ELO scores.
+          Our {cat.label.toLowerCase()} AI model tier list ranks top models from
+          {leaderboard.length > 0 ? ` ${leaderboard[0].model.provider}` : ""} and other
+          leading AI labs. Find the top-rated {cat.label.toLowerCase()} AI for your workflow
+          and see how models compare across S, A, B, C, and D tiers based on Arena AI blind
+          user votes. Data updated weekly.
+        </p>
+      </section>
       <TierList models={leaderboard} categoryLabel={cat.label} />
     </>
   )

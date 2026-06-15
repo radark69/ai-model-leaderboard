@@ -57,7 +57,37 @@ export default async function ModelDetail({ params }: Props) {
 
   const rankedTiers = CATEGORIES.filter((c) => model.tiers[c.id])
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: model.name,
+    applicationCategory: "AI",
+    operatingSystem: "Web",
+    description: `${model.name} by ${model.provider}. ${rankedTiers.length ? `Tier rankings: ${rankedTiers.map(c => `${c.label}: ${model.tiers[c.id]?.tier} (ELO ${model.tiers[c.id]?.score})`).join(", ")}.` : ""} Context: ${model.context_window.toLocaleString()} tokens. License: ${model.license}.`,
+    offers: {
+      "@type": "Offer",
+      price: model.input_price + model.output_price > 0 ? Math.min(model.input_price, model.output_price) : 0,
+      priceCurrency: "USD",
+      description: `Input: $${model.input_price}/M tokens, Output: $${model.output_price}/M tokens`,
+    },
+    ...(rankedTiers.length > 0 && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: Math.max(...rankedTiers.map(c => model.tiers[c.id]?.score ?? 0)).toString(),
+        bestRating: "2000",
+        worstRating: "0",
+        ratingCount: "1",
+        name: "Arena AI ELO Score",
+      },
+    }),
+  }
+
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     <div className="max-w-3xl mx-auto px-4 py-8">
       <Link
         href="/"
@@ -153,5 +183,6 @@ export default async function ModelDetail({ params }: Props) {
         </a>
       </div>
     </div>
+    </>
   )
 }

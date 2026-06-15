@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/generate-og-image.mjs && next build",
     "start": "next start",
     "fetch-models": "node scripts/fetch-models.mjs"
   },

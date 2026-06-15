@@ -19,9 +19,9 @@ export default function HomeCards({ stats }: { stats: CategoryCard[] }) {
   return (
     <div className="max-w-5xl mx-auto px-4 py-12">
       <div className="mb-10">
-        <h1 className="text-3xl md:text-4xl font-bold text-white mb-3">
-          AI Model Tier List
-        </h1>
+        <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+          Browse by Category
+        </h2>
         <p className="text-zinc-400 text-sm md:text-base">
           Community-ranked AI models by category. Based on Arena AI ELO scores,
           updated weekly.
@@ -33,7 +33,7 @@ export default function HomeCards({ stats }: { stats: CategoryCard[] }) {
           <Link
             key={cat.id}
             href={`/tier/${cat.id}`}
-            className="bg-[#18181b] border border-zinc-800 rounded-xl p-5 hover:border-zinc-700 transition-colors group"
+            className="bg-[#18181b] border border-zinc-800 rounded-xl p-6 hover:border-zinc-700 transition-colors group"
           >
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors">
