@@ -117,28 +117,28 @@ export default function TierList({
                   {items.length} model{items.length > 1 ? "s" : ""}
                 </div>
               </div>
-              <div className="p-2 space-y-1.5 bg-[#18181b]">
+              <div className="p-3 space-y-2 bg-[#18181b]">
                 {items.map(({ model, info }) => (
                   <div
                     key={model.slug}
-                    className="bg-zinc-800/50 rounded-lg p-2.5 hover:bg-zinc-800 transition-colors"
+                    className="bg-zinc-800/50 rounded-lg p-3 hover:bg-zinc-800 transition-colors"
                   >
                     <Link
                       href={`/models/${model.slug}`}
-                      className="text-sm text-white hover:text-indigo-400 transition-colors font-medium truncate block"
+                      className="text-xs text-white hover:text-indigo-400 transition-colors font-medium leading-snug block"
                     >
                       {model.name}
                     </Link>
-                    <div className="text-[10px] text-zinc-500 mt-0.5 truncate">
+                    <div className="text-[10px] text-zinc-500 mt-1 leading-tight">
                       {model.provider}
                     </div>
-                    <div className="flex items-center justify-between mt-1.5">
+                    <div className="flex items-center justify-between mt-2">
                       <span className="text-[10px] text-zinc-400">
-                        {info.score} ELO
+                        {info.score}
                       </span>
                       <a
                         href={`/go/${model.slug}`}
-                        className="text-[10px] bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-1 rounded transition-colors"
+                        className="text-[10px] bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-0.5 rounded transition-colors"
                       >
                         Use &rarr;
                       </a>
@@ -185,7 +185,7 @@ export default function TierList({
                     <div className="min-w-0">
                       <Link
                         href={`/models/${model.slug}`}
-                        className="text-sm text-white hover:text-indigo-400 transition-colors font-medium truncate block"
+                        className="text-sm text-white hover:text-indigo-400 transition-colors font-medium block"
                       >
                         {model.name}
                       </Link>
