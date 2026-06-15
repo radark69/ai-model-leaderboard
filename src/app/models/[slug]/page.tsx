@@ -1,0 +1,120 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { getModelBySlug, getModels } from "@/lib/models"
+
+interface Props {
+  params: Promise<{ slug: string }>
+}
+
+export function generateStaticParams() {
+  return getModels().map((m) => ({ slug: m.slug }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
+  const model = getModelBySlug(slug)
+  if (!model) return {}
+  return {
+    title: `${model.name} \u2014 AI Model Leaderboard`,
+    description: `${model.name} by ${model.provider}. Context: ${model.context_window.toLocaleString()} tokens. Input: $${model.input_price}/M tokens. Output: $${model.output_price}/M tokens. License: ${model.license}.`,
+  }
+}
+
+function formatPrice(n: number) {
+  if (n === 0) return "\u2014"
+  if (n < 0.01) return `$${n.toFixed(4)}`
+  return `$${n.toFixed(2)}`
+}
+
+function formatContext(n: number) {
+  return n.toLocaleString()
+}
+
+export default async function ModelDetail({ params }: Props) {
+  const { slug } = await params
+  const model = getModelBySlug(slug)
+  if (!model) notFound()
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 py-8">
+      <Link
+        href="/"
+        className="text-sm text-zinc-500 hover:text-zinc-300 mb-6 inline-block transition-colors"
+      >
+        &larr; Back to leaderboard
+      </Link>
+
+      <div className="bg-[#18181b] rounded-lg border border-zinc-800 p-6 md:p-8">
+        <h1 className="text-2xl md:text-3xl font-bold text-white mb-1">
+          {model.name}
+        </h1>
+        <p className="text-zinc-400 text-sm mb-6">{model.provider}</p>
+
+        <div className="grid grid-cols-2 gap-y-4 gap-x-8 text-sm mb-6">
+          <div>
+            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
+              Slug
+            </span>
+            <span className="text-zinc-300 font-mono text-xs">
+              {model.slug}
+            </span>
+          </div>
+          <div>
+            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
+              Provider
+            </span>
+            <span className="text-zinc-300">{model.provider}</span>
+          </div>
+          <div>
+            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
+              Context Window
+            </span>
+            <span className="text-zinc-300">
+              {formatContext(model.context_window)} tokens
+            </span>
+          </div>
+          <div>
+            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
+              License
+            </span>
+            <span
+              className={`px-2 py-0.5 rounded text-xs font-medium ${
+                model.license === "open"
+                  ? "bg-green-900/50 text-green-400"
+                  : model.license === "closed"
+                    ? "bg-red-900/50 text-red-400"
+                    : "bg-zinc-800 text-zinc-400"
+              }`}
+            >
+              {model.license}
+            </span>
+          </div>
+          <div>
+            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
+              Input Price
+            </span>
+            <span className="text-zinc-300">
+              {formatPrice(model.input_price)} / 1M tokens
+            </span>
+          </div>
+          <div>
+            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
+              Output Price
+            </span>
+            <span className="text-zinc-300">
+              {formatPrice(model.output_price)} / 1M tokens
+            </span>
+          </div>
+        </div>
+
+        <a
+          href={`/go/${model.slug}`}
+          className="inline-block bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-lg text-sm font-medium transition-colors"
+        >
+          Use this model on OpenRouter &rarr;
+        </a>
+      </div>
+    </div>
+  )
+}
