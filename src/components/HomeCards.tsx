@@ -8,7 +8,7 @@ interface CategoryCard extends CategoryDef {
 }
 
 const TIER_COLORS: Record<string, string> = {
-  S: "bg-indigo-500",
+  S: "bg-violet-500",
   A: "bg-blue-500",
   B: "bg-emerald-500",
   C: "bg-yellow-500",
@@ -17,26 +17,17 @@ const TIER_COLORS: Record<string, string> = {
 
 export default function HomeCards({ stats }: { stats: CategoryCard[] }) {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-12">
-      <div className="mb-10">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-          Browse by Category
-        </h2>
-        <p className="text-zinc-400 text-sm md:text-base">
-          Community-ranked AI models by category. Based on Arena AI ELO scores,
-          updated weekly.
-        </p>
-      </div>
-
+    <div className="max-w-5xl mx-auto px-4 pb-12">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {stats.map((cat) => (
+        {stats.map((cat, i) => (
           <Link
             key={cat.id}
             href={`/tier/${cat.id}`}
-            className="bg-[#18181b] border border-zinc-800 rounded-xl p-6 hover:border-zinc-700 transition-colors group"
+            className={`bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition-all group animate-fade-in`}
+            style={{ animationDelay: `${i * 100}ms` }}
           >
             <div className="flex items-center justify-between mb-3">
-              <h2 className="text-lg font-semibold text-white group-hover:text-indigo-400 transition-colors">
+              <h2 className="text-lg font-semibold text-white group-hover:text-violet-400 transition-colors">
                 {cat.label}
               </h2>
               <span className="text-xs text-zinc-500">{cat.count} models</span>

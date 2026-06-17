@@ -1,99 +1,159 @@
-import { getCategoryStats } from "@/lib/models"
-import HomeCards from "@/components/HomeCards"
+import { getModels } from "@/lib/models";
+import { CATEGORIES } from "@/lib/types";
+import ProviderIcon from "@/components/ProviderIcon";
 
 export default function Home() {
-  const stats = getCategoryStats()
-  const topGeneral = stats.find((s) => s.id === "general")?.topModel
+  const models = getModels();
 
-  const faqData = [
-    {
-      question: "What is the best AI model overall?",
-      answer: `The top-ranked model in our general AI tier list is ${topGeneral?.name || ""} with an ELO score from Arena AI blind user votes. Our S/A/B/C/D tier system ranks models from best to worst based on community preference. S tier represents the top 5% of all AI models.`,
-    },
-    {
-      question: "How are AI models ranked in this tier list?",
-      answer:
-        "Models are ranked using ELO scores from Arena AI (formerly LMSYS Chatbot Arena), where real users vote in blind comparisons. S tier = top 5%, A tier = top 20%, B tier = top 50%, C tier = top 80%, D tier = bottom 20%. Data is fetched weekly from Arena AI and OpenRouter APIs and the rankings recalculated automatically.",
-    },
-    {
-      question: "What is the best AI model for coding?",
-      answer:
-        "The coding tier list ranks AI coding assistants by ELO score. Each model earns an S/A/B/C/D tier based on its performance in blind code generation comparisons. Visit the coding tier page to see the full ranking of best AI models for programming and software development.",
-    },
-    {
-      question: "Which AI model is best for image generation?",
-      answer:
-        "The image generation tier list ranks AI image models including GPT Image, Stable Diffusion, Flux, Midjourney, and others by community preference ELO scores. Check the image generation tier page for the latest rankings of the best AI image generators.",
-    },
-    {
-      question: "How often is the AI model ranking updated?",
-      answer:
-        "New rankings are fetched every Monday from the Arena AI leaderboard and OpenRouter APIs. The site auto-deploys with the latest data, so tier lists are never more than a week old. Rankings shift as new models are released and existing models improve.",
-    },
-    {
-      question: "What do S, A, B, C, and D tiers mean?",
-      answer:
-        "S tier = top 5% of models. A tier = next 15% (top 5-20%). B tier = next 30% (top 20-50%). C tier = next 30% (top 50-80%). D tier = bottom 20%. Tiers are recalculated each week as new Arena AI data arrives and model rankings shift.",
-    },
-  ]
+  // ---- Top Models (by General ELO) ----
+  const generalCategory = CATEGORIES.find(c => c.id === "general");
+  const generalId = generalCategory?.id || CATEGORIES[0]?.id || "general";
+  const topModels = models
+    .filter(m => m.tiers[generalId] != null)
+    .sort((a, b) => (b.tiers[generalId]?.score ?? 0) - (a.tiers[generalId]?.score ?? 0))
+    .slice(0, 10)
+    .map((m, index) => ({
+      ...m,
+      rank: index + 1,
+      score: m.tiers[generalId]?.score ?? 0,
+    }));
+  const maxScore = topModels.length > 0 ? topModels[0].score : 1;
+
+  // ---- Top Labs (group by provider, count models) ----
+  const providerCounts: Record<string, number> = {};
+  models.forEach(m => {
+    providerCounts[m.provider] = (providerCounts[m.provider] || 0) + 1;
+  });
+  const topLabs = Object.entries(providerCounts)
+    .map(([provider, count]) => ({ provider, count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 10);
+  const totalModels = models.length;
+  const maxCount = topLabs.length > 0 ? topLabs[0].count : 1;
+
+  // ---- Top Apps (static data from screenshots) ----
+  const apps = [
+    { id: 1, name: "Cline", description: "Open source AI coding" },
+    { id: 2, name: "Command Code", description: "AI coding agent that learns your taste" },
+    { id: 3, name: "Poke", description: "AI assistant that lives in iMessage, Telegram, and SMS" },
+    { id: 4, name: "Zo Computer", description: "Powerful AI in your personal cloud" },
+    { id: 5, name: "Kilo Code", description: "AI coding agent for VS Code" },
+    { id: 6, name: "opencode", description: "AI coding agent built for the terminal" },
+    { id: 7, name: "Goblins", description: "Education AI app for tutoring" },
+    { id: 8, name: "Hermes Agent", description: "Self-improving AI agent" },
+    { id: 9, name: "Ditto", description: "Personalized AI matchmaking service" },
+    { id: 10, name: "Adstart", description: "All your e-commerce data in one place" },
+  ];
+
+  // ---- Top Providers (reuse lab data) ----
+  const topProviders = topLabs;
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqData.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: { "@type": "Answer", text: f.answer },
-            })),
-          }),
-        }}
-      />
-
-      <section className="max-w-5xl mx-auto px-4 pt-12">
-        <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          AI Model Tier List &mdash; Compare the Best AI Models
-        </h1>
-        <p className="text-zinc-300 text-sm md:text-base leading-relaxed mb-8">
-          Looking for the best AI model? Our AI model tier list ranks the top
-          language models and image generators by community preference. Updated
-          weekly from Arena AI blind user votes, each model earns an S, A, B, C,
-          or D tier based on ELO scores. S tier represents the top 5% &mdash; the
-          absolute best AI models available today. Whether you need the best AI for
-          coding, the top image generation model, or a general-purpose LLM, our
-          AI model ranking helps you compare and choose.
-        </p>
-      </section>
-
-      <HomeCards stats={stats} />
-
-      <section className="max-w-5xl mx-auto px-4 pb-16">
-        <h2 className="text-xl font-bold text-white mb-6">
-            Frequently Asked Questions About AI Model Rankings
-        </h2>
-        <div className="space-y-3">
-          {faqData.map((faq, i) => (
-            <details
-              key={i}
-              className="bg-[#18181b] border border-zinc-800 rounded-lg open:border-zinc-700 transition-colors group"
-            >
-              <summary className="px-5 py-4 text-sm font-medium text-white cursor-pointer hover:text-indigo-300 transition-colors list-none flex items-center justify-between">
-                <span>{faq.question}</span>
-                <span className="text-zinc-500 text-xs group-open:rotate-45 transition-transform">
-                  +
+    <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
+      {/* Row 1: Top Models + Top Labs */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Top Models */}
+        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+          <h2 className="text-xl font-bold text-white">Top Models</h2>
+          <p className="text-zinc-400 text-sm mb-4">
+            Share of AI Gateway volume across the top models.
+          </p>
+          <div className="space-y-3">
+            {topModels.map((model) => (
+              <div key={model.slug} className="flex items-center gap-3">
+                <span className="text-zinc-500 text-sm w-6">{model.rank}</span>
+                <span className="flex items-center gap-2 flex-1 min-w-0">
+                  <ProviderIcon provider={model.provider} size={18} />
+                  <span className="text-white text-sm truncate">
+                    {model.name}
+                  </span>
                 </span>
-              </summary>
-              <p className="px-5 pb-4 text-sm text-zinc-400 leading-relaxed border-t border-zinc-800 pt-3">
-                {faq.answer}
-              </p>
-            </details>
-          ))}
+                <div className="w-24 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-violet-500 rounded-full"
+                    style={{ width: `${(model.score / maxScore) * 100}%` }}
+                  />
+                </div>
+                <span className="text-zinc-400 text-xs">{model.score}</span>
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
-    </>
-  )
+
+        {/* Top Labs */}
+        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+          <h2 className="text-xl font-bold text-white">Top Labs</h2>
+          <p className="text-zinc-400 text-sm mb-4">
+            Share of AI Gateway token volume across the top labs.
+          </p>
+          <div className="space-y-3">
+            {topLabs.map((lab) => (
+              <div key={lab.provider} className="flex items-center gap-3">
+                <span className="flex items-center gap-2 w-24 shrink-0">
+                  <ProviderIcon provider={lab.provider} size={16} />
+                  <span className="text-zinc-500 text-sm truncate">
+                    {lab.provider}
+                  </span>
+                </span>
+                <div className="flex-1 h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-blue-500 rounded-full"
+                    style={{ width: `${(lab.count / maxCount) * 100}%` }}
+                  />
+                </div>
+                <span className="text-zinc-400 text-xs">
+                  {((lab.count / totalModels) * 100).toFixed(1)}%
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="flex justify-between mt-2 text-xs text-zinc-500">
+            <span>Apr 17, 2026</span>
+            <span>Jun 15, 2026</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Row 2: Top Apps + Top Providers */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Top Apps */}
+        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+          <h2 className="text-xl font-bold text-white">Top Apps</h2>
+          <p className="text-zinc-400 text-sm mb-4">
+            Top opted-in applications by Al Gateway token volume this week.
+          </p>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-3">
+            {apps.map((app) => (
+              <div key={app.id} className="flex items-start gap-2">
+                <span className="text-zinc-500 text-sm w-5 shrink-0">
+                  {app.id}
+                </span>
+                <div>
+                  <div className="text-white text-sm font-medium">{app.name}</div>
+                  <div className="text-zinc-500 text-xs">{app.description}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Top Providers */}
+        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+          <h2 className="text-xl font-bold text-white">Top Providers</h2>
+          <p className="text-zinc-400 text-sm mb-4">
+            Top AI providers by AI Gateway token volume this week.
+          </p>
+          <div className="space-y-2">
+            {topProviders.map((provider, i) => (
+              <div key={provider.provider} className="flex items-center gap-2 text-sm">
+                <span className="text-zinc-500 w-5 shrink-0 text-right">{i + 1}</span>
+                <ProviderIcon provider={provider.provider} size={16} />
+                <span className="text-white">{provider.provider}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

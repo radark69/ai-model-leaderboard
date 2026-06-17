@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getCategoryLeaderboard } from "@/lib/models"
 import { CATEGORIES } from "@/lib/types"
@@ -60,7 +61,16 @@ export default async function TierPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="max-w-5xl mx-auto px-4 pt-4 pb-2">
+      <div className="max-w-7xl mx-auto px-4 pt-6">
+        <div className="flex items-center gap-2 text-sm text-zinc-500 mb-4">
+          <Link href="/" className="hover:text-zinc-300 transition-colors">
+            Home
+          </Link>
+          <span className="text-zinc-700">/</span>
+          <span className="text-zinc-300">{cat.label}</span>
+        </div>
+      </div>
+      <section className="max-w-7xl mx-auto px-4 pb-2">
         <p className="text-zinc-400 text-sm leading-relaxed">
           Compare the best {cat.label.toLowerCase()} AI models ranked by community ELO scores.
           Our {cat.label.toLowerCase()} AI model tier list ranks top models from
