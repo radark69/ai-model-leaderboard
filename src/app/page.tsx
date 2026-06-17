@@ -2,8 +2,42 @@ import { getModels } from "@/lib/models";
 import { CATEGORIES } from "@/lib/types";
 import ProviderIcon from "@/components/ProviderIcon";
 
+const faqData = [
+  {
+    question: "What is the best AI model overall?",
+    answer: (name: string) => `The top-ranked model in our general AI tier list is ${name || "updated weekly"} with an ELO score from Arena AI blind user votes. Our S/A/B/C/D tier system ranks models from best to worst based on community preference. S tier represents the top 5% of all AI models available today.`,
+  },
+  {
+    question: "How are AI models ranked in this tier list?",
+    answer: () => "Models are ranked using ELO scores from Arena AI (formerly LMSYS Chatbot Arena), where real users vote in blind comparisons. S tier = top 5%, A tier = top 20%, B tier = top 50%, C tier = top 80%, D tier = bottom 20%. Data is fetched weekly from Arena AI and OpenRouter APIs and the rankings recalculated automatically.",
+  },
+  {
+    question: "What is the best AI model for coding?",
+    answer: () => "The coding tier list ranks AI coding assistants by ELO score. Each model earns an S/A/B/C/D tier based on its performance in blind code generation comparisons. Visit the coding tier page to see the full ranking of best AI models for programming and software development.",
+  },
+  {
+    question: "Which AI model is best for image generation?",
+    answer: () => "The image generation tier list ranks AI image models including GPT Image, Stable Diffusion, Flux, Midjourney, and others by community preference ELO scores. Check the image generation tier page for the latest rankings of the best AI image generators.",
+  },
+  {
+    question: "How often is the AI model ranking updated?",
+    answer: () => "New rankings are fetched every Monday from the Arena AI leaderboard and OpenRouter APIs. The site auto-deploys with the latest data, so tier lists are never more than a week old. Rankings shift as new models are released and existing models improve.",
+  },
+  {
+    question: "What do S, A, B, C, and D tiers mean?",
+    answer: () => "S tier = top 5% of models. A tier = next 15% (top 5-20%). B tier = next 30% (top 20-50%). C tier = next 30% (top 50-80%). D tier = bottom 20%. Tiers are recalculated each week as new Arena AI data arrives and model rankings shift.",
+  },
+  {
+    question: "How can I compare two AI models?",
+    answer: () => "Use our compare tool to put any two AI models side by side. Compare ELO scores, pricing, context windows, providers, and license types. See which model wins in each category with our automatic winner highlighting.",
+  },
+]
+
 export default function Home() {
   const models = getModels();
+  const topGeneral = models
+    .filter(m => m.tiers["general"] != null)
+    .sort((a, b) => (b.tiers["general"]?.score ?? 0) - (a.tiers["general"]?.score ?? 0))[0]
 
   // ---- Top Models (by General ELO) ----
   const generalCategory = CATEGORIES.find(c => c.id === "general");
@@ -49,6 +83,7 @@ export default function Home() {
   const topProviders = topLabs;
 
   return (
+    <>
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       {/* Row 1: Top Models + Top Labs */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -155,5 +190,46 @@ export default function Home() {
         </div>
       </div>
     </div>
+
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqData.map((f) => ({
+            "@type": "Question",
+            name: f.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: f.answer(topGeneral?.name ?? "the current leader"),
+            },
+          })),
+        }),
+      }}
+    />
+
+    <section className="max-w-5xl mx-auto px-4 pb-16">
+      <h2 className="text-xl font-bold text-white mb-6">
+        Frequently Asked Questions
+      </h2>
+      <div className="space-y-3">
+        {faqData.map((faq, i) => (
+          <details
+            key={i}
+            className="bg-zinc-900/50 border border-zinc-800 rounded-lg open:border-zinc-700 transition-colors group"
+          >
+            <summary className="px-5 py-4 text-sm font-medium text-white cursor-pointer hover:text-violet-300 transition-colors list-none flex items-center justify-between">
+              <span>{faq.question}</span>
+              <span className="text-zinc-500 text-xs group-open:rotate-45 transition-transform pl-2">+</span>
+            </summary>
+            <p className="px-5 pb-4 text-sm text-zinc-400 leading-relaxed border-t border-zinc-800 pt-3">
+              {faq.answer(topGeneral?.name ?? "the current leader")}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+    </>
   );
 }

@@ -22,13 +22,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tierStr = ranked.length
     ? `Rankings: ${ranked.map((c) => `${c.label} Tier ${model.tiers[c.id]?.tier}`).join(", ")}.`
     : ""
+  const bestTier = ranked.length > 0 ? Math.max(...ranked.map(c => model.tiers[c.id]?.score ?? 0)) : ""
 
   return {
-    title: `${model.name}`,
+    title: `${model.name} \u2014 AI Model Details & Rankings`,
     description: `${model.name} by ${model.provider}. ${tierStr} Context: ${model.context_window.toLocaleString()} tokens. Input: $${model.input_price}/M, Output: $${model.output_price}/M. License: ${model.license}.`,
+    keywords: [
+      model.name, `${model.provider} AI`, `${model.name} ELO`, `${model.name} pricing`,
+      `${model.provider} model`, `AI model ${model.name}`,
+      ...ranked.map(c => `${c.label} AI ${model.name}`),
+    ],
     openGraph: {
       title: `${model.name} \u2014 AI Model Tier List`,
-      description: `${model.name} by ${model.provider}. ${tierStr}`,
+      description: `${model.name} by ${model.provider}. Best tier: ${ranked[0]?.label ?? "N/A"} ${bestTier ? `(${bestTier} ELO)` : ""}. ${tierStr}`,
     },
   }
 }
@@ -69,6 +75,16 @@ export default async function ModelDetail({ params }: Props) {
     )
     .slice(0, 4)
 
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://bestrankingai.com" },
+      { "@type": "ListItem", position: 2, name: `${rankedTiers[0]?.label ?? "General"} Tier List`, item: `https://bestrankingai.com/tier/${rankedTiers[0]?.id ?? "general"}` },
+      { "@type": "ListItem", position: 3, name: model.name, item: `https://bestrankingai.com/models/${model.slug}` },
+    ],
+  }
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -96,6 +112,10 @@ export default async function ModelDetail({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

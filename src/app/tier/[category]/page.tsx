@@ -3,6 +3,8 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getCategoryLeaderboard } from "@/lib/models"
 import { CATEGORIES } from "@/lib/types"
+
+const BASE = "https://bestrankingai.com"
 import TierList from "@/components/TierList"
 
 interface Props {
@@ -20,13 +22,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const lb = getCategoryLeaderboard(category)
   const top5 = lb.slice(0, 5).map((m) => m.model.name).join(", ")
+  const labels = cat.label.toLowerCase()
 
   return {
     title: `${cat.label} Tier List`,
-    description: `${cat.label} AI model tier rankings. ${cat.desc}. Top models: ${top5}. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly.`,
+    description: `${cat.label} AI model tier rankings. ${cat.desc}. Top ${labels} models: ${top5}. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare the best ${labels} AI models.`,
+    keywords: [
+      `${labels} AI model`, `${labels} tier list`, `best ${labels} AI`,
+      `${labels} AI ranking`, `top ${labels} language model`, `${labels} LLM`,
+      `${labels} coding assistant`, `${labels} AI comparison`,
+    ],
     openGraph: {
       title: `${cat.label} Tier List \u2014 AI Model Rankings`,
-      description: `${cat.label} AI model rankings. Top: ${top5}.`,
+      description: `${cat.label} AI model rankings. Top ${labels} models: ${top5}. Arena ELO scores.`,
     },
   }
 }
@@ -37,6 +45,15 @@ export default async function TierPage({ params }: Props) {
   if (!cat) notFound()
 
   const leaderboard = getCategoryLeaderboard(category)
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE },
+      { "@type": "ListItem", position: 2, name: `${cat.label} Tier List`, item: `${BASE}/tier/${cat.id}` },
+    ],
+  }
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -57,6 +74,10 @@ export default async function TierPage({ params }: Props) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

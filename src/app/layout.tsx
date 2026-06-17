@@ -16,13 +16,30 @@ export const metadata: Metadata = {
   },
   description:
     "AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare top AI models by community preference.",
+  keywords: [
+    "AI model tier list", "best AI models", "LLM rankings", "AI leaderboard",
+    "Arena AI ELO", "coding AI ranking", "best language model", "AI comparison",
+    "top AI models 2026", "OpenRouter rankings", "Chatbot Arena",
+  ],
   openGraph: {
     type: "website",
     siteName: "AI Model Tier List",
-    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    locale: "en_US",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "AI Model Tier List rankings" }],
   },
-  twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    site: "@aimodeltierlist",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+  },
+  alternates: {
+    canonical: BASE,
+  },
 }
 
 export default function RootLayout({
