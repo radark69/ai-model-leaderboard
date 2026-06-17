@@ -104,52 +104,6 @@ export default function Home() {
 
   return (
     <>
-    {/* Intro Section */}
-    <section className="max-w-7xl mx-auto px-4 pt-10 pb-2">
-      <div className="max-w-3xl">
-        <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
-          AI Model Tier List{" "}
-          <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
-            &mdash; Community Rankings
-          </span>
-        </h1>
-        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-          Welcome to the <strong className="text-zinc-200">AI Model Tier List</strong>, the most comprehensive
-          community-driven ranking of AI models available today. Our tier system rates hundreds of
-          language models, image generators, coding assistants, reasoning engines, and creative
-          writing tools using <strong className="text-zinc-200">ELO scores</strong> from Arena AI
-          (formerly LMSYS Chatbot Arena), where real users vote in thousands of blind pairwise
-          comparisons every day.
-        </p>
-        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-          Unlike marketing benchmarks or synthetic tests, our rankings reflect how models actually
-          perform when judged by real people. Each model earns an S/A/B/C/D tier based on its
-          ELO score percentile: <strong className="text-zinc-200">S Tier</strong> (top 5%),
-          <strong className="text-zinc-200"> A Tier</strong> (top 20%),
-          <strong className="text-zinc-200"> B Tier</strong> (top 50%),
-          <strong className="text-zinc-200"> C Tier</strong> (top 80%), and
-          <strong className="text-zinc-200"> D Tier</strong> (bottom 20%). Rankings are updated
-          weekly from the latest Arena AI and OpenRouter data, so you always see the current
-          landscape.
-        </p>
-        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-          Browse rankings by category to find the best model for your specific needs. Whether
-          you are a developer evaluating coding assistants, a researcher comparing reasoning
-          capabilities, or a creator exploring image generation tools, our tier lists help you
-          make informed decisions. Each model page includes detailed specifications, pricing,
-          context window size, and license type so you can compare options side by side.
-        </p>
-        <p className="text-zinc-400 text-sm leading-relaxed">
-          With <strong className="text-zinc-200">{models.length} models</strong> tracked across{" "}
-          <strong className="text-zinc-200">{CATEGORIES.length} categories</strong> and{" "}
-          <strong className="text-zinc-200">{topLabs.length}+ providers</strong>, this is the
-          most up-to-date AI model leaderboard available. All tiers and ELO scores are calculated
-          from Arena AI blind user votes. Check back every week as new models enter the arena
-          and rankings evolve.
-        </p>
-      </div>
-    </section>
-
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       {/* Row 1: Top Models + Top Labs */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -256,6 +210,52 @@ export default function Home() {
         </div>
       </div>
     </div>
+
+    {/* Intro Section */}
+    <section className="max-w-7xl mx-auto px-4 pb-4">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-xl font-bold text-white mb-4">
+          About AI Model Tier List{" "}
+          <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+            &mdash; Community Rankings
+          </span>
+        </h2>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+          Welcome to the <strong className="text-zinc-200">AI Model Tier List</strong>, the most comprehensive
+          community-driven ranking of AI models available today. Our tier system rates hundreds of
+          language models, image generators, coding assistants, reasoning engines, and creative
+          writing tools using <strong className="text-zinc-200">ELO scores</strong> from Arena AI
+          (formerly LMSYS Chatbot Arena), where real users vote in thousands of blind pairwise
+          comparisons every day.
+        </p>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+          Unlike marketing benchmarks or synthetic tests, our rankings reflect how models actually
+          perform when judged by real people. Each model earns an S/A/B/C/D tier based on its
+          ELO score percentile: <strong className="text-zinc-200">S Tier</strong> (top 5%),
+          <strong className="text-zinc-200"> A Tier</strong> (top 20%),
+          <strong className="text-zinc-200"> B Tier</strong> (top 50%),
+          <strong className="text-zinc-200"> C Tier</strong> (top 80%), and
+          <strong className="text-zinc-200"> D Tier</strong> (bottom 20%). Rankings are updated
+          weekly from the latest Arena AI and OpenRouter data, so you always see the current
+          landscape.
+        </p>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+          Browse rankings by category to find the best model for your specific needs. Whether
+          you are a developer evaluating coding assistants, a researcher comparing reasoning
+          capabilities, or a creator exploring image generation tools, our tier lists help you
+          make informed decisions. Each model page includes detailed specifications, pricing,
+          context window size, and license type so you can compare options side by side.
+        </p>
+        <p className="text-zinc-400 text-sm leading-relaxed">
+          With <strong className="text-zinc-200">{models.length} models</strong> tracked across{" "}
+          <strong className="text-zinc-200">{CATEGORIES.length} categories</strong> and{" "}
+          <strong className="text-zinc-200">{topLabs.length}+ providers</strong>, this is the
+          most up-to-date AI model leaderboard available. All tiers and ELO scores are calculated
+          from Arena AI blind user votes. Check back every week as new models enter the arena
+          and rankings evolve.
+        </p>
+      </div>
+    </section>
 
     <script
       type="application/ld+json"
