@@ -34,6 +34,36 @@ export default function Footer() {
               </li>
             </ul>
           </div>
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-3">Company</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/about" className="text-sm text-zinc-500 hover:text-zinc-300 transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-sm text-zinc-500 hover:text-zinc-300 transition-colors">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold text-white mb-3">Legal</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/privacy" className="text-sm text-zinc-500 hover:text-zinc-300 transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="text-sm text-zinc-500 hover:text-zinc-300 transition-colors">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+            </ul>
+          </div>
         </div>
         <div className="mt-10 pt-6 border-t border-zinc-800/50 text-center">
           <p className="text-xs text-zinc-600">

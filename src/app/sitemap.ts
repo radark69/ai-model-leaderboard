@@ -23,6 +23,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }))
 
+  const staticPages = [
+    { url: `${BASE}/about`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.4 },
+    { url: `${BASE}/privacy`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
+    { url: `${BASE}/terms`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
+    { url: `${BASE}/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
+  ]
+
   return [
     {
       url: BASE,
@@ -31,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     ...tierUrls,
+    ...staticPages,
     {
       url: `${BASE}/compare`,
       lastModified: new Date(),
