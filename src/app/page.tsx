@@ -213,14 +213,11 @@ export default function Home() {
 
     {/* Intro Section */}
     <section className="max-w-7xl mx-auto px-4 pb-4">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl">
         <h2 className="text-xl font-bold text-white mb-4">
-          About AI Model Tier List{" "}
-          <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
-            &mdash; Community Rankings
-          </span>
+          About AI Model Tier List
         </h2>
-        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+        <p className="text-zinc-400 text-sm leading-relaxed mb-3">
           Welcome to the <strong className="text-zinc-200">AI Model Tier List</strong>, the most comprehensive
           community-driven ranking of AI models available today. Our tier system rates hundreds of
           language models, image generators, coding assistants, reasoning engines, and creative
@@ -228,18 +225,18 @@ export default function Home() {
           (formerly LMSYS Chatbot Arena), where real users vote in thousands of blind pairwise
           comparisons every day.
         </p>
-        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+        <p className="text-zinc-400 text-sm leading-relaxed mb-3">
           Unlike marketing benchmarks or synthetic tests, our rankings reflect how models actually
           perform when judged by real people. Each model earns an S/A/B/C/D tier based on its
           ELO score percentile: <strong className="text-zinc-200">S Tier</strong> (top 5%),
-          <strong className="text-zinc-200"> A Tier</strong> (top 20%),
-          <strong className="text-zinc-200"> B Tier</strong> (top 50%),
-          <strong className="text-zinc-200"> C Tier</strong> (top 80%), and
-          <strong className="text-zinc-200"> D Tier</strong> (bottom 20%). Rankings are updated
+          <strong className="text-zinc-200">A Tier</strong> (top 20%),
+          <strong className="text-zinc-200">B Tier</strong> (top 50%),
+          <strong className="text-zinc-200">C Tier</strong> (top 80%), and
+          <strong className="text-zinc-200">D Tier</strong> (bottom 20%). Rankings are updated
           weekly from the latest Arena AI and OpenRouter data, so you always see the current
           landscape.
         </p>
-        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+        <p className="text-zinc-400 text-sm leading-relaxed mb-3">
           Browse rankings by category to find the best model for your specific needs. Whether
           you are a developer evaluating coding assistants, a researcher comparing reasoning
           capabilities, or a creator exploring image generation tools, our tier lists help you
