@@ -4,6 +4,7 @@ import Script from "next/script"
 import "./globals.css"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
+import CookieConsent from "@/components/CookieConsent"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -16,11 +17,13 @@ export const metadata: Metadata = {
     template: "%s \u2014 AI Model Tier List",
   },
   description:
-    "AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare top AI models by community preference.",
+    "AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare 340+ AI models from 50+ providers including OpenAI, Anthropic, Google, and Meta by community preference scores, pricing, and context windows.",
   keywords: [
     "AI model tier list", "best AI models", "LLM rankings", "AI leaderboard",
     "Arena AI ELO", "coding AI ranking", "best language model", "AI comparison",
     "top AI models 2026", "OpenRouter rankings", "Chatbot Arena",
+    "GPT-4 tier", "Claude ranking", "Llama comparison", "AI model pricing",
+    "open source LLM ranking", "best coding AI", "AI model benchmark 2026",
   ],
   openGraph: {
     type: "website",
@@ -71,6 +74,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   )

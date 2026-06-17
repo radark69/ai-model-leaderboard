@@ -32,6 +32,22 @@ export default function Footer() {
                   Compare Models
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="text-sm text-zinc-500 hover:text-zinc-300 transition-colors"
+                >
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/how-it-works"
+                  className="text-sm text-zinc-500 hover:text-zinc-300 transition-colors"
+                >
+                  How It Works
+                </Link>
+              </li>
             </ul>
           </div>
           <div>

@@ -5,31 +5,51 @@ import ProviderIcon from "@/components/ProviderIcon";
 const faqData = [
   {
     question: "What is the best AI model overall?",
-    answer: (name: string) => `The top-ranked model in our general AI tier list is ${name || "updated weekly"} with an ELO score from Arena AI blind user votes. Our S/A/B/C/D tier system ranks models from best to worst based on community preference. S tier represents the top 5% of all AI models available today.`,
+    answer: (name: string) => `The top-ranked model in our general AI tier list is ${name || "updated weekly"} with an ELO score from Arena AI blind user votes. Our S/A/B/C/D tier system ranks models from best to worst based on community preference. S tier represents the top 5% of all AI models available today. Rankings are determined by thousands of blind pairwise comparisons where users vote for the better response without knowing which model generated it.`,
   },
   {
     question: "How are AI models ranked in this tier list?",
-    answer: () => "Models are ranked using ELO scores from Arena AI (formerly LMSYS Chatbot Arena), where real users vote in blind comparisons. S tier = top 5%, A tier = top 20%, B tier = top 50%, C tier = top 80%, D tier = bottom 20%. Data is fetched weekly from Arena AI and OpenRouter APIs and the rankings recalculated automatically.",
+    answer: () => "Models are ranked using ELO scores from Arena AI (formerly LMSYS Chatbot Arena), where real users vote in blind comparisons. S tier = top 5%, A tier = top 20%, B tier = top 50%, C tier = top 80%, D tier = bottom 20%. Data is fetched weekly from Arena AI and OpenRouter APIs and the rankings recalculated automatically. The ELO system ensures that rankings reflect true community preference by accounting for the difficulty of each match-up.",
   },
   {
     question: "What is the best AI model for coding?",
-    answer: () => "The coding tier list ranks AI coding assistants by ELO score. Each model earns an S/A/B/C/D tier based on its performance in blind code generation comparisons. Visit the coding tier page to see the full ranking of best AI models for programming and software development.",
+    answer: () => "The coding tier list ranks AI coding assistants by ELO score. Each model earns an S/A/B/C/D tier based on its performance in blind code generation comparisons. Visit the coding tier page to see the full ranking of best AI models for programming and software development. Coding models are evaluated on their ability to generate correct, efficient, and well-structured code across multiple programming languages.",
   },
   {
     question: "Which AI model is best for image generation?",
-    answer: () => "The image generation tier list ranks AI image models including GPT Image, Stable Diffusion, Flux, Midjourney, and others by community preference ELO scores. Check the image generation tier page for the latest rankings of the best AI image generators.",
+    answer: () => "The image generation tier list ranks AI image models including GPT Image, Stable Diffusion, Flux, Midjourney, and others by community preference ELO scores. Check the image generation tier page for the latest rankings of the best AI image generators. Models are evaluated on image quality, prompt adherence, artistic style, and generation speed.",
   },
   {
     question: "How often is the AI model ranking updated?",
-    answer: () => "New rankings are fetched every Monday from the Arena AI leaderboard and OpenRouter APIs. The site auto-deploys with the latest data, so tier lists are never more than a week old. Rankings shift as new models are released and existing models improve.",
+    answer: () => "New rankings are fetched every Monday from the Arena AI leaderboard and OpenRouter APIs. The site auto-deploys with the latest data, so tier lists are never more than a week old. Rankings shift as new models are released and existing models improve. Major model releases from providers like Anthropic, OpenAI, Google, and Meta often cause significant reshuffling of the rankings.",
   },
   {
     question: "What do S, A, B, C, and D tiers mean?",
-    answer: () => "S tier = top 5% of models. A tier = next 15% (top 5-20%). B tier = next 30% (top 20-50%). C tier = next 30% (top 50-80%). D tier = bottom 20%. Tiers are recalculated each week as new Arena AI data arrives and model rankings shift.",
+    answer: () => "S tier = top 5% of models. A tier = next 15% (top 5-20%). B tier = next 30% (top 20-50%). C tier = next 30% (top 50-80%). D tier = bottom 20%. Tiers are recalculated each week as new Arena AI data arrives and model rankings shift. Only models with sufficient vote counts are included to ensure statistical significance of the rankings.",
   },
   {
     question: "How can I compare two AI models?",
-    answer: () => "Use our compare tool to put any two AI models side by side. Compare ELO scores, pricing, context windows, providers, and license types. See which model wins in each category with our automatic winner highlighting.",
+    answer: () => "Use our compare tool to put any two AI models side by side. Compare ELO scores, pricing, context windows, providers, and license types. See which model wins in each category with our automatic winner highlighting. You can compare models across different providers and price points to find the best value for your specific use case.",
+  },
+  {
+    question: "What data sources power these rankings?",
+    answer: () => "Our rankings are powered by Arena AI (formerly LMSYS Chatbot Arena), which collects blind pairwise comparisons from real users. We supplement this with pricing and capability data from OpenRouter's API. Arena AI is widely regarded as the most unbiased public benchmark since users vote without knowing which model they're evaluating.",
+  },
+  {
+    question: "Can I submit a new model or correct data?",
+    answer: () => "Yes! If a model is missing from our rankings or you notice incorrect data, please open an issue on our GitHub repository. Models are automatically added as they appear in Arena AI, but there may be a short delay between a model's release and its appearance in our tier lists.",
+  },
+  {
+    question: "Are these rankings suitable for production decisions?",
+    answer: () => "Our rankings are a useful starting point for model selection, but we recommend testing models on your specific use case before committing to production. Community preference scores may not perfectly predict performance in specialized domains. Always evaluate models against your own benchmarks and requirements.",
+  },
+  {
+    question: "How do pricing and context window affect tier placement?",
+    answer: () => "Tier placement is based purely on ELO scores from Arena AI blind comparisons and does not factor in pricing or context window size. A model might be S tier for quality but expensive, while a B tier model could offer better value for certain use cases. Use the model detail pages to compare pricing alongside tier rankings.",
+  },
+  {
+    question: "What is the difference between open and closed license models?",
+    answer: () => "Open license models (like Llama, Mistral, and Qwen) have publicly available weights that can be self-hosted, modified, and used commercially under permissive licenses. Closed license models (like GPT-4, Claude, and Gemini) are only accessible through API endpoints. Our tier lists include both types so you can compare quality regardless of licensing model.",
   },
 ]
 
@@ -84,6 +104,52 @@ export default function Home() {
 
   return (
     <>
+    {/* Intro Section */}
+    <section className="max-w-7xl mx-auto px-4 pt-10 pb-2">
+      <div className="max-w-3xl">
+        <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          AI Model Tier List{" "}
+          <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+            &mdash; Community Rankings
+          </span>
+        </h1>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+          Welcome to the <strong className="text-zinc-200">AI Model Tier List</strong>, the most comprehensive
+          community-driven ranking of AI models available today. Our tier system rates hundreds of
+          language models, image generators, coding assistants, reasoning engines, and creative
+          writing tools using <strong className="text-zinc-200">ELO scores</strong> from Arena AI
+          (formerly LMSYS Chatbot Arena), where real users vote in thousands of blind pairwise
+          comparisons every day.
+        </p>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+          Unlike marketing benchmarks or synthetic tests, our rankings reflect how models actually
+          perform when judged by real people. Each model earns an S/A/B/C/D tier based on its
+          ELO score percentile: <strong className="text-zinc-200">S Tier</strong> (top 5%),
+          <strong className="text-zinc-200"> A Tier</strong> (top 20%),
+          <strong className="text-zinc-200"> B Tier</strong> (top 50%),
+          <strong className="text-zinc-200"> C Tier</strong> (top 80%), and
+          <strong className="text-zinc-200"> D Tier</strong> (bottom 20%). Rankings are updated
+          weekly from the latest Arena AI and OpenRouter data, so you always see the current
+          landscape.
+        </p>
+        <p className="text-zinc-400 text-sm leading-relaxed mb-4">
+          Browse rankings by category to find the best model for your specific needs. Whether
+          you are a developer evaluating coding assistants, a researcher comparing reasoning
+          capabilities, or a creator exploring image generation tools, our tier lists help you
+          make informed decisions. Each model page includes detailed specifications, pricing,
+          context window size, and license type so you can compare options side by side.
+        </p>
+        <p className="text-zinc-400 text-sm leading-relaxed">
+          With <strong className="text-zinc-200">{models.length} models</strong> tracked across{" "}
+          <strong className="text-zinc-200">{CATEGORIES.length} categories</strong> and{" "}
+          <strong className="text-zinc-200">{topLabs.length}+ providers</strong>, this is the
+          most up-to-date AI model leaderboard available. All tiers and ELO scores are calculated
+          from Arena AI blind user votes. Check back every week as new models enter the arena
+          and rankings evolve.
+        </p>
+      </div>
+    </section>
+
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       {/* Row 1: Top Models + Top Labs */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

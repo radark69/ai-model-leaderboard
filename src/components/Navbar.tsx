@@ -43,6 +43,16 @@ export default function Navbar() {
               </Link>
             ))}
             <Link
+              href="/blog"
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                pathname.startsWith("/blog")
+                  ? "text-white bg-violet-600/20"
+                  : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
+              }`}
+            >
+              Blog
+            </Link>
+            <Link
               href="/compare"
               className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                 pathname === "/compare"

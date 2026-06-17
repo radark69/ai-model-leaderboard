@@ -120,7 +120,25 @@ export default async function ModelDetail({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-4 py-8">
+
+      {/* Model Description */}
+      <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 mb-6">
+        <p className="text-zinc-300 text-sm leading-relaxed">
+          {model.name} is a{model.license === "open" ? "n open-weights" : " "}
+          AI model developed by {model.provider}, offering a context window of{" "}
+          {model.context_window.toLocaleString()} tokens. It is priced at{" "}
+          ${model.input_price.toFixed(4)} per million input tokens and $
+          {model.output_price.toFixed(4)} per million output tokens.
+          {rankedTiers.length > 0 ? ` ${model.name} achieves its strongest performance in the ${rankedTiers[0].label} category with a ${model.tiers[rankedTiers[0].id]?.tier} tier ranking (ELO ${model.tiers[rankedTiers[0].id]?.score}).` : ""}
+          {rankedTiers.length > 1 ? ` It also ranks well in ${rankedTiers.slice(1, 3).map(c => `${c.label} (${model.tiers[c.id]?.tier} tier)`).join(" and ")}.` : ""}
+          {" "}Use the tier links above to see how this model compares against competitors in each category, or use the compare tool to evaluate it side by side with other models.
+        </p>
+        <p className="text-zinc-500 text-xs mt-3">
+          Model data sourced from Arena AI and OpenRouter. Rankings based on blind community preference votes and may not reflect performance in specialized domains. Always evaluate models against your specific requirements.
+        </p>
+      </div>
+
       <div className="flex items-center gap-2 text-sm text-zinc-500 mb-6">
         <Link href="/" className="hover:text-zinc-300 transition-colors">
           Home

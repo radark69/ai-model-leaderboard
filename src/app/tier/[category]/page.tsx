@@ -91,14 +91,26 @@ export default async function TierPage({ params }: Props) {
           <span className="text-zinc-300">{cat.label}</span>
         </div>
       </div>
-      <section className="max-w-7xl mx-auto px-4 pb-2">
+      <section className="max-w-7xl mx-auto px-4 pb-2 space-y-3">
         <p className="text-zinc-400 text-sm leading-relaxed">
-          Compare the best {cat.label.toLowerCase()} AI models ranked by community ELO scores.
-          Our {cat.label.toLowerCase()} AI model tier list ranks top models from
-          {leaderboard.length > 0 ? ` ${leaderboard[0].model.provider}` : ""} and other
-          leading AI labs. Find the top-rated {cat.label.toLowerCase()} AI for your workflow
-          and see how models compare across S, A, B, C, and D tiers based on Arena AI blind
-          user votes. Data updated weekly.
+          Compare the best {cat.label.toLowerCase()} AI models ranked by community ELO scores from
+          Arena AI blind pairwise comparisons. Our {cat.label.toLowerCase()} AI model tier list
+          includes {leaderboard.length} models from {new Set(leaderboard.map(l => l.model.provider)).size} leading AI labs
+          including {leaderboard.length > 0 ? `${leaderboard[0].model.provider}` : ""}
+          {leaderboard.length > 2 ? `, ${leaderboard[1].model.provider}` : ""}
+          {leaderboard.length > 3 ? `, and ${leaderboard[2].model.provider}` : ""}. Each model
+          earns an S/A/B/C/D tier based on its performance in blind user evaluations where voters
+          choose the better response without knowing which model generated it.
+        </p>
+        <p className="text-zinc-400 text-sm leading-relaxed">
+          {cat.id === "coding" ? "Coding models are evaluated on their ability to generate correct, efficient, and well-documented code across multiple programming languages. The rankings reflect performance on a wide range of programming tasks from simple function implementation to complex algorithmic problem solving and codebase refactoring." : cat.id === "image" ? "Image generation models are evaluated on image quality, prompt adherence, artistic style diversity, and generation speed. Comparisons include a wide range of prompts from photorealistic scenes to artistic illustrations and creative designs." : cat.id === "reasoning" ? "Reasoning models are evaluated on mathematical problem solving, logical deduction, complex multi-step reasoning, and analytical thinking. These benchmarks test a model's ability to work through problems systematically rather than relying on pattern matching." : cat.id === "writing" ? "Creative writing models are evaluated on prose quality, narrative structure, character development, tone consistency, and originality. Rankings reflect performance across fiction, non-fiction, poetry, and professional writing tasks." : "General models are evaluated across all prompt types including everyday Q&A, analysis, explanation, summarization, and general knowledge tasks. This category represents the broadest measure of overall LLM quality and capability." }
+        </p>
+        <p className="text-zinc-400 text-sm leading-relaxed">
+          Find the top-rated {cat.label.toLowerCase()} AI for your workflow and see how models
+          compare across S, A, B, C, and D tiers. Use the search and filter tools below to narrow
+          down models by name or tier. Click any model to view detailed specifications including
+          pricing, context window size, and license type. Rankings are updated weekly from the
+          latest Arena AI and OpenRouter data.
         </p>
       </section>
       <TierList models={leaderboard} categoryLabel={cat.label} />

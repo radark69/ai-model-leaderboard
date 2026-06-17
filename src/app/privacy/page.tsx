@@ -30,6 +30,37 @@ export default function PrivacyPage() {
         </section>
 
         <section>
+          <h2 className="text-lg font-semibold text-white mb-2">Google AdSense &amp; Cookies</h2>
+          <p className="text-zinc-400">
+            This website uses Google AdSense, a service that displays advertisements using cookies
+            and web beacons. Google AdSense uses the DoubleClick cookie to serve relevant ads based
+            on your browsing history and interests. When you visit our site, Google may collect
+            information about your visit including your IP address, browser type, device type, and
+            pages you have viewed.
+          </p>
+          <p className="text-zinc-400 mt-2">
+            You can opt out of personalized advertising by visiting Google&apos;s
+            <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors ml-1">
+              Ads Settings
+            </a>. You can also opt out of third-party vendor cookies used for personalized advertising
+            by visiting <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors">
+              NAI&apos;s opt-out page
+            </a>.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-white mb-2">Cookie Consent</h2>
+          <p className="text-zinc-400">
+            When you first visit our site, a cookie consent banner allows you to accept or decline
+            non-essential cookies. Essential cookies required for the basic functioning of the site
+            are always active. Your cookie preferences are stored locally and can be updated at any
+            time. Declining cookies will not prevent you from using our website but may affect the
+            relevance of advertisements displayed.
+          </p>
+        </section>
+
+        <section>
           <h2 className="text-lg font-semibold text-white mb-2">Third-Party Links</h2>
           <p className="text-zinc-400">
             Our website contains links to third-party websites, including OpenRouter and
