@@ -2,5 +2,5 @@
   <rect width="1200" height="630" fill="#09090b"/>
   <text x="80" y="320" font-family="system-ui,sans-serif" font-size="64" font-weight="800" fill="white">AI Model Tier List</text>
   <text x="80" y="390" font-family="system-ui,sans-serif" font-size="28" fill="#a1a1aa">Coding &middot; Image Generation &middot; Reasoning &middot; Writing &middot; General</text>
-  <rect x="80" y="450" width="200" height="8" rx="4" fill="#4f46e5"/>
+  <rect x="80" y="450" width="200" height="8" rx="4" fill="#a78bfa"/>
 </svg>

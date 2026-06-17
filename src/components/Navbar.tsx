@@ -12,6 +12,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-14">
           <Link href="/" className="flex items-center gap-2 shrink-0">
+            <img src="/logo.svg" alt="AI" width="24" height="24" className="shrink-0" />
             <span className="text-lg font-bold text-white tracking-tight">
               AI Tier List
             </span>
