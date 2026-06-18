@@ -4,18 +4,35 @@ import Link from "next/link"
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Learn about AI model rankings, ELO scores, and how to choose the best LLM for your needs. In-depth guides and analysis of the AI model landscape.",
+    "Learn about AI model rankings, ELO scores, and how to choose the best LLM for your needs. In-depth guides and analysis of the best ranking AI models in 2026.",
   keywords: [
-    "AI blog", "LLM guide", "AI model comparison", "ELO explained",
-    "choose AI model", "AI model ranking blog", "best LLM guide",
+    "best ranking ai", "AI blog", "LLM guide", "AI model comparison",
+    "ELO explained", "choose AI model", "AI model ranking blog",
+    "AI leaderboard guide", "best LLM guide",
   ],
   openGraph: {
-    title: "Blog \u2014 AI Model Tier List",
+    title: "Blog \u2014 Best Ranking AI",
     description: "Guides and analysis on AI model rankings and how to choose the right LLM.",
   },
 }
 
 const posts = [
+  {
+    slug: "best-ranking-ai-models-2026",
+    title: "Best Ranking AI Models 2026 \u2014 Complete Leaderboard & Tier List",
+    excerpt:
+      "Find the best ranking AI models of 2026 in our comprehensive leaderboard. Compare top LLMs, image generators, and coding assistants by ELO scores.",
+    date: "June 18, 2026",
+    readTime: "6 min read",
+  },
+  {
+    slug: "ai-model-leaderboard-guide",
+    title: "AI Model Leaderboard Guide \u2014 How to Read Rankings & Choose Models",
+    excerpt:
+      "Learn how to read an AI model leaderboard and use tier rankings to choose the best LLM for your needs in 2026.",
+    date: "June 18, 2026",
+    readTime: "5 min read",
+  },
   {
     slug: "how-ai-model-rankings-work",
     title: "How AI Model Rankings Work: A Complete Guide to ELO Scores",

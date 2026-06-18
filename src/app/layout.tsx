@@ -13,14 +13,15 @@ const BASE = "https://bestrankingai.com"
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),
   title: {
-    default: "AI Model Tier List \u2014 Arena Rankings by Category",
-    template: "%s \u2014 AI Model Tier List",
+    default: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard 2026",
+    template: "%s \u2014 Best Ranking AI",
   },
   description:
-    "AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare 340+ AI models from 50+ providers including OpenAI, Anthropic, Google, and Meta by community preference scores, pricing, and context windows.",
+    "Best ranking AI models compared in one leaderboard. AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare 340+ AI models from 50+ providers by community preference scores, pricing, and context windows.",
   keywords: [
-    "AI model tier list", "best AI models", "LLM rankings", "AI leaderboard",
-    "Arena AI ELO", "coding AI ranking", "best language model", "AI comparison",
+    "best ranking ai", "AI model tier list", "best AI models", "LLM rankings",
+    "AI leaderboard", "Arena AI ELO", "best AI model ranking",
+    "coding AI ranking", "best language model", "AI comparison",
     "top AI models 2026", "OpenRouter rankings", "Chatbot Arena",
     "GPT-4 tier", "Claude ranking", "Llama comparison", "AI model pricing",
     "open source LLM ranking", "best coding AI", "AI model benchmark 2026",

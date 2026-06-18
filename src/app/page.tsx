@@ -1,6 +1,21 @@
+import type { Metadata } from "next"
 import { getModels } from "@/lib/models";
 import { CATEGORIES } from "@/lib/types";
 import ProviderIcon from "@/components/ProviderIcon";
+
+export const metadata: Metadata = {
+  title: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard 2026",
+  description:
+    "Find the best ranking AI models in our comprehensive tier list. Compare top AI models by community ELO scores across coding, image generation, reasoning, writing & general use. Updated weekly with the latest Arena AI rankings.",
+  keywords: [
+    "best ranking ai", "AI model tier list", "AI leaderboard 2026",
+    "best AI models ranked", "top AI models comparison",
+  ],
+  openGraph: {
+    title: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard 2026",
+    description: "Find the best ranking AI models compared by community ELO scores. S/A/B/C/D tiers updated weekly.",
+  },
+}
 
 const faqData = [
   {
@@ -215,41 +230,44 @@ export default function Home() {
     <section className="max-w-7xl mx-auto px-4 pb-4">
       <div className="max-w-3xl">
         <h2 className="text-xl font-bold text-white mb-4">
-          About AI Model Tier List
+          Best Ranking AI Models &mdash; Community-Driven Tier List
         </h2>
         <p className="text-zinc-400 text-sm leading-relaxed mb-3">
-          Welcome to the <strong className="text-zinc-200">AI Model Tier List</strong>, the most comprehensive
-          community-driven ranking of AI models available today. Our tier system rates hundreds of
-          language models, image generators, coding assistants, reasoning engines, and creative
-          writing tools using <strong className="text-zinc-200">ELO scores</strong> from Arena AI
-          (formerly LMSYS Chatbot Arena), where real users vote in thousands of blind pairwise
-          comparisons every day.
+          Looking for the <strong className="text-zinc-200">best ranking AI</strong> models?
+          Welcome to the AI Model Tier List, the most comprehensive community-driven ranking of
+          AI models available today. Our tier system rates hundreds of language models, image
+          generators, coding assistants, reasoning engines, and creative writing tools using
+          <strong className="text-zinc-200"> ELO scores</strong> from Arena AI (formerly LMSYS
+          Chatbot Arena), where real users vote in thousands of blind pairwise comparisons every day.
+          This is the definitive <strong className="text-zinc-200">best ranking AI</strong> leaderboard.
         </p>
         <p className="text-zinc-400 text-sm leading-relaxed mb-3">
-          Unlike marketing benchmarks or synthetic tests, our rankings reflect how models actually
-          perform when judged by real people. Each model earns an S/A/B/C/D tier based on its
-          ELO score percentile: <strong className="text-zinc-200">S Tier</strong> (top 5%),
+          Unlike marketing benchmarks or synthetic tests, our <strong className="text-zinc-200">AI model rankings</strong> reflect
+          how models actually perform when judged by real people. Each model earns an S/A/B/C/D tier
+          based on its ELO score percentile: <strong className="text-zinc-200">S Tier</strong> (top 5%),
           <strong className="text-zinc-200">A Tier</strong> (top 20%),
           <strong className="text-zinc-200">B Tier</strong> (top 50%),
           <strong className="text-zinc-200">C Tier</strong> (top 80%), and
-          <strong className="text-zinc-200">D Tier</strong> (bottom 20%). Rankings are updated
-          weekly from the latest Arena AI and OpenRouter data, so you always see the current
-          landscape.
+          <strong className="text-zinc-200">D Tier</strong> (bottom 20%). The
+          <strong className="text-zinc-200"> best ranking AI</strong> models consistently sit at the
+          top of our S Tier, representing the absolute best in each category. Rankings are updated
+          weekly from the latest Arena AI and OpenRouter data.
         </p>
         <p className="text-zinc-400 text-sm leading-relaxed mb-3">
-          Browse rankings by category to find the best model for your specific needs. Whether
-          you are a developer evaluating coding assistants, a researcher comparing reasoning
-          capabilities, or a creator exploring image generation tools, our tier lists help you
-          make informed decisions. Each model page includes detailed specifications, pricing,
+          Browse our <strong className="text-zinc-200">AI model tier list</strong> by category to find
+          the best model for your specific needs. Whether you are a developer evaluating coding
+          assistants, a researcher comparing reasoning capabilities, or a creator exploring image
+          generation tools, our <strong className="text-zinc-200">best ranking AI</strong> tier lists
+          help you make informed decisions. Each model page includes detailed specifications, pricing,
           context window size, and license type so you can compare options side by side.
         </p>
         <p className="text-zinc-400 text-sm leading-relaxed">
           With <strong className="text-zinc-200">{models.length} models</strong> tracked across{" "}
           <strong className="text-zinc-200">{CATEGORIES.length} categories</strong> and{" "}
           <strong className="text-zinc-200">{topLabs.length}+ providers</strong>, this is the
-          most up-to-date AI model leaderboard available. All tiers and ELO scores are calculated
-          from Arena AI blind user votes. Check back every week as new models enter the arena
-          and rankings evolve.
+          most up-to-date <strong className="text-zinc-200">best ranking AI</strong> leaderboard
+          available. All tiers and ELO scores are calculated from Arena AI blind user votes. Check
+          back every week as new models enter the arena and rankings evolve.
         </p>
       </div>
     </section>

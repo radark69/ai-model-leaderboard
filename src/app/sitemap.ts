@@ -30,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
     { url: `${BASE}/how-it-works`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/blog`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.6 },
+    { url: `${BASE}/blog/best-ranking-ai-models-2026`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
+    { url: `${BASE}/blog/ai-model-leaderboard-guide`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/blog/how-ai-model-rankings-work`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/blog/best-ai-models-for-coding-2026`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE}/blog/choosing-right-llm-developers-guide`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },

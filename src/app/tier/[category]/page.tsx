@@ -25,16 +25,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const labels = cat.label.toLowerCase()
 
   return {
-    title: `${cat.label} Tier List`,
-    description: `${cat.label} AI model tier rankings. ${cat.desc}. Top ${labels} models: ${top5}. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare the best ${labels} AI models.`,
+    title: `${cat.label} AI Tier List \u2014 Best Ranking ${cat.label} AI Models 2026`,
+    description: `${cat.label} AI model tier rankings. Best ranking ${labels} AI models compared: ${top5}. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Find the best ${labels} AI for your needs.`,
     keywords: [
-      `${labels} AI model`, `${labels} tier list`, `best ${labels} AI`,
-      `${labels} AI ranking`, `top ${labels} language model`, `${labels} LLM`,
-      `${labels} coding assistant`, `${labels} AI comparison`,
+      `best ranking ai ${labels}`, `${labels} AI model`, `${labels} tier list`,
+      `best ${labels} AI`, `${labels} AI ranking`, `top ${labels} language model`,
+      `${labels} LLM`, `${labels} coding assistant`, `${labels} AI comparison`,
     ],
     openGraph: {
-      title: `${cat.label} Tier List \u2014 AI Model Rankings`,
-      description: `${cat.label} AI model rankings. Top ${labels} models: ${top5}. Arena ELO scores.`,
+      title: `${cat.label} AI Tier List \u2014 Best Ranking ${cat.label} AI Models`,
+      description: `${cat.label} AI model rankings. Top ${labels} models: ${top5}. Arena ELO scores. Best ranking AI models compared.`,
     },
   }
 }
