@@ -18,7 +18,9 @@ export default function BlogPost() {
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How AI Model Rankings Work: A Complete Guide to ELO Scores",
+    headline: "How AI Model Rankings Work: A Guide to ELO Scores",
+    mainEntityOfPage: "https://bestrankingai.com/blog/how-ai-model-rankings-work",
+    image: "https://bestrankingai.com/og-image.png",
     datePublished: "2026-06-15",
     dateModified: "2026-06-15",
     author: {

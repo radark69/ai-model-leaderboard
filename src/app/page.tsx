@@ -228,9 +228,9 @@ export default function Home() {
     {/* Intro Section */}
     <section className="max-w-7xl mx-auto px-4 pb-4">
       <div className="max-w-3xl">
-        <h2 className="text-xl font-bold text-white mb-4">
+        <h1 className="text-xl font-bold text-white mb-4">
           Best Ranking AI Models &mdash; Community-Driven Tier List
-        </h2>
+        </h1>
         <p className="text-zinc-400 text-sm leading-relaxed mb-3">
           Looking for the <strong className="text-zinc-200">best ranking AI</strong> models?
           Welcome to the AI Model Tier List, the most comprehensive community-driven ranking of
@@ -277,6 +277,8 @@ export default function Home() {
         __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
+          "@id": "https://bestrankingai.com/#faq",
+          mainEntityOfPage: "https://bestrankingai.com",
           mainEntity: faqData.map((f) => ({
             "@type": "Question",
             name: f.question,

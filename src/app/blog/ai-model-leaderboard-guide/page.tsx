@@ -19,7 +19,9 @@ export default function BlogPost() {
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "AI Model Leaderboard Guide — How to Read Rankings & Choose Models",
+    headline: "Read AI Rankings & Pick the Best LLM — A Leaderboard Guide",
+    mainEntityOfPage: "https://bestrankingai.com/blog/ai-model-leaderboard-guide",
+    image: "https://bestrankingai.com/og-image.png",
     datePublished: "2026-06-18",
     dateModified: "2026-06-18",
     author: {

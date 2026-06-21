@@ -20,6 +20,8 @@ export default function BlogPost() {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: "The Best AI Models for Coding in 2026",
+    mainEntityOfPage: "https://bestrankingai.com/blog/best-ai-models-for-coding-2026",
+    image: "https://bestrankingai.com/og-image.png",
     datePublished: "2026-06-14",
     dateModified: "2026-06-14",
     author: {

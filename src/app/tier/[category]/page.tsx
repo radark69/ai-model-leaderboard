@@ -66,6 +66,7 @@ export default async function TierPage({ params }: Props) {
       item: {
         "@type": "SoftwareApplication",
         name: model.name,
+        url: `https://bestrankingai.com/models/${model.slug}`,
         applicationCategory: "AI",
         description: `${model.name} by ${model.provider}. Tier: ${info.tier}, ELO: ${info.score}.`,
       },

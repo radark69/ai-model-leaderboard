@@ -57,6 +57,39 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <link rel="mask-icon" href="/favicon.svg" color="#09090b" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://bestrankingai.com/#website",
+                  url: "https://bestrankingai.com",
+                  name: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard",
+                  description: "Best ranking AI models compared in one leaderboard. AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use.",
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: {
+                      "@type": "EntryPoint",
+                      urlTemplate: "https://bestrankingai.com/search?q={search_term_string}",
+                    },
+                    "query-input": "required name=search_term_string",
+                  },
+                },
+                {
+                  "@type": "Organization",
+                  "@id": "https://bestrankingai.com/#organization",
+                  url: "https://bestrankingai.com",
+                  name: "AI Model Tier List",
+                  logo: "https://bestrankingai.com/og-image.png",
+                  sameAs: ["https://twitter.com/aimodeltierlist"],
+                },
+              ],
+            }),
+          }}
+        />
       </head>
       <body className={`${inter.className} min-h-screen flex flex-col`}>
         <Script

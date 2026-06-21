@@ -20,6 +20,8 @@ export default function BlogPost() {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: "Choosing the Right LLM: A Developer's Guide",
+    mainEntityOfPage: "https://bestrankingai.com/blog/choosing-right-llm-developers-guide",
+    image: "https://bestrankingai.com/og-image.png",
     datePublished: "2026-06-13",
     dateModified: "2026-06-13",
     author: {

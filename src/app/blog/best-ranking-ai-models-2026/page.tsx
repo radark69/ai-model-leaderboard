@@ -19,7 +19,9 @@ export default function BlogPost() {
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Best Ranking AI Models 2026 — Complete Leaderboard & Tier List",
+    headline: "Best Ranking AI Models 2026 — Complete Rankings & Tier List",
+    mainEntityOfPage: "https://bestrankingai.com/blog/best-ranking-ai-models-2026",
+    image: "https://bestrankingai.com/og-image.png",
     datePublished: "2026-06-18",
     dateModified: "2026-06-18",
     author: {

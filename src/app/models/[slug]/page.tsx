@@ -92,6 +92,8 @@ export default async function ModelDetail({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": `https://bestrankingai.com/models/${model.slug}#softwareapplication`,
+    url: `https://bestrankingai.com/models/${model.slug}`,
     name: model.name,
     applicationCategory: "AI",
     operatingSystem: "Web",
@@ -102,16 +104,6 @@ export default async function ModelDetail({ params }: Props) {
       priceCurrency: "USD",
       description: `Input: ${model.input_price === 0 ? "Free" : "$" + (model.input_price * 1_000_000).toFixed(2) + "/1M tokens"}, Output: ${model.output_price === 0 ? "Free" : "$" + (model.output_price * 1_000_000).toFixed(2) + "/1M tokens"}`,
     },
-    ...(rankedTiers.length > 0 && {
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: Math.max(...rankedTiers.map(c => model.tiers[c.id]?.score ?? 0)).toString(),
-        bestRating: "2000",
-        worstRating: "0",
-        ratingCount: "1",
-        name: "Arena AI ELO Score",
-      },
-    }),
   }
 
   return (
