@@ -2,34 +2,57 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "How AI Model Rankings Work \u2014 ELO Guide",
+  title: "ELO Scores & AI Rankings Made Simple",
   description:
     "Learn how AI model rankings work using the ELO system. Understand blind pairwise comparisons, Arena AI methodology, and how our S/A/B/C/D tier system translates community preferences into clear rankings.",
   keywords: [
     "ELO score AI", "AI model ranking methodology", "Arena AI explained",
     "how AI rankings work", "LLM benchmark explained", "pairwise comparison AI",
   ],
-  openGraph: {
-    title: "How AI Model Rankings Work \u2014 Complete Guide to ELO Scores",
-    description: "Learn how ELO scores power AI model rankings and how blind pairwise comparisons work.",
+  alternates: {
+    canonical: "https://bestrankingai.com/blog/how-ai-model-rankings-work",
   },
 }
 
 export default function BlogPost() {
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "How AI Model Rankings Work: A Complete Guide to ELO Scores",
+    datePublished: "2026-06-15",
+    dateModified: "2026-06-15",
+    author: {
+      "@type": "Organization",
+      name: "AI Model Tier List Team",
+      url: "https://bestrankingai.com/about",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "AI Model Tier List",
+      url: "https://bestrankingai.com",
+    },
+    description: "Learn how AI model rankings work using the ELO system. Understand blind pairwise comparisons and Arena AI methodology.",
+  }
+
   return (
     <article className="max-w-3xl mx-auto px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
       <div className="mb-8">
         <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
-          How AI Model Rankings Work: A Complete Guide to ELO Scores
+          How AI Model Rankings Work: A Guide to ELO Scores
         </h1>
         <div className="flex items-center gap-3 text-sm text-zinc-500">
           <span>June 15, 2026</span>
           <span className="w-1 h-1 rounded-full bg-zinc-700" />
           <span>6 min read</span>
         </div>
+        <p className="text-xs text-zinc-600 mt-2">By AI Model Tier List Team</p>
       </div>
 
       <div className="prose prose-invert max-w-none text-zinc-300 text-sm leading-relaxed space-y-5">

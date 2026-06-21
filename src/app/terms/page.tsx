@@ -7,9 +7,8 @@ export const metadata: Metadata = {
   keywords: [
     "terms of service", "terms and conditions", "AI site terms", "acceptable use",
   ],
-  openGraph: {
-    title: "Terms & Conditions \u2014 AI Model Tier List",
-    description: "Terms governing the use of AI Model Tier List.",
+  alternates: {
+    canonical: "https://bestrankingai.com/terms",
   },
 }
 

@@ -16,9 +16,10 @@ const TIER_STYLES: Record<string, { color: string; label: string }> = {
 const TIER_ORDER = ["S", "A", "B", "C", "D"]
 
 function formatPrice(n: number) {
-  if (n === 0) return "\u2014"
-  if (n < 0.01) return `$${n.toFixed(4)}`
-  return `$${n.toFixed(2)}`
+  if (n === 0) return "Free"
+  const perM = n * 1_000_000
+  if (perM < 0.01) return `$${perM.toFixed(4)}/1M`
+  return `$${perM.toFixed(2)}/1M`
 }
 
 export default function TierList({
@@ -47,6 +48,10 @@ export default function TierList({
     return result
   }, [models, search, selectedTier])
 
+  const topForChart = useMemo(() => models.slice(0, 10), [models])
+  const maxElo = topForChart.length > 0 ? topForChart[0].info.score : 1
+  const CHART_COLORS = ["#a78bfa", "#818cf8", "#60a5fa", "#38bdf8", "#2dd4bf", "#34d399", "#f59e0b", "#f97316", "#ef4444", "#a78bfa"]
+
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-8">
@@ -57,6 +62,31 @@ export default function TierList({
           Arena AI ELO rankings &mdash; S (top 5%), A (top 20%), B (top 50%), C (top 80%), D (bottom 20%)
         </p>
       </div>
+
+      {/* Top 10 ELO Bar Chart */}
+      {topForChart.length > 0 && (
+        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 mb-8">
+          <h2 className="text-sm font-semibold text-white mb-4">Top 10 {categoryLabel} Models by ELO</h2>
+          <div className="space-y-2">
+            {topForChart.map(({ model, info }, i) => {
+              const barWidth = (info.score / maxElo) * 100
+              return (
+                <div key={model.slug} className="flex items-center gap-3">
+                  <span className="text-xs text-zinc-500 w-5 text-right tabular-nums shrink-0">{i + 1}</span>
+                  <span className="text-xs text-zinc-300 w-48 truncate shrink-0">{model.name}</span>
+                  <div className="flex-1 h-4 bg-zinc-800 rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full"
+                      style={{ width: `${barWidth}%`, backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }}
+                    />
+                  </div>
+                  <span className="text-xs text-zinc-400 tabular-nums w-12 text-right shrink-0">{info.score}</span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-6">
@@ -112,10 +142,10 @@ export default function TierList({
                 ELO
               </th>
               <th className="py-3 px-2 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider w-24">
-                Input
+                Input/1M
               </th>
               <th className="py-3 px-2 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider w-24">
-                Output
+                Output/1M
               </th>
               <th className="py-3 pl-2 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider w-24">
                 Use
@@ -131,7 +161,7 @@ export default function TierList({
                   className="border-b border-zinc-800/50 hover:bg-zinc-800/20 transition-colors group"
                 >
                   <td className="py-3 pr-2 text-sm text-zinc-500 tabular-nums">
-                    {info.rank}
+                    {i + 1}
                   </td>
                   <td className="py-3 px-2">
                     <Link
@@ -194,7 +224,7 @@ export default function TierList({
               className="flex items-center gap-3 bg-zinc-900/50 border border-zinc-800 rounded-lg p-4 hover:border-zinc-600 transition-colors"
             >
               <span className="text-xs text-zinc-500 tabular-nums w-6 shrink-0">
-                {info.rank}
+                {i + 1}
               </span>
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <ProviderIcon provider={model.provider} size={16} />

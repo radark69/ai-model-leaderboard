@@ -7,9 +7,8 @@ export const metadata: Metadata = {
   keywords: [
     "privacy policy", "AI site privacy", "data protection", "cookie policy",
   ],
-  openGraph: {
-    title: "Privacy Policy \u2014 AI Model Tier List",
-    description: "How AI Model Tier List handles your data and privacy.",
+  alternates: {
+    canonical: "https://bestrankingai.com/privacy",
   },
 }
 

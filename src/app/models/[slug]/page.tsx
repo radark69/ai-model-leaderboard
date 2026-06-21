@@ -22,27 +22,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tierStr = ranked.length
     ? `Rankings: ${ranked.map((c) => `${c.label} Tier ${model.tiers[c.id]?.tier}`).join(", ")}.`
     : ""
-  const bestTier = ranked.length > 0 ? Math.max(...ranked.map(c => model.tiers[c.id]?.score ?? 0)) : ""
+  const bestCategory = ranked.length > 0 ? ranked.reduce((best, c) => {
+    const score = model.tiers[c.id]?.score ?? 0
+    const bestScore = model.tiers[best.id]?.score ?? 0
+    return score > bestScore ? c : best
+  }) : null
 
   return {
     title: `${model.name} \u2014 AI Model Details & Rankings`,
-    description: `${model.name} by ${model.provider}. ${tierStr} Context: ${model.context_window.toLocaleString()} tokens. Input: $${model.input_price}/M, Output: $${model.output_price}/M. License: ${model.license}.`,
+    description: `${model.name} by ${model.provider}. ${tierStr} Context: ${model.context_window.toLocaleString()} tokens. Input: ${model.input_price === 0 ? "Free" : "$" + (model.input_price * 1_000_000).toFixed(2) + "/1M"}, Output: ${model.output_price === 0 ? "Free" : "$" + (model.output_price * 1_000_000).toFixed(2) + "/1M"}. License: ${model.license}.`,
     keywords: [
       model.name, `${model.provider} AI`, `${model.name} ELO`, `${model.name} pricing`,
       `${model.provider} model`, `AI model ${model.name}`,
       ...ranked.map(c => `${c.label} AI ${model.name}`),
     ],
-    openGraph: {
-      title: `${model.name} \u2014 AI Model Tier List`,
-      description: `${model.name} by ${model.provider}. Best tier: ${ranked[0]?.label ?? "N/A"} ${bestTier ? `(${bestTier} ELO)` : ""}. ${tierStr}`,
+    alternates: {
+      canonical: `https://bestrankingai.com/models/${model.slug}`,
     },
   }
 }
 
 function formatPrice(n: number) {
-  if (n === 0) return "\u2014"
-  if (n < 0.01) return `$${n.toFixed(4)}`
-  return `$${n.toFixed(2)}`
+  if (n === 0) return "Free"
+  const perM = n * 1_000_000
+  if (perM < 0.01) return `$${perM.toFixed(4)}/1M`
+  return `$${perM.toFixed(2)}/1M`
 }
 
 function formatContext(n: number) {
@@ -96,7 +100,7 @@ export default async function ModelDetail({ params }: Props) {
       "@type": "Offer",
       price: model.input_price + model.output_price > 0 ? Math.min(model.input_price, model.output_price) : 0,
       priceCurrency: "USD",
-      description: `Input: $${model.input_price}/M tokens, Output: $${model.output_price}/M tokens`,
+      description: `Input: ${model.input_price === 0 ? "Free" : "$" + (model.input_price * 1_000_000).toFixed(2) + "/1M tokens"}, Output: ${model.output_price === 0 ? "Free" : "$" + (model.output_price * 1_000_000).toFixed(2) + "/1M tokens"}`,
     },
     ...(rankedTiers.length > 0 && {
       aggregateRating: {
@@ -128,8 +132,8 @@ export default async function ModelDetail({ params }: Props) {
           {model.name} is a{model.license === "open" ? "n open-weights" : " "}
           AI model developed by {model.provider}, offering a context window of{" "}
           {model.context_window.toLocaleString()} tokens. It is priced at{" "}
-          ${model.input_price.toFixed(4)} per million input tokens and $
-          {model.output_price.toFixed(4)} per million output tokens.
+          {model.input_price === 0 ? "Free" : `$${(model.input_price * 1_000_000).toFixed(2)}`} per million input tokens and{" "}
+          {model.output_price === 0 ? "Free" : `$${(model.output_price * 1_000_000).toFixed(2)}`} per million output tokens.
           {rankedTiers.length > 0 ? ` ${model.name} achieves its strongest performance in the ${rankedTiers[0].label} category with a ${model.tiers[rankedTiers[0].id]?.tier} tier ranking (ELO ${model.tiers[rankedTiers[0].id]?.score}).` : ""}
           {rankedTiers.length > 1 ? ` It also ranks well in ${rankedTiers.slice(1, 3).map(c => `${c.label} (${model.tiers[c.id]?.tier} tier)`).join(" and ")}.` : ""}
           {" "}Use the tier links above to see how this model compares against competitors in each category, or use the compare tool to evaluate it side by side with other models.

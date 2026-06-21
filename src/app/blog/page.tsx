@@ -10,16 +10,15 @@ export const metadata: Metadata = {
     "ELO explained", "choose AI model", "AI model ranking blog",
     "AI leaderboard guide", "best LLM guide",
   ],
-  openGraph: {
-    title: "Blog \u2014 Best Ranking AI",
-    description: "Guides and analysis on AI model rankings and how to choose the right LLM.",
+  alternates: {
+    canonical: "https://bestrankingai.com/blog",
   },
 }
 
 const posts = [
   {
     slug: "best-ranking-ai-models-2026",
-    title: "Best Ranking AI Models 2026 \u2014 Complete Leaderboard & Tier List",
+    title: "Best AI Models 2026: Rankings & Tier List",
     excerpt:
       "Find the best ranking AI models of 2026 in our comprehensive leaderboard. Compare top LLMs, image generators, and coding assistants by ELO scores.",
     date: "June 18, 2026",
@@ -27,7 +26,7 @@ const posts = [
   },
   {
     slug: "ai-model-leaderboard-guide",
-    title: "AI Model Leaderboard Guide \u2014 How to Read Rankings & Choose Models",
+    title: "Read AI Rankings & Pick the Best LLM",
     excerpt:
       "Learn how to read an AI model leaderboard and use tier rankings to choose the best LLM for your needs in 2026.",
     date: "June 18, 2026",
@@ -35,7 +34,7 @@ const posts = [
   },
   {
     slug: "how-ai-model-rankings-work",
-    title: "How AI Model Rankings Work: A Complete Guide to ELO Scores",
+    title: "ELO Scores & AI Rankings Made Simple",
     excerpt:
       "Learn how ELO scores power AI model rankings, how blind pairwise comparisons work, and why Arena AI is the most trusted benchmark for LLM quality.",
     date: "June 15, 2026",
@@ -43,7 +42,7 @@ const posts = [
   },
   {
     slug: "best-ai-models-for-coding-2026",
-    title: "The Best AI Models for Coding in 2026",
+    title: "Best AI Coding Assistants Ranked for 2026",
     excerpt:
       "A comprehensive comparison of AI coding assistants ranked by community preference. Find out which models excel at code generation, debugging, and software development.",
     date: "June 14, 2026",
@@ -51,7 +50,7 @@ const posts = [
   },
   {
     slug: "choosing-right-llm-developers-guide",
-    title: "Choosing the Right LLM: A Developer's Guide",
+    title: "LLM Selection Guide for Developers",
     excerpt:
       "A practical guide for developers evaluating AI models. Compare pricing, context windows, licensing, and performance across the top LLMs available today.",
     date: "June 13, 2026",

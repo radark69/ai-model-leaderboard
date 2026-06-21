@@ -11,9 +11,8 @@ export const metadata: Metadata = {
     "best ranking ai", "AI model tier list", "AI leaderboard 2026",
     "best AI models ranked", "top AI models comparison",
   ],
-  openGraph: {
-    title: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard 2026",
-    description: "Find the best ranking AI models compared by community ELO scores. S/A/B/C/D tiers updated weekly.",
+  alternates: {
+    canonical: "https://bestrankingai.com",
   },
 }
 

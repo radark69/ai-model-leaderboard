@@ -4,6 +4,9 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The page you are looking for does not exist. Browse AI model rankings or return home.",
+  alternates: {
+    canonical: "https://bestrankingai.com/404",
+  },
 }
 
 export default function NotFound() {

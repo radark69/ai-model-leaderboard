@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Best Ranking AI Models 2026 \u2014 Complete Leaderboard & Tier List",
+  title: "Best AI Models 2026: Rankings & Tier List",
   description:
     "Find the best ranking AI models of 2026 in our comprehensive leaderboard. Compare top LLMs, image generators, and coding assistants by ELO scores. Updated weekly with Arena AI rankings.",
   keywords: [
@@ -10,27 +10,50 @@ export const metadata: Metadata = {
     "best AI models 2026", "AI model comparison", "LLM leaderboard 2026",
     "top rated AI models", "AI model tier list 2026",
   ],
-  openGraph: {
-    title: "Best Ranking AI Models 2026 \u2014 Complete Leaderboard & Tier List",
-    description: "Find the best ranking AI models of 2026. Compare 340+ models by ELO scores, pricing, and capabilities.",
+  alternates: {
+    canonical: "https://bestrankingai.com/blog/best-ranking-ai-models-2026",
   },
 }
 
 export default function BlogPost() {
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Best Ranking AI Models 2026 — Complete Leaderboard & Tier List",
+    datePublished: "2026-06-18",
+    dateModified: "2026-06-18",
+    author: {
+      "@type": "Organization",
+      name: "AI Model Tier List Team",
+      url: "https://bestrankingai.com/about",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "AI Model Tier List",
+      url: "https://bestrankingai.com",
+    },
+    description: "Find the best ranking AI models of 2026 in our comprehensive leaderboard. Compare top LLMs, image generators, and coding assistants by ELO scores.",
+  }
+
   return (
     <article className="max-w-3xl mx-auto px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
       <div className="mb-8">
         <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
-          Best Ranking AI Models 2026 — Complete Leaderboard & Tier List
+          Best Ranking AI Models 2026 — Complete Rankings & Tier List
         </h1>
         <div className="flex items-center gap-3 text-sm text-zinc-500">
           <span>June 18, 2026</span>
           <span className="w-1 h-1 rounded-full bg-zinc-700" />
           <span>6 min read</span>
         </div>
+        <p className="text-xs text-zinc-600 mt-2">By AI Model Tier List Team</p>
       </div>
 
       <div className="prose prose-invert max-w-none text-zinc-300 text-sm leading-relaxed space-y-5">

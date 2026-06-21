@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Choosing the Right LLM: A Developer's Guide",
+  title: "LLM Selection Guide for Developers",
   description:
     "A practical guide for developers evaluating AI models. Compare pricing, context windows, licensing, and performance across the top LLMs to find the best model for your specific use case and budget.",
   keywords: [
@@ -10,15 +10,37 @@ export const metadata: Metadata = {
     "AI pricing comparison", "context window guide", "open vs closed LLM",
     "developer AI guide", "select AI model",
   ],
-  openGraph: {
-    title: "Choosing the Right LLM: A Developer's Guide",
-    description: "Compare pricing, context windows, licensing, and performance to find the best AI model for your needs.",
+  alternates: {
+    canonical: "https://bestrankingai.com/blog/choosing-right-llm-developers-guide",
   },
 }
 
 export default function BlogPost() {
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Choosing the Right LLM: A Developer's Guide",
+    datePublished: "2026-06-13",
+    dateModified: "2026-06-13",
+    author: {
+      "@type": "Organization",
+      name: "AI Model Tier List Team",
+      url: "https://bestrankingai.com/about",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "AI Model Tier List",
+      url: "https://bestrankingai.com",
+    },
+    description: "A practical guide for developers evaluating AI models. Compare pricing, context windows, licensing, and performance across the top LLMs.",
+  }
+
   return (
     <article className="max-w-3xl mx-auto px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
       <div className="mb-8">
         <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
           &larr; Back to Blog
@@ -31,6 +53,7 @@ export default function BlogPost() {
           <span className="w-1 h-1 rounded-full bg-zinc-700" />
           <span>5 min read</span>
         </div>
+        <p className="text-xs text-zinc-600 mt-2">By AI Model Tier List Team</p>
       </div>
 
       <div className="prose prose-invert max-w-none text-zinc-300 text-sm leading-relaxed space-y-5">

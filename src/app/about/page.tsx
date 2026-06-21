@@ -8,9 +8,8 @@ export const metadata: Metadata = {
     "about AI tier list", "AI model rankings", "how AI models are ranked",
     "Arena ELO explained", "AI leaderboard",
   ],
-  openGraph: {
-    title: "About Us \u2014 AI Model Tier List",
-    description: "Learn how AI Model Tier List ranks the best AI models using Arena ELO scores.",
+  alternates: {
+    canonical: "https://bestrankingai.com/about",
   },
 }
 

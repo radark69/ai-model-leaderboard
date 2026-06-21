@@ -8,9 +8,8 @@ export const metadata: Metadata = {
   keywords: [
     "contact AI tier list", "report issue", "feedback", "AI rankings support",
   ],
-  openGraph: {
-    title: "Contact Us \u2014 AI Model Tier List",
-    description: "Contact the AI Model Tier List team for feedback, issues, or inquiries.",
+  alternates: {
+    canonical: "https://bestrankingai.com/contact",
   },
 }
 

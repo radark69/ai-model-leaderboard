@@ -6,6 +6,7 @@ import { CATEGORIES } from "@/lib/types"
 
 const BASE = "https://bestrankingai.com"
 import TierList from "@/components/TierList"
+import type { MetadataRoute } from "next"
 
 interface Props {
   params: Promise<{ category: string }>
@@ -25,16 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const labels = cat.label.toLowerCase()
 
   return {
-    title: `${cat.label} AI Tier List \u2014 Best Ranking ${cat.label} AI Models 2026`,
+    title: `Best ${cat.label} AI Models 2026`,
     description: `${cat.label} AI model tier rankings. Best ranking ${labels} AI models compared: ${top5}. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Find the best ${labels} AI for your needs.`,
     keywords: [
       `best ranking ai ${labels}`, `${labels} AI model`, `${labels} tier list`,
       `best ${labels} AI`, `${labels} AI ranking`, `top ${labels} language model`,
       `${labels} LLM`, `${labels} coding assistant`, `${labels} AI comparison`,
     ],
-    openGraph: {
-      title: `${cat.label} AI Tier List \u2014 Best Ranking ${cat.label} AI Models`,
-      description: `${cat.label} AI model rankings. Top ${labels} models: ${top5}. Arena ELO scores. Best ranking AI models compared.`,
+    alternates: {
+      canonical: `${BASE}/tier/${cat.id}`,
     },
   }
 }

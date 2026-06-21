@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "AI Model Leaderboard Guide \u2014 How to Read Rankings & Choose Models",
+    title: "Read AI Rankings & Pick the Best LLM",
   description:
     "Learn how to read an AI model leaderboard and use tier rankings to choose the best LLM for your needs. Complete guide to ELO scores, tier systems, and model comparison in 2026.",
   keywords: [
@@ -10,27 +10,50 @@ export const metadata: Metadata = {
     "AI tier list explained", "ELO score guide", "AI model comparison",
     "LLM ranking explained", "AI leaderboard 2026",
   ],
-  openGraph: {
-    title: "AI Model Leaderboard Guide \u2014 How to Read Rankings & Choose Models",
-    description: "Learn how to read an AI model leaderboard and use tier rankings to choose the best LLM for your needs.",
+  alternates: {
+    canonical: "https://bestrankingai.com/blog/ai-model-leaderboard-guide",
   },
 }
 
 export default function BlogPost() {
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "AI Model Leaderboard Guide — How to Read Rankings & Choose Models",
+    datePublished: "2026-06-18",
+    dateModified: "2026-06-18",
+    author: {
+      "@type": "Organization",
+      name: "AI Model Tier List Team",
+      url: "https://bestrankingai.com/about",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "AI Model Tier List",
+      url: "https://bestrankingai.com",
+    },
+    description: "Learn how to read an AI model leaderboard and use tier rankings to choose the best LLM for your needs.",
+  }
+
   return (
     <article className="max-w-3xl mx-auto px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
       <div className="mb-8">
         <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
-          AI Model Leaderboard Guide — How to Read Rankings & Choose Models
+          Read AI Rankings & Pick the Best LLM — A Leaderboard Guide
         </h1>
         <div className="flex items-center gap-3 text-sm text-zinc-500">
           <span>June 18, 2026</span>
           <span className="w-1 h-1 rounded-full bg-zinc-700" />
           <span>5 min read</span>
         </div>
+        <p className="text-xs text-zinc-600 mt-2">By AI Model Tier List Team</p>
       </div>
 
       <div className="prose prose-invert max-w-none text-zinc-300 text-sm leading-relaxed space-y-5">
