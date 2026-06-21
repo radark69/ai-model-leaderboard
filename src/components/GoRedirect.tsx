@@ -2,8 +2,6 @@
 
 import { useEffect } from "react"
 
-const AFFILIATE = "YOUR_AFFILIATE_ID"
-
 export default function GoRedirect({ slug }: { slug: string }) {
   useEffect(() => {
     const modelId = slug.replace(/--/g, "/")
@@ -15,7 +13,7 @@ export default function GoRedirect({ slug }: { slug: string }) {
         value: 1,
       })
     }
-    window.location.href = `https://openrouter.ai/models/${modelId}?affiliate=${AFFILIATE}`
+    window.location.href = `https://openrouter.ai/models/${modelId}`
   }, [slug])
 
   return (
