@@ -146,12 +146,24 @@ export default async function ModelDetail({ params }: Props) {
                   {model.provider}
                 </p>
               </div>
-            <a
-              href={`/go/${model.slug}`}
-              className="inline-block bg-terracotta hover:bg-terracotta-dark text-white px-6 py-2.5 rounded-button text-sm font-medium transition-all duration-200 text-center shrink-0 hover:shadow-glow"
-            >
-              Use on OpenRouter &rarr;
-            </a>
+            <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+              <a
+                href={`/go/${model.slug}`}
+                className="inline-block bg-terracotta hover:bg-terracotta-dark text-white px-6 py-2.5 rounded-button text-sm font-medium transition-all duration-200 text-center hover:shadow-glow"
+              >
+                Use on OpenRouter &rarr;
+              </a>
+              {model.provider === "google" && (
+                <a
+                  href="https://aistudio.google.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block bg-brand-surface-elevated border border-brand-hairline hover:border-terracotta/30 text-brand-ink px-6 py-2.5 rounded-button text-sm font-medium transition-all duration-200 text-center hover:shadow-card-hover"
+                >
+                  Try on AI Studio &rarr;
+                </a>
+              )}
+            </div>
           </div>
 
           {rankedTiers.length > 0 && (

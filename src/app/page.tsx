@@ -107,7 +107,7 @@ export default function Home() {
     { id: 7, name: "Goblins", description: "Education AI app for tutoring" },
     { id: 8, name: "Hermes Agent", description: "Self-improving AI agent" },
     { id: 9, name: "Ditto", description: "Personalized AI matchmaking service" },
-    { id: 10, name: "Adstart", description: "All your e-commerce data in one place" },
+    { id: 10, name: "AI Studio", description: "Google's platform for Gemini models", url: "https://aistudio.google.com/" },
   ]
 
   return (

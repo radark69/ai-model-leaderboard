@@ -5,7 +5,7 @@ import ProviderIcon from "@/components/ProviderIcon"
 interface HomeCardsProps {
   topModels: { slug: string; name: string; provider: string; score: number; rank: number }[]
   topLabs: { provider: string; count: number }[]
-  apps: { id: number; name: string; description: string }[]
+  apps: { id: number; name: string; description: string; url?: string }[]
   maxScore: number
   maxCount: number
   totalModels: number
@@ -112,15 +112,24 @@ export default function HomeCards({ topModels, topLabs, apps, maxScore, maxCount
             Top opted-in applications by AI Gateway token volume this week
           </p>
           <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-            {apps.map((app) => (
-              <div key={app.id} className="flex items-start gap-2">
-                <span className="text-brand-ink-subtle text-sm w-5 shrink-0 tabular-nums">{app.id}</span>
-                <div>
-                  <div className="text-brand-ink text-sm font-medium">{app.name}</div>
-                  <div className="text-brand-ink-muted text-xs">{app.description}</div>
+            {apps.map((app) => {
+              const inner = (
+                <div className="flex items-start gap-2">
+                  <span className="text-brand-ink-subtle text-sm w-5 shrink-0 tabular-nums">{app.id}</span>
+                  <div>
+                    <div className="text-brand-ink text-sm font-medium">{app.name}</div>
+                    <div className="text-brand-ink-muted text-xs">{app.description}</div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+              return app.url ? (
+                <a key={app.id} href={app.url} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+                  {inner}
+                </a>
+              ) : (
+                <div key={app.id}>{inner}</div>
+              )
+            })}
           </div>
         </div>
 
