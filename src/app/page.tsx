@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { getModels, getLastUpdated } from "@/lib/models"
 import { CATEGORIES } from "@/lib/types"
 import HomeCards from "@/components/HomeCards"
+import SearchBar from "@/components/SearchBar"
 
 export const metadata: Metadata = {
   title: "Best Ranking AI Models \u2014 Tier List & Leaderboard 2026",
@@ -112,23 +113,18 @@ export default function Home() {
 
   return (
     <>
-      <section className="max-w-7xl mx-auto px-4 pt-8 pb-4 relative">
-        <div className="orb orb-terracotta" style={{ width: 400, height: 400, top: -120, left: -100, opacity: 0.1 }} />
-        <div className="orb orb-amber" style={{ width: 350, height: 350, top: 200, right: -120, opacity: 0.08 }} />
-        <div className="orb orb-lavender" style={{ width: 300, height: 300, bottom: -100, left: '30%', opacity: 0.06 }} />
-        <div className="max-w-3xl">
-          <h1 className="text-2xl md:text-3xl font-bold text-brand-ink mb-4">
-            Best Ranking AI Models &mdash; Community-Driven Tier List
+      <section className="max-w-7xl mx-auto px-4 pt-12 pb-8 relative text-center">
+        <div className="orb orb-terracotta" style={{ width: 500, height: 500, top: -200, left: '50%', transform: 'translateX(-50%)', opacity: 0.08 }} />
+        <div className="orb orb-amber" style={{ width: 350, height: 350, top: 100, right: -100, opacity: 0.06 }} />
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-b from-brand-ink via-terracotta-light to-terracotta">
+            Best Ranking AI Models
           </h1>
-          <p className="text-brand-ink-muted text-sm leading-relaxed mb-3">
-            Looking for the <strong className="text-brand-ink">best ranking AI</strong> models?
-            Welcome to the AI Model Tier List, the most comprehensive community-driven ranking of
-            AI models available today. Our tier system rates hundreds of language models, image
-            generators, coding assistants, reasoning engines, and creative writing tools using
-            <strong className="text-brand-ink"> ELO scores</strong> from Arena AI (formerly LMSYS
-            Chatbot Arena), where real users vote in thousands of blind pairwise comparisons every day.
-            This is the definitive <strong className="text-brand-ink">best ranking AI</strong> leaderboard.
+          <p className="text-brand-ink-muted text-sm md:text-base max-w-2xl mx-auto mb-8">
+            Community-driven tier list ranking 340+ AI models by real ELO scores.
+            Find the <strong className="text-brand-ink">best AI</strong> for coding, image generation, reasoning &amp; more.
           </p>
+          <SearchBar models={models} />
           <p className="text-xs text-brand-ink-subtle mt-4">
             Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
           </p>

@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { CATEGORIES } from "@/lib/types"
+import { Sparkles, GitCompare, ArrowRight } from "lucide-react"
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -12,7 +13,9 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-14">
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
-            <img src="/logo.svg" alt="AI Tier List" width="24" height="24" className="shrink-0" />
+            <div className="bg-gradient-to-br from-terracotta to-amber p-1.5 rounded-lg">
+              <Sparkles size={16} className="text-white" />
+            </div>
             <span className="text-lg font-bold text-brand-ink tracking-tight">
               AI Tier List
             </span>
@@ -54,12 +57,13 @@ export default function Navbar() {
             </Link>
             <Link
               href="/compare"
-              className={`px-3 py-1.5 rounded-button text-sm font-medium transition-all duration-200 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-button text-sm font-medium transition-all duration-200 ${
                 pathname === "/compare"
                   ? "text-terracotta bg-terracotta/10"
                   : "text-brand-ink-muted hover:text-brand-ink hover:bg-brand-surface-elevated/50"
               }`}
             >
+              <GitCompare size={14} />
               Compare
             </Link>
           </nav>
