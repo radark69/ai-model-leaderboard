@@ -79,7 +79,6 @@ export default function RootLayout({
                   url: "https://bestrankingai.com",
                   name: "AI Model Tier List",
                   logo: "https://bestrankingai.com/og-image.png",
-                  sameAs: ["https://twitter.com/aimodeltierlist"],
                 },
               ],
             }),

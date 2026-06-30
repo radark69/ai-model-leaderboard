@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const ranked = CATEGORIES.filter((c) => model.tiers[c.id])
   const tierStr = ranked.length
-    ? `Rankings: ${ranked.map((c) => `${c.label} Tier ${model.tiers[c.id]?.tier}`).join(", ")}.`
+    ? ranked.map((c) => `${c.label}: ${model.tiers[c.id]?.tier}`).join(", ")
     : ""
   const bestCategory = ranked.length > 0 ? ranked.reduce((best, c) => {
     const score = model.tiers[c.id]?.score ?? 0
@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }) : null
 
   return {
-    title: `${model.name} \u2014 AI Model Rankings`,
-    description: `${model.name} by ${model.provider}. ${tierStr} View pricing, context window, license & similar models.`,
+    title: model.name,
+    description: `${model.name} by ${model.provider}. ${tierStr} Check pricing, context & more.`,
     keywords: [
       model.name, `${model.provider} AI`, `${model.name} ELO`, `${model.name} pricing`,
       `${model.provider} model`, `AI model ${model.name}`,

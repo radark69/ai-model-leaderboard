@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const model = getModelBySlug(slug)
   if (!model) return {}
   return {
-    title: `Use ${model.name} on OpenRouter \u2014 ${model.provider}`,
-    description: `Redirecting to ${model.name} by ${model.provider} on OpenRouter. Compare pricing, ELO scores, and specifications before using this model.`,
+    title: `${model.name} on OpenRouter`,
+    description: `Use ${model.name} by ${model.provider} on OpenRouter. Check pricing, scores & specs.`,
     robots: { index: false },
     alternates: {
       canonical: `https://bestrankingai.com/go/${model.slug}`,
