@@ -18,7 +18,10 @@ export default function GoRedirect({ slug }: { slug: string }) {
 
   return (
     <div className="flex items-center justify-center min-h-[50vh]">
-      <p className="text-zinc-400">Redirecting to OpenRouter...</p>
+      <div className="text-center">
+        <h2 className="text-lg font-semibold text-brand-ink mb-2">Redirecting to OpenRouter</h2>
+        <p className="text-zinc-400">Taking you to the model page on OpenRouter...</p>
+      </div>
     </div>
   )
 }

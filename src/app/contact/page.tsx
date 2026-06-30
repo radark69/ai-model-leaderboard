@@ -28,18 +28,12 @@ export default function ContactPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-2">GitHub Issues</h2>
+          <h2 className="text-lg font-semibold text-white mb-2">Report an Issue</h2>
           <p className="text-zinc-400">
-            <a
-              href="https://github.com/radark69/ai-model-leaderboard/issues"
-              className="text-terracotta hover:text-terracotta-light transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open an issue on GitHub &rarr;
-            </a>
+            Found a bug or missing model? We review all submissions during our weekly data update.
+            Email us at <a href="mailto:contact@bestrankingai.com" className="text-terracotta hover:text-terracotta-light transition-colors">contact@bestrankingai.com</a>
             <br />
-            Report bugs, request features, or submit data corrections.
+            or reach out on social media for the fastest response.
           </p>
         </section>
 
