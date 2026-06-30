@@ -9,7 +9,7 @@ const TIER_STYLES: Record<string, { color: string; label: string; glow: string }
   S: { color: "text-amber-300 border-amber-500/40 bg-amber-500/10", label: "S", glow: "glow-amber" },
   A: { color: "text-teal-300 border-teal-500/40 bg-teal-500/10", label: "A", glow: "glow-teal" },
   B: { color: "text-emerald-300 border-emerald-500/40 bg-emerald-500/10", label: "B", glow: "glow-emerald" },
-  C: { color: "text-terracotta border-terracotta/40 bg-terracotta/10", label: "C", glow: "glow-terracotta" },
+  C: { color: "text-terracotta-light border-terracotta/40 bg-terracotta/10", label: "C", glow: "glow-terracotta" },
   D: { color: "text-red-400 border-red-500/40 bg-red-500/10", label: "D", glow: "glow-red" },
 }
 

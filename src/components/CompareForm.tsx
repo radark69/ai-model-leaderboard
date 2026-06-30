@@ -17,7 +17,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
     S: "bg-amber-500/20 text-amber-300",
     A: "bg-teal-500/20 text-teal-300",
     B: "bg-emerald-500/20 text-emerald-300",
-    C: "bg-terracotta/20 text-terracotta",
+    C: "bg-terracotta/20 text-terracotta-light",
     D: "bg-red-500/20 text-red-300",
   }
 

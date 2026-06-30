@@ -57,7 +57,7 @@ const TIER_BG: Record<string, string> = {
   S: "bg-amber-500/20 text-amber-300 border-amber-500/30 glow-amber",
   A: "bg-teal-500/20 text-teal-300 border-teal-500/30 glow-teal",
   B: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30 glow-emerald",
-  C: "bg-terracotta/20 text-terracotta border-terracotta/30 glow-terracotta",
+  C: "bg-terracotta/20 text-terracotta-light border-terracotta/30 glow-terracotta",
   D: "bg-red-500/20 text-red-300 border-red-500/30 glow-red",
 }
 
@@ -200,7 +200,7 @@ export default async function ModelDetail({ params }: Props) {
                   model.license === "open"
                     ? "bg-teal-500/20 text-teal-300 border border-teal-500/30 glow-teal"
                     : model.license === "closed"
-                      ? "bg-terracotta/20 text-terracotta border border-terracotta/30"
+                      ? "bg-terracotta/20 text-terracotta-light border border-terracotta/30"
                       : "bg-brand-surface-elevated text-brand-ink-muted"
                 }`}
               >

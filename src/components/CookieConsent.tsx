@@ -43,7 +43,7 @@ export default function CookieConsent() {
           </button>
           <button
             onClick={accept}
-            className="px-4 py-2 text-xs font-medium text-white bg-terracotta rounded-button hover:bg-terracotta-dark transition-all duration-200 hover:shadow-glow"
+            className="px-4 py-2 text-sm font-semibold text-white bg-terracotta rounded-button hover:bg-terracotta-dark transition-all duration-200 hover:shadow-glow"
           >
             Accept
           </button>

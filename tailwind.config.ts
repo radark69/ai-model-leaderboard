@@ -16,7 +16,7 @@ const config: Config = {
           "surface-soft": "#1f1e1b",
           ink: "#faf9f5",
           "ink-muted": "#a09d96",
-          "ink-subtle": "#6c6a64",
+          "ink-subtle": "#8a857a",
           hairline: "#2a2724",
           "hairline-strong": "#3a3632",
         },
