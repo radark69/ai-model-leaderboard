@@ -48,10 +48,11 @@ export default function CompareForm({ models }: { models: Model[] }) {
         Select two models to compare ELO scores, pricing, context windows, and tier rankings side by side.
       </p>
       <p className="text-brand-ink-muted text-sm mb-8">
-        Our comparison tool lets you evaluate any two AI models across all five categories — general,
+        Our comparison tool evaluates any two AI models across all five categories — general,
         coding, image generation, reasoning, and creative writing. See which model wins in each
-        category and find the best AI for your specific needs.
+        category and find the best AI for your needs.
       </p>
+      <h2 className="text-lg font-semibold text-brand-ink mb-4">Select Models to Compare</h2>
 
       <div className="grid grid-cols-2 gap-4 mb-8">
         <div>
@@ -92,6 +93,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
 
       {a && b && (
         <div>
+          <h2 className="text-lg font-semibold text-brand-ink mb-4">Category Comparison</h2>
           <div className="grid grid-cols-[1fr_1fr_1fr] gap-4 mb-6">
             <div />
             <div className="bg-brand-surface rounded-card-lg border border-brand-hairline p-4 text-center">
