@@ -5,12 +5,12 @@ import Link from "next/link"
 import type { Model, TierInfo } from "@/lib/types"
 import ProviderIcon from "@/components/ProviderIcon"
 
-const TIER_STYLES: Record<string, { color: string; label: string }> = {
-  S: { color: "text-violet-400 border-violet-500/30 bg-violet-500/10", label: "S" },
-  A: { color: "text-blue-400 border-blue-500/30 bg-blue-500/10", label: "A" },
-  B: { color: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10", label: "B" },
-  C: { color: "text-amber-400 border-amber-500/30 bg-amber-500/10", label: "C" },
-  D: { color: "text-red-400 border-red-500/30 bg-red-500/10", label: "D" },
+const TIER_STYLES: Record<string, { color: string; label: string; glow: string }> = {
+  S: { color: "text-amber-300 border-amber-500/40 bg-amber-500/10", label: "S", glow: "glow-amber" },
+  A: { color: "text-teal-300 border-teal-500/40 bg-teal-500/10", label: "A", glow: "glow-teal" },
+  B: { color: "text-emerald-300 border-emerald-500/40 bg-emerald-500/10", label: "B", glow: "glow-emerald" },
+  C: { color: "text-terracotta border-terracotta/40 bg-terracotta/10", label: "C", glow: "glow-terracotta" },
+  D: { color: "text-red-400 border-red-500/40 bg-red-500/10", label: "D", glow: "glow-red" },
 }
 
 const TIER_ORDER = ["S", "A", "B", "C", "D"]
@@ -50,7 +50,7 @@ export default function TierList({
 
   const topForChart = useMemo(() => models.slice(0, 10), [models])
   const maxElo = topForChart.length > 0 ? topForChart[0].info.score : 1
-  const CHART_COLORS = ["#a78bfa", "#818cf8", "#60a5fa", "#38bdf8", "#2dd4bf", "#34d399", "#f59e0b", "#f97316", "#ef4444", "#a78bfa"]
+  const CHART_COLORS = ["#cc785c", "#e08a6e", "#e8a55a", "#5db8a6", "#34d399", "#60a5fa", "#a78bfa", "#f472b6", "#fb923c", "#cc785c"]
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
@@ -58,29 +58,39 @@ export default function TierList({
         <h1 className="text-3xl font-bold text-white mt-2 mb-1">
           {categoryLabel}
         </h1>
-        <p className="text-zinc-400 text-sm">
+        <p className="text-brand-ink-muted text-sm">
           Arena AI ELO rankings &mdash; S (top 5%), A (top 20%), B (top 50%), C (top 80%), D (bottom 20%)
         </p>
       </div>
 
-      {/* Top 10 ELO Bar Chart */}
       {topForChart.length > 0 && (
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 mb-8">
-          <h2 className="text-sm font-semibold text-white mb-4">Top 10 {categoryLabel} Models by ELO</h2>
-          <div className="space-y-2">
+        <div className="bg-brand-surface border border-brand-hairline rounded-card p-6 mb-8 relative overflow-hidden">
+          <div className="orb orb-terracotta" style={{ width: 300, height: 300, top: -100, right: -80 }} />
+          <h2 className="text-sm font-semibold text-white mb-4 relative z-10">Top 10 {categoryLabel} Models by ELO</h2>
+          <div className="space-y-2 relative z-10">
             {topForChart.map(({ model, info }, i) => {
               const barWidth = (info.score / maxElo) * 100
               return (
-                <div key={model.slug} className="flex items-center gap-3">
-                  <span className="text-xs text-zinc-500 w-5 text-right tabular-nums shrink-0">{i + 1}</span>
-                  <span className="text-xs text-zinc-300 w-48 truncate shrink-0">{model.name}</span>
-                  <div className="flex-1 h-4 bg-zinc-800 rounded-full overflow-hidden">
+                <div key={model.slug} className="flex items-center gap-3 group">
+                  <span className="text-xs text-brand-ink-subtle w-5 text-right tabular-nums shrink-0">
+                    {i + 1}
+                  </span>
+                  <span className="text-xs text-brand-ink-muted w-48 truncate shrink-0">{model.name}</span>
+                  <div className="flex-1 h-5 bg-brand-surface-elevated rounded-full overflow-hidden relative">
                     <div
-                      className="h-full rounded-full"
-                      style={{ width: `${barWidth}%`, backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }}
-                    />
+                      className="h-full rounded-full shimmer-bar relative"
+                      style={{
+                        width: `${barWidth}%`,
+                        background: `linear-gradient(90deg, ${CHART_COLORS[i % CHART_COLORS.length]}, ${CHART_COLORS[(i + 1) % CHART_COLORS.length]})`,
+                        backgroundSize: "200% 100%",
+                      }}
+                    >
+                      <div className="absolute inset-0 bg-shimmer-gradient shimmer-bar rounded-full" />
+                    </div>
                   </div>
-                  <span className="text-xs text-zinc-400 tabular-nums w-12 text-right shrink-0">{info.score}</span>
+                  <span className="text-xs text-brand-ink tabular-nums w-12 text-right shrink-0 font-medium">
+                    {info.score}
+                  </span>
                 </div>
               )
             })}
@@ -88,7 +98,6 @@ export default function TierList({
         </div>
       )}
 
-      {/* Filters */}
       <div className="flex flex-wrap gap-3 mb-6">
         <div className="relative">
           <input
@@ -96,10 +105,10 @@ export default function TierList({
             placeholder="Search models..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="bg-zinc-900 border border-zinc-800 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-violet-500 w-56"
+            className="bg-brand-surface border border-brand-hairline rounded-button pl-9 pr-4 py-2 text-sm text-brand-ink placeholder-brand-ink-subtle focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta/30 w-56"
           />
           <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-500"
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-brand-ink-subtle"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -112,10 +121,10 @@ export default function TierList({
             <button
               key={t}
               onClick={() => setSelectedTier(selectedTier === t ? "" : t)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
+              className={`px-3 py-1.5 rounded-button text-xs font-medium transition-all duration-200 border ${
                 selectedTier === t
-                  ? `${TIER_STYLES[t].color}`
-                  : "bg-zinc-900 text-zinc-400 border-zinc-800 hover:border-zinc-600"
+                  ? `${TIER_STYLES[t].color} ${TIER_STYLES[t].glow}`
+                  : "bg-brand-surface text-brand-ink-muted border-brand-hairline hover:border-brand-hairline-strong"
               }`}
             >
               {t}
@@ -124,30 +133,29 @@ export default function TierList({
         </div>
       </div>
 
-      {/* Desktop table */}
       <div className="hidden md:block">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-zinc-800">
-              <th className="py-3 pr-2 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider w-10">
+            <tr className="border-b border-brand-hairline">
+              <th className="py-3 pr-2 text-left text-xs font-medium text-brand-ink-subtle uppercase tracking-wider w-10">
                 #
               </th>
-              <th className="py-3 px-2 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">
+              <th className="py-3 px-2 text-left text-xs font-medium text-brand-ink-subtle uppercase tracking-wider">
                 Model
               </th>
-              <th className="py-3 px-2 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider w-16">
+              <th className="py-3 px-2 text-left text-xs font-medium text-brand-ink-subtle uppercase tracking-wider w-16">
                 Tier
               </th>
-              <th className="py-3 px-2 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider w-20">
+              <th className="py-3 px-2 text-right text-xs font-medium text-brand-ink-subtle uppercase tracking-wider w-20">
                 ELO
               </th>
-              <th className="py-3 px-2 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider w-24">
+              <th className="py-3 px-2 text-right text-xs font-medium text-brand-ink-subtle uppercase tracking-wider w-24">
                 Input/1M
               </th>
-              <th className="py-3 px-2 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider w-24">
+              <th className="py-3 px-2 text-right text-xs font-medium text-brand-ink-subtle uppercase tracking-wider w-24">
                 Output/1M
               </th>
-              <th className="py-3 pl-2 text-right text-xs font-medium text-zinc-500 uppercase tracking-wider w-24">
+              <th className="py-3 pl-2 text-right text-xs font-medium text-brand-ink-subtle uppercase tracking-wider w-24">
                 Use
               </th>
             </tr>
@@ -158,9 +166,10 @@ export default function TierList({
               return (
                 <tr
                   key={model.slug}
-                  className="border-b border-zinc-800/50 hover:bg-zinc-800/20 transition-colors group"
+                  className="border-b border-brand-hairline/50 hover:bg-brand-surface-elevated/20 transition-all duration-200 group"
+                  style={{ animationDelay: `${i * 30}ms` }}
                 >
-                  <td className="py-3 pr-2 text-sm text-zinc-500 tabular-nums">
+                  <td className="py-3 pr-2 text-sm text-brand-ink-subtle tabular-nums">
                     {i + 1}
                   </td>
                   <td className="py-3 px-2">
@@ -170,10 +179,10 @@ export default function TierList({
                     >
                       <ProviderIcon provider={model.provider} size={18} />
                       <div className="flex flex-col">
-                        <span className="text-sm font-medium text-white group-hover/link:text-violet-400 transition-colors">
+                        <span className="text-sm font-medium text-brand-ink group-hover/link:text-terracotta transition-colors">
                           {model.name}
                         </span>
-                        <span className="text-xs text-zinc-500">
+                        <span className="text-xs text-brand-ink-muted">
                           {model.provider}
                         </span>
                       </div>
@@ -182,26 +191,26 @@ export default function TierList({
                   <td className="py-3 px-2">
                     {tierStyle && (
                       <span
-                        className={`inline-block px-2 py-0.5 rounded text-xs font-bold ${tierStyle.color}`}
+                        className={`inline-block px-2 py-0.5 rounded text-xs font-bold ${tierStyle.color} ${tierStyle.glow}`}
                       >
                         {tierStyle.label}
                       </span>
                     )}
                   </td>
-                  <td className="py-3 px-2 text-right text-sm text-zinc-300 tabular-nums font-medium">
+                  <td className="py-3 px-2 text-right text-sm text-brand-ink tabular-nums font-medium">
                     {info.score}
                   </td>
-                  <td className="py-3 px-2 text-right text-sm text-zinc-400 tabular-nums">
+                  <td className="py-3 px-2 text-right text-sm text-brand-ink-muted tabular-nums">
                     {formatPrice(model.input_price)}
                   </td>
-                  <td className="py-3 px-2 text-right text-sm text-zinc-400 tabular-nums">
+                  <td className="py-3 px-2 text-right text-sm text-brand-ink-muted tabular-nums">
                     {formatPrice(model.output_price)}
                   </td>
                   <td className="py-3 pl-2 text-right">
                     <a
                       href={`/go/${model.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-block text-xs bg-violet-600 hover:bg-violet-500 text-white px-3 py-1.5 rounded-lg transition-colors font-medium"
+                      className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-white px-3 py-1.5 rounded-button transition-all duration-200 font-medium hover:shadow-glow"
                     >
                       Use
                     </a>
@@ -213,7 +222,6 @@ export default function TierList({
         </table>
       </div>
 
-      {/* Mobile: stacked cards */}
       <div className="md:hidden space-y-2">
         {filtered.map(({ model, info }, i) => {
           const tierStyle = TIER_STYLES[info.tier]
@@ -221,36 +229,36 @@ export default function TierList({
             <Link
               key={model.slug}
               href={`/models/${model.slug}`}
-              className="flex items-center gap-3 bg-zinc-900/50 border border-zinc-800 rounded-lg p-4 hover:border-zinc-600 transition-colors"
+              className="flex items-center gap-3 bg-brand-surface border border-brand-hairline rounded-card p-4 hover:border-terracotta/30 hover:shadow-card-hover transition-all duration-200"
             >
-              <span className="text-xs text-zinc-500 tabular-nums w-6 shrink-0">
+              <span className="text-xs text-brand-ink-subtle tabular-nums w-6 shrink-0">
                 {i + 1}
               </span>
                 <div className="flex items-center gap-2 flex-1 min-w-0">
                   <ProviderIcon provider={model.provider} size={16} />
                   <div>
-                    <div className="text-sm font-medium text-white truncate">
+                    <div className="text-sm font-medium text-brand-ink truncate">
                       {model.name}
                     </div>
-                    <div className="text-xs text-zinc-500 truncate">
+                    <div className="text-xs text-brand-ink-muted truncate">
                       {model.provider}
                     </div>
                   </div>
                 </div>
               {tierStyle && (
                 <span
-                  className={`shrink-0 px-2 py-0.5 rounded text-xs font-bold ${tierStyle.color}`}
+                  className={`shrink-0 px-2 py-0.5 rounded text-xs font-bold ${tierStyle.color} ${tierStyle.glow}`}
                 >
                   {tierStyle.label}
                 </span>
               )}
-              <span className="shrink-0 text-xs text-zinc-400 tabular-nums font-medium">
+              <span className="shrink-0 text-xs text-brand-ink tabular-nums font-medium">
                 {info.score}
               </span>
               <a
                 href={`/go/${model.slug}`}
                 onClick={(e) => e.stopPropagation()}
-                className="shrink-0 text-xs bg-violet-600 hover:bg-violet-500 text-white px-3 py-1.5 rounded-lg transition-colors font-medium"
+                className="shrink-0 text-xs bg-terracotta hover:bg-terracotta-dark text-white px-3 py-1.5 rounded-button transition-all duration-200 font-medium hover:shadow-glow"
               >
                 Use
               </a>
@@ -260,7 +268,7 @@ export default function TierList({
       </div>
 
       {filtered.length === 0 && (
-        <p className="text-zinc-600 text-center py-12">
+        <p className="text-brand-ink-subtle text-center py-12">
           No models match your search.
         </p>
       )}

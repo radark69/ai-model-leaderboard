@@ -53,12 +53,12 @@ function formatContext(n: number) {
   return n.toLocaleString()
 }
 
-const TIER_COLORS: Record<string, string> = {
-  S: "bg-violet-600",
-  A: "bg-blue-600",
-  B: "bg-emerald-600",
-  C: "bg-amber-600",
-  D: "bg-red-600",
+const TIER_BG: Record<string, string> = {
+  S: "bg-amber-500/20 text-amber-300 border-amber-500/30 glow-amber",
+  A: "bg-teal-500/20 text-teal-300 border-teal-500/30 glow-teal",
+  B: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30 glow-emerald",
+  C: "bg-terracotta/20 text-terracotta border-terracotta/30 glow-terracotta",
+  D: "bg-red-500/20 text-red-300 border-red-500/30 glow-red",
 }
 
 export default async function ModelDetail({ params }: Props) {
@@ -118,138 +118,145 @@ export default async function ModelDetail({ params }: Props) {
       />
       <div className="max-w-4xl mx-auto px-4 py-8">
 
-      {/* Model Description */}
-      <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 mb-6">
-        <p className="text-zinc-300 text-sm leading-relaxed">
-          {model.name} is a{model.license === "open" ? "n open-weights" : " "}
-          AI model developed by {model.provider}, offering a context window of{" "}
-          {model.context_window.toLocaleString()} tokens. It is priced at{" "}
-          {model.input_price === 0 ? "Free" : `$${(model.input_price * 1_000_000).toFixed(2)}`} per million input tokens and{" "}
-          {model.output_price === 0 ? "Free" : `$${(model.output_price * 1_000_000).toFixed(2)}`} per million output tokens.
-          {rankedTiers.length > 0 ? ` ${model.name} achieves its strongest performance in the ${rankedTiers[0].label} category with a ${model.tiers[rankedTiers[0].id]?.tier} tier ranking (ELO ${model.tiers[rankedTiers[0].id]?.score}).` : ""}
-          {rankedTiers.length > 1 ? ` It also ranks well in ${rankedTiers.slice(1, 3).map(c => `${c.label} (${model.tiers[c.id]?.tier} tier)`).join(" and ")}.` : ""}
-          {" "}Use the tier links above to see how this model compares against competitors in each category, or use the compare tool to evaluate it side by side with other models.
-        </p>
-        <p className="text-zinc-500 text-xs mt-3">
-          Model data sourced from Arena AI and OpenRouter. Rankings based on blind community preference votes and may not reflect performance in specialized domains. Always evaluate models against your specific requirements.
-        </p>
-      </div>
-
-      <div className="flex items-center gap-2 text-sm text-zinc-500 mb-6">
-        <Link href="/" className="hover:text-zinc-300 transition-colors">
+      <div className="flex items-center gap-2 text-sm text-brand-ink-muted mb-6">
+        <Link href="/" className="hover:text-terracotta transition-colors">
           Home
         </Link>
-        <span className="text-zinc-700">/</span>
-        <Link href={`/tier/${rankedTiers[0]?.id ?? "general"}`} className="hover:text-zinc-300 transition-colors">
+        <span className="text-brand-hairline">/</span>
+        <Link href={`/tier/${rankedTiers[0]?.id ?? "general"}`} className="hover:text-terracotta transition-colors">
           {rankedTiers[0]?.label ?? "General"}
         </Link>
-        <span className="text-zinc-700">/</span>
-        <span className="text-zinc-300">{model.name}</span>
+        <span className="text-brand-hairline">/</span>
+        <span className="text-brand-ink">{model.name}</span>
       </div>
 
-      <div className="bg-zinc-900/50 rounded-lg border border-zinc-800 p-6 md:p-8">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
-            <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-white mb-1">
-                {model.name}
-              </h1>
-              <p className="flex items-center gap-1.5 text-zinc-400 text-sm">
-                <ProviderIcon provider={model.provider} size={16} />
-                {model.provider}
-              </p>
-            </div>
-          <a
-            href={`/go/${model.slug}`}
-            className="inline-block bg-violet-600 hover:bg-violet-500 text-white px-6 py-2.5 rounded-lg text-sm font-medium transition-colors text-center shrink-0"
-          >
-            Use on OpenRouter &rarr;
-          </a>
-        </div>
+      <div className="bg-brand-surface border border-brand-hairline rounded-card-lg p-6 md:p-8 relative overflow-hidden">
+        <div className="orb orb-terracotta" style={{ width: 200, height: 200, top: -80, right: -60 }} />
+        <div className="relative z-10">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+              <div>
+                <h1 className="text-2xl md:text-3xl font-bold text-brand-ink mb-1">
+                  {model.name}
+                </h1>
+                <p className="flex items-center gap-1.5 text-brand-ink-muted text-sm">
+                  <ProviderIcon provider={model.provider} size={16} />
+                  {model.provider}
+                </p>
+              </div>
+            <a
+              href={`/go/${model.slug}`}
+              className="inline-block bg-terracotta hover:bg-terracotta-dark text-white px-6 py-2.5 rounded-button text-sm font-medium transition-all duration-200 text-center shrink-0 hover:shadow-glow"
+            >
+              Use on OpenRouter &rarr;
+            </a>
+          </div>
 
-        {rankedTiers.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-6">
-            {rankedTiers.map((c) => (
-              <Link
-                key={c.id}
-                href={`/tier/${c.id}`}
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-white ${
-                  TIER_COLORS[model.tiers[c.id]?.tier ?? ""] ?? "bg-zinc-700"
+          {rankedTiers.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-6">
+              {rankedTiers.map((c) => {
+                const tier = model.tiers[c.id]?.tier ?? ""
+                return (
+                  <Link
+                    key={c.id}
+                    href={`/tier/${c.id}`}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${TIER_BG[tier] ?? "bg-brand-surface-elevated text-brand-ink-muted border-brand-hairline"}`}
+                  >
+                    {c.label}: {tier}
+                  </Link>
+                )
+              })}
+            </div>
+          )}
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8 text-sm mb-6">
+            <div>
+              <span className="text-brand-ink-subtle block text-xs uppercase tracking-wider mb-1">
+                Slug
+              </span>
+              <span className="text-brand-ink-muted font-mono text-xs">
+                {model.slug}
+              </span>
+            </div>
+            <div>
+              <span className="text-brand-ink-subtle block text-xs uppercase tracking-wider mb-1">
+                Provider
+              </span>
+              <span className="text-brand-ink-muted">{model.provider}</span>
+            </div>
+            <div>
+              <span className="text-brand-ink-subtle block text-xs uppercase tracking-wider mb-1">
+                Context Window
+              </span>
+              <span className="text-brand-ink-muted">
+                {formatContext(model.context_window)} tokens
+              </span>
+            </div>
+            <div>
+              <span className="text-brand-ink-subtle block text-xs uppercase tracking-wider mb-1">
+                License
+              </span>
+              <span
+                className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
+                  model.license === "open"
+                    ? "bg-teal-500/20 text-teal-300 border border-teal-500/30 glow-teal"
+                    : model.license === "closed"
+                      ? "bg-terracotta/20 text-terracotta border border-terracotta/30"
+                      : "bg-brand-surface-elevated text-brand-ink-muted"
                 }`}
               >
-                {c.label}: {model.tiers[c.id]?.tier}
-              </Link>
-            ))}
+                {model.license}
+              </span>
+            </div>
+            <div>
+              <span className="text-brand-ink-subtle block text-xs uppercase tracking-wider mb-1">
+                Input Price
+              </span>
+              <span className="text-brand-ink-muted">
+                {formatPrice(model.input_price)} / 1M tokens
+              </span>
+            </div>
+            <div>
+              <span className="text-brand-ink-subtle block text-xs uppercase tracking-wider mb-1">
+                Output Price
+              </span>
+              <span className="text-brand-ink-muted">
+                {formatPrice(model.output_price)} / 1M tokens
+              </span>
+            </div>
           </div>
-        )}
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-y-4 gap-x-8 text-sm mb-6">
-          <div>
-            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
-              Slug
-            </span>
-            <span className="text-zinc-300 font-mono text-xs">
-              {model.slug}
-            </span>
-          </div>
-          <div>
-            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
-              Provider
-            </span>
-            <span className="text-zinc-300">{model.provider}</span>
-          </div>
-          <div>
-            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
-              Context Window
-            </span>
-            <span className="text-zinc-300">
-              {formatContext(model.context_window)} tokens
-            </span>
-          </div>
-          <div>
-            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
-              License
-            </span>
-            <span
-              className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${
-                model.license === "open"
-                  ? "bg-green-900/50 text-green-400"
-                  : model.license === "closed"
-                    ? "bg-red-900/50 text-red-400"
-                    : "bg-zinc-800 text-zinc-400"
-              }`}
-            >
-              {model.license}
-            </span>
-          </div>
-          <div>
-            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
-              Input Price
-            </span>
-            <span className="text-zinc-300">
-              {formatPrice(model.input_price)} / 1M tokens
-            </span>
-          </div>
-          <div>
-            <span className="text-zinc-500 block text-xs uppercase tracking-wider mb-1">
-              Output Price
-            </span>
-            <span className="text-zinc-300">
-              {formatPrice(model.output_price)} / 1M tokens
-            </span>
-          </div>
+          <Link
+            href={`/compare?model=${model.slug}`}
+            className="inline-block text-sm text-terracotta hover:text-terracotta-light transition-colors font-medium"
+          >
+            Compare this model &rarr;
+          </Link>
         </div>
+      </div>
 
-        <Link
-          href={`/compare?model=${model.slug}`}
-          className="inline-block text-sm text-violet-400 hover:text-violet-300 transition-colors font-medium"
-        >
-          Compare this model &rarr;
-        </Link>
+      {/* Model Description */}
+      <div className="bg-brand-surface border border-brand-hairline rounded-card p-6 mt-6 relative overflow-hidden">
+        <div className="orb orb-amber" style={{ width: 150, height: 150, bottom: -50, left: -30 }} />
+        <div className="relative z-10">
+          <p className="text-brand-ink-muted text-sm leading-relaxed">
+            {model.name} is a{model.license === "open" ? "n open-weights" : " "}
+            AI model developed by {model.provider}, offering a context window of{" "}
+            {model.context_window.toLocaleString()} tokens. It is priced at{" "}
+            {model.input_price === 0 ? "Free" : `$${(model.input_price * 1_000_000).toFixed(2)}`} per million input tokens and{" "}
+            {model.output_price === 0 ? "Free" : `$${(model.output_price * 1_000_000).toFixed(2)}`} per million output tokens.
+            {rankedTiers.length > 0 ? ` ${model.name} achieves its strongest performance in the ${rankedTiers[0].label} category with a ${model.tiers[rankedTiers[0].id]?.tier} tier ranking (ELO ${model.tiers[rankedTiers[0].id]?.score}).` : ""}
+            {rankedTiers.length > 1 ? ` It also ranks well in ${rankedTiers.slice(1, 3).map(c => `${c.label} (${model.tiers[c.id]?.tier} tier)`).join(" and ")}.` : ""}
+            {" "}Use the tier links above to see how this model compares against competitors in each category, or use the compare tool to evaluate it side by side with other models.
+          </p>
+          <p className="text-brand-ink-subtle text-xs mt-3">
+            Model data sourced from Arena AI and OpenRouter. Rankings based on blind community preference votes and may not reflect performance in specialized domains. Always evaluate models against your specific requirements.
+          </p>
+        </div>
       </div>
 
       {similarModels.length > 0 && (
         <div className="mt-10">
-          <h2 className="text-lg font-semibold text-white mb-4">
+          <h2 className="text-lg font-semibold text-brand-ink mb-4">
             Similar Models
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -257,15 +264,15 @@ export default async function ModelDetail({ params }: Props) {
               <Link
                 key={m.slug}
                 href={`/models/${m.slug}`}
-                className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-4 hover:border-zinc-600 transition-colors"
+                className="bg-brand-surface border border-brand-hairline rounded-card p-4 hover:border-terracotta/30 hover:shadow-card-hover transition-all duration-200"
               >
                 <div className="flex items-center gap-1.5">
                   <ProviderIcon provider={m.provider} size={14} />
-                  <div className="text-sm font-medium text-white truncate">
+                  <div className="text-sm font-medium text-brand-ink truncate">
                     {m.name}
                   </div>
                 </div>
-                <div className="text-xs text-zinc-500 truncate mt-0.5">
+                <div className="text-xs text-brand-ink-muted truncate mt-0.5">
                   {m.provider}
                 </div>
               </Link>

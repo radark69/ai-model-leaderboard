@@ -84,16 +84,16 @@ export default async function TierPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="max-w-7xl mx-auto px-4 pt-6">
-        <div className="flex items-center gap-2 text-sm text-zinc-500 mb-4">
-          <Link href="/" className="hover:text-zinc-300 transition-colors">
+        <div className="flex items-center gap-2 text-sm text-brand-ink-muted mb-4">
+          <Link href="/" className="hover:text-terracotta transition-colors">
             Home
           </Link>
-          <span className="text-zinc-700">/</span>
-          <span className="text-zinc-300">{cat.label}</span>
+          <span className="text-brand-hairline">/</span>
+          <span className="text-brand-ink">{cat.label}</span>
         </div>
       </div>
       <section className="max-w-7xl mx-auto px-4 pb-2 space-y-3">
-        <p className="text-zinc-400 text-sm leading-relaxed">
+        <p className="text-brand-ink-muted text-sm leading-relaxed">
           Compare the best {cat.label.toLowerCase()} AI models ranked by community ELO scores from
           Arena AI blind pairwise comparisons. Our {cat.label.toLowerCase()} AI model tier list
           includes {leaderboard.length} models from {new Set(leaderboard.map(l => l.model.provider)).size} leading AI labs
@@ -103,10 +103,10 @@ export default async function TierPage({ params }: Props) {
           earns an S/A/B/C/D tier based on its performance in blind user evaluations where voters
           choose the better response without knowing which model generated it.
         </p>
-        <p className="text-zinc-400 text-sm leading-relaxed">
+        <p className="text-brand-ink-muted text-sm leading-relaxed">
           {cat.id === "coding" ? "Coding models are evaluated on their ability to generate correct, efficient, and well-documented code across multiple programming languages. The rankings reflect performance on a wide range of programming tasks from simple function implementation to complex algorithmic problem solving and codebase refactoring." : cat.id === "image" ? "Image generation models are evaluated on image quality, prompt adherence, artistic style diversity, and generation speed. Comparisons include a wide range of prompts from photorealistic scenes to artistic illustrations and creative designs." : cat.id === "reasoning" ? "Reasoning models are evaluated on mathematical problem solving, logical deduction, complex multi-step reasoning, and analytical thinking. These benchmarks test a model's ability to work through problems systematically rather than relying on pattern matching." : cat.id === "writing" ? "Creative writing models are evaluated on prose quality, narrative structure, character development, tone consistency, and originality. Rankings reflect performance across fiction, non-fiction, poetry, and professional writing tasks." : "General models are evaluated across all prompt types including everyday Q&A, analysis, explanation, summarization, and general knowledge tasks. This category represents the broadest measure of overall LLM quality and capability." }
         </p>
-        <p className="text-zinc-400 text-sm leading-relaxed">
+        <p className="text-brand-ink-muted text-sm leading-relaxed">
           Find the top-rated {cat.label.toLowerCase()} AI for your workflow and see how models
           compare across S, A, B, C, and D tiers. Use the search and filter tools below to narrow
           down models by name or tier. Click any model to view detailed specifications including
@@ -115,20 +115,20 @@ export default async function TierPage({ params }: Props) {
         </p>
       </section>
       <div className="max-w-7xl mx-auto px-4 pb-2">
-        <p className="text-xs text-zinc-600">
+        <p className="text-xs text-brand-ink-subtle">
           Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
         </p>
       </div>
       <TierList models={leaderboard} categoryLabel={cat.label} />
 
       <section className="max-w-7xl mx-auto px-4 pb-16">
-        <h2 className="text-lg font-semibold text-white mb-4">Browse More Categories</h2>
+        <h2 className="text-lg font-semibold text-brand-ink mb-4">Browse More Categories</h2>
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.filter((c) => c.id !== category).map((c) => (
             <Link
               key={c.id}
               href={`/tier/${c.id}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-zinc-900/50 border border-zinc-800 text-zinc-400 hover:text-white hover:border-violet-500/50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-button text-sm font-medium bg-brand-surface border border-brand-hairline text-brand-ink-muted hover:text-brand-ink hover:border-terracotta/50 transition-all duration-200"
             >
               {c.label} Tier List &rarr;
             </Link>

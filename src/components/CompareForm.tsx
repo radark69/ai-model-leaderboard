@@ -13,12 +13,12 @@ export default function CompareForm({ models }: { models: Model[] }) {
   const a = useMemo(() => models.find((m) => m.slug === slugA), [models, slugA])
   const b = useMemo(() => models.find((m) => m.slug === slugB), [models, slugB])
 
-  const TIER_COLORS: Record<string, string> = {
-    S: "bg-violet-600",
-    A: "bg-blue-600",
-    B: "bg-emerald-600",
-    C: "bg-yellow-600",
-    D: "bg-red-600",
+  const TIER_BG: Record<string, string> = {
+    S: "bg-amber-500/20 text-amber-300",
+    A: "bg-teal-500/20 text-teal-300",
+    B: "bg-emerald-500/20 text-emerald-300",
+    C: "bg-terracotta/20 text-terracotta",
+    D: "bg-red-500/20 text-red-300",
   }
 
   function getWinner(catId: string): "a" | "b" | null {
@@ -35,28 +35,28 @@ export default function CompareForm({ models }: { models: Model[] }) {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
-      <div className="flex items-center gap-2 text-sm text-zinc-500 mb-6">
-        <Link href="/" className="hover:text-zinc-300 transition-colors">
+      <div className="flex items-center gap-2 text-sm text-brand-ink-muted mb-6">
+        <Link href="/" className="hover:text-terracotta transition-colors">
           Home
         </Link>
-        <span className="text-zinc-700">/</span>
-        <span className="text-zinc-300">Compare</span>
+        <span className="text-brand-hairline">/</span>
+        <span className="text-brand-ink">Compare</span>
       </div>
 
-      <h1 className="text-3xl font-bold text-white mb-2">Compare Models</h1>
-      <p className="text-zinc-400 mb-8">
+      <h1 className="text-3xl font-bold text-brand-ink mb-2">Compare Models</h1>
+      <p className="text-brand-ink-muted mb-8">
         Select two models to compare side by side.
       </p>
 
       <div className="grid grid-cols-2 gap-4 mb-8">
         <div>
-          <label className="block text-xs text-zinc-500 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs text-brand-ink-subtle mb-1.5 uppercase tracking-wider">
             Model A
           </label>
           <select
             value={slugA}
             onChange={(e) => setSlugA(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-violet-500"
+            className="w-full bg-brand-surface border border-brand-hairline rounded-button px-4 py-2.5 text-sm text-brand-ink focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta/30"
           >
             <option value="">Select a model...</option>
             {models.map((m) => (
@@ -67,13 +67,13 @@ export default function CompareForm({ models }: { models: Model[] }) {
           </select>
         </div>
         <div>
-          <label className="block text-xs text-zinc-500 mb-1.5 uppercase tracking-wider">
+          <label className="block text-xs text-brand-ink-subtle mb-1.5 uppercase tracking-wider">
             Model B
           </label>
           <select
             value={slugB}
             onChange={(e) => setSlugB(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-violet-500"
+            className="w-full bg-brand-surface border border-brand-hairline rounded-button px-4 py-2.5 text-sm text-brand-ink focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta/30"
           >
             <option value="">Select a model...</option>
             {models.map((m) => (
@@ -89,26 +89,26 @@ export default function CompareForm({ models }: { models: Model[] }) {
         <div>
           <div className="grid grid-cols-[1fr_1fr_1fr] gap-4 mb-6">
             <div />
-            <div className="bg-zinc-900/50 rounded-lg border border-zinc-800 p-4 text-center">
+            <div className="bg-brand-surface rounded-card-lg border border-brand-hairline p-4 text-center">
               <Link
                 href={`/models/${a.slug}`}
-                className="text-white font-semibold hover:text-violet-400"
+                className="text-brand-ink font-semibold hover:text-terracotta"
               >
                 {a.name}
               </Link>
-              <p className="flex items-center justify-center gap-1 text-xs text-zinc-500 mt-1">
+              <p className="flex items-center justify-center gap-1 text-xs text-brand-ink-muted mt-1">
                 <ProviderIcon provider={a.provider} size={14} />
                 {a.provider}
               </p>
             </div>
-            <div className="bg-zinc-900/50 rounded-lg border border-zinc-800 p-4 text-center">
+            <div className="bg-brand-surface rounded-card-lg border border-brand-hairline p-4 text-center">
               <Link
                 href={`/models/${b.slug}`}
-                className="text-white font-semibold hover:text-violet-400"
+                className="text-brand-ink font-semibold hover:text-terracotta"
               >
                 {b.name}
               </Link>
-              <p className="flex items-center justify-center gap-1 text-xs text-zinc-500 mt-1">
+              <p className="flex items-center justify-center gap-1 text-xs text-brand-ink-muted mt-1">
                 <ProviderIcon provider={b.provider} size={14} />
                 {b.provider}
               </p>
@@ -117,14 +117,14 @@ export default function CompareForm({ models }: { models: Model[] }) {
 
           <table className="w-full">
             <thead>
-              <tr className="border-b border-zinc-800 text-left">
-                <th className="py-3 pr-4 text-sm font-medium text-zinc-500 w-32">
+              <tr className="border-b border-brand-hairline text-left">
+                <th className="py-3 pr-4 text-sm font-medium text-brand-ink-subtle w-32">
                   Category
                 </th>
-                <th className="py-3 px-4 text-sm font-medium text-zinc-500 text-right">
+                <th className="py-3 px-4 text-sm font-medium text-brand-ink-subtle text-right">
                   {a.name}
                 </th>
-                <th className="py-3 px-4 text-sm font-medium text-zinc-500 text-right">
+                <th className="py-3 px-4 text-sm font-medium text-brand-ink-subtle text-right">
                   {b.name}
                 </th>
               </tr>
@@ -137,27 +137,25 @@ export default function CompareForm({ models }: { models: Model[] }) {
                 return (
                   <tr
                     key={cat.id}
-                    className="border-b border-zinc-800/50 hover:bg-zinc-800/10 transition-colors"
+                    className="border-b border-brand-hairline/50 hover:bg-brand-surface-elevated/10 transition-colors"
                   >
-                    <td className="py-3 pr-4 text-sm text-zinc-500">
+                    <td className="py-3 pr-4 text-sm text-brand-ink-muted">
                       <Link
                         href={`/tier/${cat.id}`}
-                        className="hover:text-zinc-300"
+                        className="hover:text-terracotta"
                       >
                         {cat.label}
                       </Link>
                     </td>
-                    <td className={`py-3 px-4 text-right ${winner === "a" ? "bg-emerald-900/20" : ""}`}>
+                    <td className={`py-3 px-4 text-right ${winner === "a" ? "bg-emerald-500/10" : ""}`}>
                       {infoA ? (
                         <div className="flex flex-col items-end gap-0.5">
                           <span
-                            className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold text-white ${
-                              TIER_COLORS[infoA.tier] ?? "bg-zinc-700"
-                            }`}
+                            className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold ${TIER_BG[infoA.tier] ?? "bg-brand-surface-elevated text-brand-ink-muted"}`}
                           >
                             {infoA.tier}
                           </span>
-                          <span className="text-xs text-zinc-400 tabular-nums">
+                          <span className="text-xs text-brand-ink-muted tabular-nums">
                             {infoA.score} ELO
                           </span>
                           {winner === "a" && (
@@ -167,22 +165,20 @@ export default function CompareForm({ models }: { models: Model[] }) {
                           )}
                         </div>
                       ) : (
-                        <span className="text-xs text-zinc-600">
+                        <span className="text-xs text-brand-ink-subtle">
                           &mdash;
                         </span>
                       )}
                     </td>
-                    <td className={`py-3 px-4 text-right ${winner === "b" ? "bg-emerald-900/20" : ""}`}>
+                    <td className={`py-3 px-4 text-right ${winner === "b" ? "bg-emerald-500/10" : ""}`}>
                       {infoB ? (
                         <div className="flex flex-col items-end gap-0.5">
                           <span
-                            className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold text-white ${
-                              TIER_COLORS[infoB.tier] ?? "bg-zinc-700"
-                            }`}
+                            className={`inline-block px-2.5 py-0.5 rounded text-xs font-bold ${TIER_BG[infoB.tier] ?? "bg-brand-surface-elevated text-brand-ink-muted"}`}
                           >
                             {infoB.tier}
                           </span>
-                          <span className="text-xs text-zinc-400 tabular-nums">
+                          <span className="text-xs text-brand-ink-muted tabular-nums">
                             {infoB.score} ELO
                           </span>
                           {winner === "b" && (
@@ -192,7 +188,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
                           )}
                         </div>
                       ) : (
-                        <span className="text-xs text-zinc-600">
+                        <span className="text-xs text-brand-ink-subtle">
                           &mdash;
                         </span>
                       )}
@@ -202,11 +198,11 @@ export default function CompareForm({ models }: { models: Model[] }) {
               })}
 
               <tr>
-                <td className="py-3 pr-4 text-sm text-zinc-500">Use</td>
+                <td className="py-3 pr-4 text-sm text-brand-ink-muted">Use</td>
                 <td className="py-3 px-4 text-right">
                   <a
                     href={`/go/${a.slug}`}
-                    className="inline-block text-xs bg-violet-600 hover:bg-violet-500 text-white px-4 py-1.5 rounded-lg transition-colors"
+                    className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-white px-4 py-1.5 rounded-button transition-all duration-200 hover:shadow-glow"
                   >
                     Use &rarr;
                   </a>
@@ -214,7 +210,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
                 <td className="py-3 px-4 text-right">
                   <a
                     href={`/go/${b.slug}`}
-                    className="inline-block text-xs bg-violet-600 hover:bg-violet-500 text-white px-4 py-1.5 rounded-lg transition-colors"
+                    className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-white px-4 py-1.5 rounded-button transition-all duration-200 hover:shadow-glow"
                   >
                     Use &rarr;
                   </a>
@@ -226,7 +222,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
       )}
 
       {!a && !b && (
-        <p className="text-zinc-600 text-center py-12">
+        <p className="text-brand-ink-subtle text-center py-12">
           Select two models above to compare their tier rankings.
         </p>
       )}

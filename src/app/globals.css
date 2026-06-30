@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  @apply bg-[#09090b] text-zinc-100 antialiased;
+  @apply bg-brand-canvas text-brand-ink antialiased;
 }
 
 html {
@@ -19,17 +19,22 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #2a2724;
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #3a3632;
 }
 
 @keyframes fade-in {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }
 
 .animate-fade-in {
@@ -49,4 +54,78 @@ html {
 .animate-fade-in-delay-3 {
   animation: fade-in 0.5s ease-out 0.3s forwards;
   opacity: 0;
+}
+
+.glow-terracotta {
+  box-shadow: 0 0 12px rgba(204, 120, 92, 0.2), 0 0 30px rgba(204, 120, 92, 0.1);
+}
+
+.glow-amber {
+  box-shadow: 0 0 12px rgba(232, 165, 90, 0.2), 0 0 30px rgba(232, 165, 90, 0.1);
+}
+
+.glow-teal {
+  box-shadow: 0 0 12px rgba(93, 184, 166, 0.2), 0 0 30px rgba(93, 184, 166, 0.1);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.2), 0 0 30px rgba(52, 211, 153, 0.1);
+}
+
+.glow-red {
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.2), 0 0 30px rgba(239, 68, 68, 0.1);
+}
+
+.glass {
+  background: rgba(28, 25, 23, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-sm {
+  background: rgba(28, 25, 23, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+.orb-terracotta {
+  background: radial-gradient(circle, #cc785c 0%, transparent 70%);
+}
+
+.orb-amber {
+  background: radial-gradient(circle, #e8a55a 0%, transparent 70%);
+}
+
+.orb-lavender {
+  background: radial-gradient(circle, #c8b8e0 0%, transparent 70%);
+}
+
+.tier-glow {
+  position: relative;
+}
+
+.tier-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tier-glow:hover::before {
+  opacity: 1;
+}
+
+.shimmer-bar {
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
 }

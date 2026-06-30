@@ -8,12 +8,14 @@ export default function Navbar() {
   const pathname = usePathname()
 
   return (
-    <header className="sticky top-0 z-50 bg-[#09090b]/80 backdrop-blur-lg border-b border-zinc-800/50">
+    <header className="sticky top-0 z-50 glass border-b border-brand-hairline/50">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-14">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <img src="/logo.svg" alt="AI" width="24" height="24" className="shrink-0" />
-            <span className="text-lg font-bold text-white tracking-tight">
+          <Link href="/" className="flex items-center gap-2 shrink-0 group">
+            <div className="w-6 h-6 rounded-md bg-terracotta flex items-center justify-center text-white text-xs font-bold group-hover:shadow-glow transition-shadow duration-200">
+              A
+            </div>
+            <span className="text-lg font-bold text-brand-ink tracking-tight">
               AI Tier List
             </span>
           </Link>
@@ -21,10 +23,10 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center gap-1">
             <Link
               href="/"
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-button text-sm font-medium transition-all duration-200 ${
                 pathname === "/"
-                  ? "text-white bg-violet-600/20"
-                  : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
+                  ? "text-terracotta bg-terracotta/10"
+                  : "text-brand-ink-muted hover:text-brand-ink hover:bg-brand-surface-elevated/50"
               }`}
             >
               Home
@@ -33,10 +35,10 @@ export default function Navbar() {
               <Link
                 key={cat.id}
                 href={`/tier/${cat.id}`}
-                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`px-3 py-1.5 rounded-button text-sm font-medium transition-all duration-200 ${
                   pathname === `/tier/${cat.id}`
-                  ? "text-white bg-violet-600/20"
-                  : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
+                  ? "text-terracotta bg-terracotta/10"
+                  : "text-brand-ink-muted hover:text-brand-ink hover:bg-brand-surface-elevated/50"
                 }`}
               >
                 {cat.label}
@@ -44,20 +46,20 @@ export default function Navbar() {
             ))}
             <Link
               href="/blog"
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-button text-sm font-medium transition-all duration-200 ${
                 pathname.startsWith("/blog")
-                  ? "text-white bg-violet-600/20"
-                  : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
+                  ? "text-terracotta bg-terracotta/10"
+                  : "text-brand-ink-muted hover:text-brand-ink hover:bg-brand-surface-elevated/50"
               }`}
             >
               Blog
             </Link>
             <Link
               href="/compare"
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-button text-sm font-medium transition-all duration-200 ${
                 pathname === "/compare"
-                  ? "text-white bg-violet-600/20"
-                  : "text-zinc-400 hover:text-white hover:bg-zinc-800/50"
+                  ? "text-terracotta bg-terracotta/10"
+                  : "text-brand-ink-muted hover:text-brand-ink hover:bg-brand-surface-elevated/50"
               }`}
             >
               Compare
