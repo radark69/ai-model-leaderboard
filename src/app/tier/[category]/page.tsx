@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { getCategoryLeaderboard } from "@/lib/models"
+import { getCategoryLeaderboard, getLastUpdated } from "@/lib/models"
 import { CATEGORIES } from "@/lib/types"
 
 const BASE = "https://bestrankingai.com"
@@ -114,7 +114,27 @@ export default async function TierPage({ params }: Props) {
           latest Arena AI and OpenRouter data.
         </p>
       </section>
+      <div className="max-w-7xl mx-auto px-4 pb-2">
+        <p className="text-xs text-zinc-600">
+          Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
+        </p>
+      </div>
       <TierList models={leaderboard} categoryLabel={cat.label} />
+
+      <section className="max-w-7xl mx-auto px-4 pb-16">
+        <h2 className="text-lg font-semibold text-white mb-4">Browse More Categories</h2>
+        <div className="flex flex-wrap gap-2">
+          {CATEGORIES.filter((c) => c.id !== category).map((c) => (
+            <Link
+              key={c.id}
+              href={`/tier/${c.id}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-zinc-900/50 border border-zinc-800 text-zinc-400 hover:text-white hover:border-violet-500/50 transition-colors"
+            >
+              {c.label} Tier List &rarr;
+            </Link>
+          ))}
+        </div>
+      </section>
     </>
   )
 }

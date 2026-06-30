@@ -57,6 +57,8 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <link rel="mask-icon" href="/favicon.svg" color="#09090b" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -69,14 +71,6 @@ export default function RootLayout({
                   url: "https://bestrankingai.com",
                   name: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard",
                   description: "Best ranking AI models compared in one leaderboard. AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use.",
-                  potentialAction: {
-                    "@type": "SearchAction",
-                    target: {
-                      "@type": "EntryPoint",
-                      urlTemplate: "https://bestrankingai.com/search?q={search_term_string}",
-                    },
-                    "query-input": "required name=search_term_string",
-                  },
                 },
                 {
                   "@type": "Organization",

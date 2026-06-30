@@ -24,17 +24,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const staticPages = [
-    { url: `${BASE}/about`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.4 },
-    { url: `${BASE}/privacy`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
-    { url: `${BASE}/terms`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
-    { url: `${BASE}/contact`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.3 },
-    { url: `${BASE}/how-it-works`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-    { url: `${BASE}/blog`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.6 },
-    { url: `${BASE}/blog/best-ranking-ai-models-2026`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 },
-    { url: `${BASE}/blog/ai-model-leaderboard-guide`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-    { url: `${BASE}/blog/how-ai-model-rankings-work`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-    { url: `${BASE}/blog/best-ai-models-for-coding-2026`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
-    { url: `${BASE}/blog/choosing-right-llm-developers-guide`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
+    { url: `${BASE}/about`, lastModified: new Date("2026-06-01"), changeFrequency: "monthly" as const, priority: 0.4 },
+    { url: `${BASE}/privacy`, lastModified: new Date("2026-06-01"), changeFrequency: "monthly" as const, priority: 0.3 },
+    { url: `${BASE}/terms`, lastModified: new Date("2026-06-01"), changeFrequency: "monthly" as const, priority: 0.3 },
+    { url: `${BASE}/contact`, lastModified: new Date("2026-06-01"), changeFrequency: "monthly" as const, priority: 0.3 },
+    { url: `${BASE}/how-it-works`, lastModified: new Date("2026-06-01"), changeFrequency: "monthly" as const, priority: 0.5 },
+    { url: `${BASE}/blog`, lastModified: new Date("2026-06-18"), changeFrequency: "weekly" as const, priority: 0.6 },
+    { url: `${BASE}/blog/best-ranking-ai-models-2026`, lastModified: new Date("2026-06-18"), changeFrequency: "monthly" as const, priority: 0.6 },
+    { url: `${BASE}/blog/ai-model-leaderboard-guide`, lastModified: new Date("2026-06-18"), changeFrequency: "monthly" as const, priority: 0.5 },
+    { url: `${BASE}/blog/how-ai-model-rankings-work`, lastModified: new Date("2026-06-15"), changeFrequency: "monthly" as const, priority: 0.5 },
+    { url: `${BASE}/blog/best-ai-models-for-coding-2026`, lastModified: new Date("2026-06-14"), changeFrequency: "monthly" as const, priority: 0.5 },
+    { url: `${BASE}/blog/choosing-right-llm-developers-guide`, lastModified: new Date("2026-06-13"), changeFrequency: "monthly" as const, priority: 0.5 },
   ]
 
   return [

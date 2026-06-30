@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { getModels } from "@/lib/models";
+import { getModels, getLastUpdated } from "@/lib/models";
 import { CATEGORIES } from "@/lib/types";
 import ProviderIcon from "@/components/ProviderIcon";
 
@@ -228,7 +228,7 @@ export default function Home() {
     {/* Intro Section */}
     <section className="max-w-7xl mx-auto px-4 pb-4">
       <div className="max-w-3xl">
-        <h1 className="text-xl font-bold text-white mb-4">
+        <h1 className="text-2xl md:text-3xl font-bold text-white mb-4">
           Best Ranking AI Models &mdash; Community-Driven Tier List
         </h1>
         <p className="text-zinc-400 text-sm leading-relaxed mb-3">
@@ -267,6 +267,9 @@ export default function Home() {
           most up-to-date <strong className="text-zinc-200">best ranking AI</strong> leaderboard
           available. All tiers and ELO scores are calculated from Arena AI blind user votes. Check
           back every week as new models enter the arena and rankings evolve.
+        </p>
+        <p className="text-xs text-zinc-600 mt-4">
+          Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
         </p>
       </div>
     </section>

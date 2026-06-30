@@ -24,6 +24,15 @@ export function getCategoryLeaderboard(categoryId: string) {
     .map((m) => ({ model: m, info: m.tiers[categoryId]! }))
 }
 
+export function getLastUpdated(): string {
+  try {
+    const stats = fs.statSync(dataPath)
+    return stats.mtime.toISOString().split("T")[0]
+  } catch {
+    return new Date().toISOString().split("T")[0]
+  }
+}
+
 export function getCategoryStats() {
   const models = getModels()
   return CATEGORIES.map((cat) => {
