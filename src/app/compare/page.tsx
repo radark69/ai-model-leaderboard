@@ -10,10 +10,6 @@ export const metadata: Metadata = {
     "compare AI models", "AI model comparison", "side by side AI", "model vs model",
     "AI benchmark comparison", "which AI model is better",
   ],
-  robots: {
-    index: false,
-    follow: true,
-  },
   alternates: {
     canonical: "https://bestrankingai.com/compare",
   },
