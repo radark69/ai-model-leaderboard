@@ -15,7 +15,7 @@ export default function Footer() {
                     href={`/tier/${cat.id}`}
                     className="text-sm text-brand-ink-muted hover:text-terracotta transition-colors"
                   >
-                    {cat.label}
+                    {cat.label} Models
                   </Link>
                 </li>
               ))}
@@ -37,7 +37,7 @@ export default function Footer() {
                   href="/blog"
                   className="text-sm text-brand-ink-muted hover:text-terracotta transition-colors"
                 >
-                  Blog
+                  Latest Posts
                 </Link>
               </li>
               <li>

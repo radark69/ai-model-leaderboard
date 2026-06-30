@@ -4,7 +4,7 @@ import { CATEGORIES } from "@/lib/types"
 import HomeCards from "@/components/HomeCards"
 
 export const metadata: Metadata = {
-  title: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard 2026",
+  title: "Best Ranking AI Models \u2014 Tier List & Leaderboard 2026",
   description:
     "Find the best ranking AI models in our tier list. Compare top AI models by community ELO scores across coding, image, reasoning, writing & general.",
   keywords: [

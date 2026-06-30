@@ -13,7 +13,7 @@ const BASE = "https://bestrankingai.com"
 export const metadata: Metadata = {
   metadataBase: new URL(BASE),
   title: {
-    default: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard 2026",
+    default: "Best Ranking AI Models \u2014 Tier List & Leaderboard 2026",
     template: "%s \u2014 Best Ranking AI",
   },
   description:
