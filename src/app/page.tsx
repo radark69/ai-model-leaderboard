@@ -129,6 +129,23 @@ export default function Home() {
             Chatbot Arena), where real users vote in thousands of blind pairwise comparisons every day.
             This is the definitive <strong className="text-brand-ink">best ranking AI</strong> leaderboard.
           </p>
+          <p className="text-xs text-brand-ink-subtle mt-4">
+            Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
+          </p>
+        </div>
+      </section>
+
+      <HomeCards
+        topModels={topModels}
+        topLabs={topLabs}
+        apps={apps}
+        maxScore={maxScore}
+        maxCount={maxCount}
+        totalModels={totalModels}
+      />
+
+      <section className="max-w-7xl mx-auto px-4 pb-8 relative">
+        <div className="max-w-3xl">
           <p className="text-brand-ink-muted text-sm leading-relaxed mb-3">
             Unlike marketing benchmarks or synthetic tests, our <strong className="text-brand-ink">AI model rankings</strong> reflect
             how models actually perform when judged by real people. Each model earns an S/A/B/C/D tier
@@ -157,20 +174,8 @@ export default function Home() {
             available. All tiers and ELO scores are calculated from Arena AI blind user votes. Check
             back every week as new models enter the arena and rankings evolve.
           </p>
-          <p className="text-xs text-brand-ink-subtle mt-4">
-            Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
-          </p>
         </div>
       </section>
-
-      <HomeCards
-        topModels={topModels}
-        topLabs={topLabs}
-        apps={apps}
-        maxScore={maxScore}
-        maxCount={maxCount}
-        totalModels={totalModels}
-      />
 
       <script
         type="application/ld+json"
