@@ -4,7 +4,7 @@ import Link from "next/link"
 export const metadata: Metadata = {
   title: "Best AI Coding Assistants Ranked for 2026",
   description:
-    "A comprehensive comparison of AI coding assistants ranked by community preference. Compare top models for code generation, debugging, and software development including Claude, GPT, Gemini, and open source alternatives.",
+    "A comprehensive comparison of AI coding assistants ranked by community preference. Compare top models for code generation, debugging, and dev.",
   keywords: [
     "best coding AI 2026", "AI coding assistant ranking", "best LLM for coding",
     "code generation AI comparison", "Claude coding", "GPT coding", "Gemini coding",
@@ -60,7 +60,7 @@ export default function BlogPost() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
       <div className="mb-8">
-        <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
+        <Link href="/blog" className="text-sm text-terracotta hover:text-terracotta-light transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
@@ -146,7 +146,7 @@ export default function BlogPost() {
             them significantly more useful for complex refactoring and codebase-wide changes.
           </p>
           <p>
-            <Link href="/tier/coding" className="text-violet-400 hover:text-violet-300 transition-colors">
+            <Link href="/tier/coding" className="text-terracotta hover:text-terracotta-light transition-colors">
               View the full coding tier list &rarr;
             </Link>
           </p>

@@ -22,12 +22,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return {}
 
   const lb = getCategoryLeaderboard(category)
-  const top5 = lb.slice(0, 5).map((m) => m.model.name).join(", ")
   const labels = cat.label.toLowerCase()
 
   return {
     title: `Best ${cat.label} AI Models 2026`,
-    description: `${cat.label} AI model tier rankings. Best ranking ${labels} AI models compared: ${top5}. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Find the best ${labels} AI for your needs.`,
+    description: `Top ${cat.label} AI models ranked by ELO. S/A/B/C/D tiers based on Arena AI blind comparisons, updated weekly.`,
     keywords: [
       `best ranking ai ${labels}`, `${labels} AI model`, `${labels} tier list`,
       `best ${labels} AI`, `${labels} AI ranking`, `top ${labels} language model`,

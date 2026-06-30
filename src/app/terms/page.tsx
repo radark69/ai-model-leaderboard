@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms and conditions for AI Model Tier List. By using this website, you agree to these terms governing the use of our AI model ranking service.",
+    "Terms and conditions for AI Model Tier List. By using this website, you agree to these terms governing the use of our service.",
   keywords: [
     "terms of service", "terms and conditions", "AI site terms", "acceptable use",
   ],
@@ -78,7 +78,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-lg font-semibold text-white mb-2">Contact</h2>
           <p className="text-zinc-400">
-            For questions about these terms, visit our <a href="/contact" className="text-violet-400 hover:text-violet-300 transition-colors">contact page</a>.
+            For questions about these terms, visit our <a href="/contact" className="text-terracotta hover:text-terracotta-light transition-colors">contact page</a>.
           </p>
         </section>
       </div>

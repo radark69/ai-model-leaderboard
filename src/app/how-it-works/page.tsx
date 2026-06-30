@@ -4,7 +4,7 @@ import Link from "next/link"
 export const metadata: Metadata = {
   title: "How It Works",
   description:
-    "Learn how AI Model Tier List ranks AI models using ELO scores from Arena AI blind comparisons. Understand our S/A/B/C/D tier system, data sources, and weekly update process.",
+    "Learn how AI Model Tier List ranks models using ELO scores from Arena AI blind comparisons. Understand our S/A/B/C/D tier system and data sources.",
   keywords: [
     "how AI ranking works", "AI tier system explained", "ELO scoring AI",
     "Arena AI methodology", "AI model evaluation", "ranking methodology",
@@ -88,7 +88,7 @@ export default function HowItWorksPage() {
             decisions.
           </p>
           <p className="text-zinc-400 mt-2">
-            <Link href="/about" className="text-violet-400 hover:text-violet-300 transition-colors">
+            <Link href="/about" className="text-terracotta hover:text-terracotta-light transition-colors">
               Learn more about us &rarr;
             </Link>
           </p>

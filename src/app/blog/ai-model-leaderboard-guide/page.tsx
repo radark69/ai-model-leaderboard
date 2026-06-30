@@ -4,7 +4,7 @@ import Link from "next/link"
 export const metadata: Metadata = {
     title: "Read AI Rankings & Pick the Best LLM",
   description:
-    "Learn how to read an AI model leaderboard and use tier rankings to choose the best LLM for your needs. Complete guide to ELO scores, tier systems, and model comparison in 2026.",
+    "Learn how to read an AI model leaderboard and use tier rankings to choose the best LLM. Complete guide to ELO scores and tier systems.",
   keywords: [
     "AI model leaderboard guide", "how to read AI rankings", "choose AI model",
     "AI tier list explained", "ELO score guide", "AI model comparison",
@@ -60,7 +60,7 @@ export default function BlogPost() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
       <div className="mb-8">
-        <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
+        <Link href="/blog" className="text-sm text-terracotta hover:text-terracotta-light transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
@@ -86,7 +86,7 @@ export default function BlogPost() {
             help you find the best model for your specific needs.
           </p>
           <p>
-            Our <Link href="/" className="text-violet-400 hover:text-violet-300">AI model tier list</Link>
+            Our <Link href="/" className="text-terracotta hover:text-terracotta-light">AI model tier list</Link>
             ranks 340+ models across five categories using ELO scores from Arena AI blind comparisons.
             This guide explains how our <strong className="text-zinc-200">AI model leaderboard</strong>
             works and how you can use it to choose the right model for your workflow.
@@ -125,7 +125,7 @@ export default function BlogPost() {
             <li><strong className="text-zinc-200">D Tier</strong> (bottom 20%) &mdash; Older or specialized models</li>
           </ul>
           <p className="mt-3">
-            Tiers are recalculated weekly on our <Link href="/" className="text-violet-400 hover:text-violet-300">AI model leaderboard</Link>
+            Tiers are recalculated weekly on our <Link href="/" className="text-terracotta hover:text-terracotta-light">AI model leaderboard</Link>
             to reflect the latest Arena AI data. A model may move up or down tiers as new models enter
             the arena and existing models accumulate more comparison votes.
           </p>
@@ -144,7 +144,7 @@ export default function BlogPost() {
             <li><strong className="text-zinc-200">Category fit</strong> &mdash; A model may rank differently across categories</li>
           </ul>
           <p className="mt-3">
-            Use our <Link href="/compare" className="text-violet-400 hover:text-violet-300">compare tool</Link>
+            Use our <Link href="/compare" className="text-terracotta hover:text-terracotta-light">compare tool</Link>
             to evaluate specific models side by side, combining
             <strong className="text-zinc-200"> AI model leaderboard</strong> rankings with pricing,
             context windows, and other specifications.
@@ -154,9 +154,9 @@ export default function BlogPost() {
         <section>
           <h2 className="text-lg font-semibold text-white mb-3">Get Started with the AI Model Leaderboard</h2>
           <p>
-            Browse our <Link href="/" className="text-violet-400 hover:text-violet-300">best ranking AI leaderboard</Link>
+            Browse our <Link href="/" className="text-terracotta hover:text-terracotta-light">best ranking AI leaderboard</Link>
             to see the current top models. Check the
-            <Link href="/tier/general" className="text-violet-400 hover:text-violet-300 mx-1">general tier list</Link>
+            <Link href="/tier/general" className="text-terracotta hover:text-terracotta-light mx-1">general tier list</Link>
             for overall rankings or explore category-specific lists for coding, image generation,
             reasoning, and writing. Our <strong className="text-zinc-200">AI model leaderboard</strong>
             is updated weekly with fresh data, so you always have access to the most current

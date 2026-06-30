@@ -39,10 +39,10 @@ export default function PrivacyPage() {
           </p>
           <p className="text-zinc-400 mt-2">
             You can opt out of personalized advertising by visiting Google&apos;s
-            <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors ml-1">
+            <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-terracotta hover:text-terracotta-light transition-colors ml-1">
               Ads Settings
             </a>. You can also opt out of third-party vendor cookies used for personalized advertising
-            by visiting <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" className="text-violet-400 hover:text-violet-300 transition-colors">
+            by visiting <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener noreferrer" className="text-terracotta hover:text-terracotta-light transition-colors">
               NAI&apos;s opt-out page
             </a>.
           </p>
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
           <h2 className="text-lg font-semibold text-white mb-2">Contact</h2>
           <p className="text-zinc-400">
             If you have any questions about this privacy policy, please reach out through
-            our <a href="/contact" className="text-violet-400 hover:text-violet-300 transition-colors">contact page</a>.
+            our <a href="/contact" className="text-terracotta hover:text-terracotta-light transition-colors">contact page</a>.
           </p>
         </section>
       </div>

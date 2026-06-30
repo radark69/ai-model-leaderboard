@@ -6,7 +6,7 @@ import HomeCards from "@/components/HomeCards"
 export const metadata: Metadata = {
   title: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard 2026",
   description:
-    "Find the best ranking AI models in our comprehensive tier list. Compare top AI models by community ELO scores across coding, image generation, reasoning, writing & general use. Updated weekly with the latest Arena AI rankings.",
+    "Find the best ranking AI models in our tier list. Compare top AI models by community ELO scores across coding, image, reasoning, writing & general.",
   keywords: [
     "best ranking ai", "AI model tier list", "AI leaderboard 2026",
     "best AI models ranked", "top AI models comparison",
@@ -112,21 +112,10 @@ export default function Home() {
 
   return (
     <>
-      <div className="relative">
+      <section className="max-w-7xl mx-auto px-4 pt-8 pb-4 relative">
         <div className="orb orb-terracotta" style={{ width: 400, height: 400, top: -120, left: -100, opacity: 0.1 }} />
         <div className="orb orb-amber" style={{ width: 350, height: 350, top: 200, right: -120, opacity: 0.08 }} />
         <div className="orb orb-lavender" style={{ width: 300, height: 300, bottom: -100, left: '30%', opacity: 0.06 }} />
-        <HomeCards
-          topModels={topModels}
-          topLabs={topLabs}
-          apps={apps}
-          maxScore={maxScore}
-          maxCount={maxCount}
-          totalModels={totalModels}
-        />
-      </div>
-
-      <section className="max-w-7xl mx-auto px-4 pb-4 relative">
         <div className="max-w-3xl">
           <h1 className="text-2xl md:text-3xl font-bold text-brand-ink mb-4">
             Best Ranking AI Models &mdash; Community-Driven Tier List
@@ -173,6 +162,15 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <HomeCards
+        topModels={topModels}
+        topLabs={topLabs}
+        apps={apps}
+        maxScore={maxScore}
+        maxCount={maxCount}
+        totalModels={totalModels}
+      />
 
       <script
         type="application/ld+json"

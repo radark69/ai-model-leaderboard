@@ -4,7 +4,7 @@ import Link from "next/link"
 export const metadata: Metadata = {
   title: "LLM Selection Guide for Developers",
   description:
-    "A practical guide for developers evaluating AI models. Compare pricing, context windows, licensing, and performance across the top LLMs to find the best model for your specific use case and budget.",
+    "A practical guide for developers evaluating AI models. Compare pricing, context windows, licensing, and performance across the top LLMs available today.",
   keywords: [
     "choose LLM", "AI model selection guide", "LLM comparison 2026",
     "AI pricing comparison", "context window guide", "open vs closed LLM",
@@ -60,7 +60,7 @@ export default function BlogPost() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
       <div className="mb-8">
-        <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
+        <Link href="/blog" className="text-sm text-terracotta hover:text-terracotta-light transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
@@ -152,7 +152,7 @@ export default function BlogPost() {
             perform on your specific tasks.
           </p>
           <p>
-            <Link href="/compare" className="text-violet-400 hover:text-violet-300 transition-colors">
+            <Link href="/compare" className="text-terracotta hover:text-terracotta-light transition-colors">
               Compare AI models side by side &rarr;
             </Link>
           </p>

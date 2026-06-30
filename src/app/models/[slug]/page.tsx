@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }) : null
 
   return {
-    title: `${model.name} \u2014 AI Model Details & Rankings`,
-    description: `${model.name} by ${model.provider}. ${tierStr} Context: ${model.context_window.toLocaleString()} tokens. Input: ${model.input_price === 0 ? "Free" : "$" + (model.input_price * 1_000_000).toFixed(2) + "/1M"}, Output: ${model.output_price === 0 ? "Free" : "$" + (model.output_price * 1_000_000).toFixed(2) + "/1M"}. License: ${model.license}.`,
+    title: `${model.name} \u2014 AI Model Rankings`,
+    description: `${model.name} by ${model.provider}. ${tierStr} View pricing, context window, license & similar models.`,
     keywords: [
       model.name, `${model.provider} AI`, `${model.name} ELO`, `${model.name} pricing`,
       `${model.provider} model`, `AI model ${model.name}`,
@@ -226,7 +226,7 @@ export default async function ModelDetail({ params }: Props) {
           </div>
 
           <Link
-            href={`/compare?model=${model.slug}`}
+            href="/compare"
             className="inline-block text-sm text-terracotta hover:text-terracotta-light transition-colors font-medium"
           >
             Compare this model &rarr;

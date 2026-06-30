@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s \u2014 Best Ranking AI",
   },
   description:
-    "Best ranking AI models compared in one leaderboard. AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. Compare 340+ AI models from 50+ providers by community preference scores, pricing, and context windows.",
+    "Best ranking AI models compared in one leaderboard. S/A/B/C/D tiers based on Arena AI ELO scores, updated weekly. 340+ AI models from 50+ providers.",
   keywords: [
     "best ranking ai", "AI model tier list", "best AI models", "LLM rankings",
     "AI leaderboard", "Arena AI ELO", "best AI model ranking",
@@ -57,6 +57,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <link rel="mask-icon" href="/favicon.svg" color="#12100e" />
+        <meta httpEquiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com; font-src 'self' data:; frame-src 'none'; object-src 'none'" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
         <script

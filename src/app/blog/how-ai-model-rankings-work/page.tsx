@@ -4,7 +4,7 @@ import Link from "next/link"
 export const metadata: Metadata = {
   title: "ELO Scores & AI Rankings Made Simple",
   description:
-    "Learn how AI model rankings work using the ELO system. Understand blind pairwise comparisons, Arena AI methodology, and how our S/A/B/C/D tier system translates community preferences into clear rankings.",
+    "Learn how AI model rankings work using the ELO system. Understand blind pairwise comparisons, Arena AI methodology, and our S/A/B/C/D tier system.",
   keywords: [
     "ELO score AI", "AI model ranking methodology", "Arena AI explained",
     "how AI rankings work", "LLM benchmark explained", "pairwise comparison AI",
@@ -59,7 +59,7 @@ export default function BlogPost() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
       <div className="mb-8">
-        <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
+        <Link href="/blog" className="text-sm text-terracotta hover:text-terracotta-light transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">

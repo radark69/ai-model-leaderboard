@@ -4,7 +4,7 @@ import Link from "next/link"
 export const metadata: Metadata = {
   title: "Best AI Models 2026: Rankings & Tier List",
   description:
-    "Find the best ranking AI models of 2026 in our comprehensive leaderboard. Compare top LLMs, image generators, and coding assistants by ELO scores. Updated weekly with Arena AI rankings.",
+    "Find the best ranking AI models of 2026 in our comprehensive leaderboard. Compare top LLMs, image generators, and coding assistants by ELO scores.",
   keywords: [
     "best ranking ai 2026", "AI model leaderboard", "top AI models", "AI rankings",
     "best AI models 2026", "AI model comparison", "LLM leaderboard 2026",
@@ -60,7 +60,7 @@ export default function BlogPost() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
       />
       <div className="mb-8">
-        <Link href="/blog" className="text-sm text-violet-400 hover:text-violet-300 transition-colors mb-4 inline-block">
+        <Link href="/blog" className="text-sm text-terracotta hover:text-terracotta-light transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
@@ -81,7 +81,7 @@ export default function BlogPost() {
             Finding the <strong className="text-zinc-200">best ranking AI</strong> models in 2026
             requires more than looking at marketing claims or vendor benchmarks. The AI landscape
             changes weekly, with new models from Anthropic, OpenAI, Google, Meta, and dozens of
-            other providers competing for the top spots. Our <Link href="/" className="text-violet-400 hover:text-violet-300 transition-colors">AI model tier list</Link>
+            other providers competing for the top spots. Our <Link href="/" className="text-terracotta hover:text-terracotta-light transition-colors">AI model tier list</Link>
             tracks over 340 models across five categories, using ELO scores from Arena AI blind
             comparisons to determine the <strong className="text-zinc-200">best ranking AI</strong>
             models in each category.
@@ -121,29 +121,29 @@ export default function BlogPost() {
           </p>
           <ul className="list-disc list-inside space-y-1 text-zinc-400">
             <li>
-              <Link href="/tier/general" className="text-violet-400 hover:text-violet-300">General</Link>
+              <Link href="/tier/general" className="text-terracotta hover:text-terracotta-light">General</Link>
               &nbsp;&mdash; Overall LLM quality across all prompt types
             </li>
             <li>
-              <Link href="/tier/coding" className="text-violet-400 hover:text-violet-300">Coding</Link>
+              <Link href="/tier/coding" className="text-terracotta hover:text-terracotta-light">Coding</Link>
               &nbsp;&mdash; Code generation, debugging, and software development
             </li>
             <li>
-              <Link href="/tier/image" className="text-violet-400 hover:text-violet-300">Image Generation</Link>
+              <Link href="/tier/image" className="text-terracotta hover:text-terracotta-light">Image Generation</Link>
               &nbsp;&mdash; Text-to-image quality and prompt adherence
             </li>
             <li>
-              <Link href="/tier/reasoning" className="text-violet-400 hover:text-violet-300">Reasoning</Link>
+              <Link href="/tier/reasoning" className="text-terracotta hover:text-terracotta-light">Reasoning</Link>
               &nbsp;&mdash; Math, logic, and complex multi-step reasoning
             </li>
             <li>
-              <Link href="/tier/writing" className="text-violet-400 hover:text-violet-300">Creative Writing</Link>
+              <Link href="/tier/writing" className="text-terracotta hover:text-terracotta-light">Creative Writing</Link>
               &nbsp;&mdash; Prose quality, narrative structure, and creativity
             </li>
           </ul>
           <p className="mt-3">
             Check each category to see the <strong className="text-zinc-200">best ranking AI</strong>
-            models for your specific use case. The <Link href="/tier/general" className="text-violet-400 hover:text-violet-300">general tier list</Link>
+            models for your specific use case. The <Link href="/tier/general" className="text-terracotta hover:text-terracotta-light">general tier list</Link>
             provides the overall <strong className="text-zinc-200">AI model ranking</strong> across
             all capabilities.
           </p>
@@ -155,12 +155,12 @@ export default function BlogPost() {
             The <strong className="text-zinc-200">best ranking AI</strong> models come from a diverse
             set of providers including OpenAI, Anthropic, Google, Meta, DeepSeek, Mistral, Qwen, and
             many others. Open source models like Llama and Qwen compete directly with proprietary
-            offerings, giving developers more choices than ever. Our <Link href="/" className="text-violet-400 hover:text-violet-300">AI model leaderboard</Link>
+            offerings, giving developers more choices than ever. Our <Link href="/" className="text-terracotta hover:text-terracotta-light">AI model leaderboard</Link>
             tracks all providers side by side so you can compare the <strong className="text-zinc-200">best ranking AI</strong>
             regardless of their origin.
           </p>
           <p>
-            Use our <Link href="/compare" className="text-violet-400 hover:text-violet-300">compare tool</Link>
+            Use our <Link href="/compare" className="text-terracotta hover:text-terracotta-light">compare tool</Link>
             to evaluate specific models side by side, looking at ELO scores, pricing, context windows,
             and license types together. This makes it easy to find the
             <strong className="text-zinc-200"> best ranking AI</strong> model that fits your budget

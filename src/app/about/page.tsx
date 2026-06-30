@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About AI Model Tier List",
   description:
     "AI Model Tier List ranks the best AI models by category using Arena AI ELO scores. Learn how our tier system works and why we built this leaderboard.",
   keywords: [

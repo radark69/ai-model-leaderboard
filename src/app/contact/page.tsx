@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact AI Support",
   description:
     "Get in touch with the AI Model Tier List team. Send feedback, report issues, or ask questions about AI model rankings.",
   keywords: [
@@ -32,7 +32,7 @@ export default function ContactPage() {
           <p className="text-zinc-400">
             <a
               href="https://github.com/radark69/ai-model-leaderboard/issues"
-              className="text-violet-400 hover:text-violet-300 transition-colors"
+              className="text-terracotta hover:text-terracotta-light transition-colors"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -47,17 +47,17 @@ export default function ContactPage() {
           <h2 className="text-lg font-semibold text-white mb-2">Useful Pages</h2>
           <ul className="space-y-1">
             <li>
-              <Link href="/about" className="text-violet-400 hover:text-violet-300 transition-colors">
+              <Link href="/about" className="text-terracotta hover:text-terracotta-light transition-colors">
                 About AI Model Tier List &rarr;
               </Link>
             </li>
             <li>
-              <Link href="/privacy" className="text-violet-400 hover:text-violet-300 transition-colors">
+              <Link href="/privacy" className="text-terracotta hover:text-terracotta-light transition-colors">
                 Privacy Policy &rarr;
               </Link>
             </li>
             <li>
-              <Link href="/terms" className="text-violet-400 hover:text-violet-300 transition-colors">
+              <Link href="/terms" className="text-terracotta hover:text-terracotta-light transition-colors">
                 Terms &amp; Conditions &rarr;
               </Link>
             </li>

@@ -43,9 +43,14 @@ export default function CompareForm({ models }: { models: Model[] }) {
         <span className="text-brand-ink">Compare</span>
       </div>
 
-      <h1 className="text-3xl font-bold text-brand-ink mb-2">Compare Models</h1>
-      <p className="text-brand-ink-muted mb-8">
-        Select two models to compare side by side.
+      <h1 className="text-3xl font-bold text-brand-ink mb-2">Compare AI Models</h1>
+      <p className="text-brand-ink-muted mb-2">
+        Select two models to compare ELO scores, pricing, context windows, and tier rankings side by side.
+      </p>
+      <p className="text-brand-ink-muted text-sm mb-8">
+        Our comparison tool lets you evaluate any two AI models across all five categories — general,
+        coding, image generation, reasoning, and creative writing. See which model wins in each
+        category and find the best AI for your specific needs.
       </p>
 
       <div className="grid grid-cols-2 gap-4 mb-8">

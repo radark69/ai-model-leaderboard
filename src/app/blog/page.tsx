@@ -2,9 +2,9 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "AI Model Rankings Blog",
   description:
-    "Learn about AI model rankings, ELO scores, and how to choose the best LLM for your needs. In-depth guides and analysis of the best ranking AI models in 2026.",
+    "Learn about AI model rankings, ELO scores, and how to choose the best LLM. In-depth guides on the best ranking AI models in 2026.",
   keywords: [
     "best ranking ai", "AI blog", "LLM guide", "AI model comparison",
     "ELO explained", "choose AI model", "AI model ranking blog",
@@ -73,7 +73,7 @@ export default function BlogPage() {
             href={`/blog/${post.slug}`}
             className="block bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition-colors"
           >
-            <h2 className="text-lg font-semibold text-white mb-2 hover:text-violet-300 transition-colors">
+            <h2 className="text-lg font-semibold text-white mb-2 hover:text-terracotta-light transition-colors">
               {post.title}
             </h2>
             <p className="text-zinc-400 text-sm leading-relaxed mb-3">
