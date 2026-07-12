@@ -14,7 +14,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-14">
           <Link href="/" className="flex items-center gap-2 shrink-0 group">
             <div className="bg-gradient-to-br from-terracotta to-amber p-1.5 rounded-lg">
-              <Sparkles size={16} className="text-white" />
+              <Sparkles size={16} className="text-brand-ink" />
             </div>
             <span className="text-lg font-bold text-brand-ink tracking-tight">
               AI Tier List

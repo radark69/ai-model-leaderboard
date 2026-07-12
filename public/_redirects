@@ -1,1 +1,5 @@
 www.bestrankingai.com/* https://bestrankingai.com/:splat 301
+
+# Retired categories (no distinct data source) -> general leaderboard
+/tier/reasoning /tier/general 301
+/tier/writing /tier/general 301

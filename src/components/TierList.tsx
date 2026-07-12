@@ -55,7 +55,7 @@ export default function TierList({
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mt-2 mb-1">
+        <h1 className="text-3xl font-bold text-brand-ink mt-2 mb-1">
           {categoryLabel}
         </h1>
         <p className="text-brand-ink-muted text-sm">
@@ -66,7 +66,7 @@ export default function TierList({
       {topForChart.length > 0 && (
         <div className="bg-brand-surface border border-brand-hairline rounded-card p-6 mb-8 relative overflow-hidden">
           <div className="orb orb-terracotta" style={{ width: 300, height: 300, top: -100, right: -80 }} />
-          <h2 className="text-sm font-semibold text-white mb-4 relative z-10">Top 10 {categoryLabel} Models by ELO</h2>
+          <h2 className="text-sm font-semibold text-brand-ink mb-4 relative z-10">Top 10 {categoryLabel} Models by ELO</h2>
           <div className="space-y-2 relative z-10">
             {topForChart.map(({ model, info }, i) => {
               const barWidth = (info.score / maxElo) * 100
@@ -210,7 +210,7 @@ export default function TierList({
                     <a
                       href={`/go/${model.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-white px-3 py-1.5 rounded-button transition-all duration-200 font-medium hover:shadow-glow"
+                      className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-brand-ink px-3 py-1.5 rounded-button transition-all duration-200 font-medium hover:shadow-glow"
                     >
                       Use
                     </a>
@@ -258,7 +258,7 @@ export default function TierList({
               <a
                 href={`/go/${model.slug}`}
                 onClick={(e) => e.stopPropagation()}
-                className="shrink-0 text-xs bg-terracotta hover:bg-terracotta-dark text-white px-3 py-1.5 rounded-button transition-all duration-200 font-medium hover:shadow-glow"
+                className="shrink-0 text-xs bg-terracotta hover:bg-terracotta-dark text-brand-ink px-3 py-1.5 rounded-button transition-all duration-200 font-medium hover:shadow-glow"
               >
                 Use
               </a>

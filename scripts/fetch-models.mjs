@@ -6,8 +6,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const OUT = path.join(__dirname, "..", "public", "data", "models.json")
 
 const ARENA_BASE = "https://api.wulong.dev/arena-ai-leaderboards/v1/leaderboard"
-const CATEGORIES = ["general", "coding", "image", "reasoning", "writing"]
-const ARENA_NAMES = { general: "text", coding: "code", image: "text-to-image", reasoning: "text", writing: "text" }
+// Only categories with a distinct real Arena leaderboard. (No reasoning/writing
+// leaderboard exists upstream — those pages 301-redirect to /tier/general.)
+const CATEGORIES = ["general", "coding", "image", "vision"]
+const ARENA_NAMES = { general: "text", coding: "code", image: "text-to-image", vision: "vision" }
 
 const OPEN_PREFIXES = [
   "meta-llama", "mistralai", "cognitivecomputations",
@@ -30,10 +32,22 @@ const MANUAL_MATCH = {
   "anthropic/claude-sonnet-4.5": "claude-sonnet-4-5",
 }
 
+// Proprietary, API-only model lines from providers that ALSO ship open weights.
+// Without this, e.g. "qwen/qwen-max" (closed) would be misread as open-weights.
+const CLOSED_MARKERS = [
+  /qwen[.\d-]*-?(max|plus|turbo|flash)/i, // Qwen Max/Plus/Turbo/Flash are closed
+  /qwen-vl-(max|plus)/i,
+  /deepseek[.\d-]*-?(pro)/i,               // DeepSeek "Pro" tiers are commercial API-only
+]
+
 function inferLicense(slug) {
   const lower = slug.toLowerCase()
   for (const prefix of OPEN_PREFIXES) {
-    if (lower.startsWith(prefix.toLowerCase())) return "open"
+    if (lower.startsWith(prefix.toLowerCase())) {
+      // Provider generally ships open weights, but this specific line may be closed.
+      if (CLOSED_MARKERS.some((re) => re.test(lower))) return "closed"
+      return "open"
+    }
   }
   return "closed"
 }

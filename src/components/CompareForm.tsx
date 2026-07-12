@@ -48,8 +48,8 @@ export default function CompareForm({ models }: { models: Model[] }) {
         Select two models to compare ELO scores, pricing, context windows, and tier rankings side by side.
       </p>
       <p className="text-brand-ink-muted text-sm mb-8">
-        Our comparison tool evaluates any two AI models across all five categories — general,
-        coding, image generation, reasoning, and creative writing. See which model wins in each
+        Our comparison tool evaluates any two AI models across all four categories — general,
+        coding, image generation, and vision. See which model wins in each
         category and find the best AI for your needs.
       </p>
       <h2 className="text-lg font-semibold text-brand-ink mb-4">Select Models to Compare</h2>
@@ -209,7 +209,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
                 <td className="py-3 px-4 text-right">
                   <a
                     href={`/go/${a.slug}`}
-                    className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-white px-4 py-1.5 rounded-button transition-all duration-200 hover:shadow-glow"
+                    className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-brand-ink px-4 py-1.5 rounded-button transition-all duration-200 hover:shadow-glow"
                   >
                     Use &rarr;
                   </a>
@@ -217,7 +217,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
                 <td className="py-3 px-4 text-right">
                   <a
                     href={`/go/${b.slug}`}
-                    className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-white px-4 py-1.5 rounded-button transition-all duration-200 hover:shadow-glow"
+                    className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-brand-ink px-4 py-1.5 rounded-button transition-all duration-200 hover:shadow-glow"
                   >
                     Use &rarr;
                   </a>

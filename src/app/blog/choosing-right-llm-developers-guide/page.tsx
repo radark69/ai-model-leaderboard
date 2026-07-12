@@ -63,20 +63,20 @@ export default function BlogPost() {
         <Link href="/blog" className="text-sm text-terracotta hover:text-terracotta-light transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
-        <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
+        <h1 className="text-2xl md:text-3xl font-bold text-brand-ink mb-3">
           Choosing the Right LLM: A Developer's Guide
         </h1>
-        <div className="flex items-center gap-3 text-sm text-zinc-500">
+        <div className="flex items-center gap-3 text-sm text-brand-ink-subtle">
           <span>June 13, 2026</span>
-          <span className="w-1 h-1 rounded-full bg-zinc-700" />
+          <span className="w-1 h-1 rounded-full bg-brand-hairline-strong" />
           <span>5 min read</span>
         </div>
-        <p className="text-xs text-zinc-600 mt-2">By AI Model Tier List Team</p>
+        <p className="text-xs text-brand-ink-subtle mt-2">By AI Model Tier List Team</p>
       </div>
 
-      <div className="prose prose-invert max-w-none text-zinc-300 text-sm leading-relaxed space-y-5">
+      <div className="prose prose-invert max-w-none text-brand-ink-muted text-sm leading-relaxed space-y-5">
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Beyond the Hype: What Actually Matters</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Beyond the Hype: What Actually Matters</h2>
           <p>
             Choosing the right language model for your application is one of the most important technical
             decisions you will make in 2026. With hundreds of models available from dozens of providers,
@@ -92,7 +92,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Understanding Pricing Models</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Understanding Pricing Models</h2>
           <p>
             AI model pricing is typically quoted per million tokens for both input (prompt) and output
             (completion). Input prices range from near-free for small, efficient models to several dollars
@@ -110,7 +110,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Context Window Considerations</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Context Window Considerations</h2>
           <p>
             The context window determines how much text a model can process at once. Models with larger
             context windows (200K to 1M+ tokens) can handle entire documents, codebases, or lengthy
@@ -126,7 +126,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Open Source vs Proprietary Models</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Open Source vs Proprietary Models</h2>
           <p>
             Open source LLMs offer significant advantages for developers who need to self-host, customize,
             or deploy in air-gapped environments. Models like Llama, Mistral, and Qwen are available under
@@ -143,7 +143,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Making Your Decision</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Making Your Decision</h2>
           <p>
             Start by identifying your primary use case and the capabilities required. Check our category-specific
             tier lists to find top performers in the areas that matter to you. Use the compare tool to evaluate

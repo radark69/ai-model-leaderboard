@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { getModels, getLastUpdated } from "@/lib/models"
+import { getModels, getLastUpdated, getCategoryStats } from "@/lib/models"
 import { CATEGORIES } from "@/lib/types"
 import HomeCards from "@/components/HomeCards"
 import SearchBar from "@/components/SearchBar"
@@ -7,7 +7,7 @@ import SearchBar from "@/components/SearchBar"
 export const metadata: Metadata = {
   title: "Best Ranking AI Models \u2014 Tier List & Leaderboard 2026",
   description:
-    "Find the best ranking AI models in our tier list. Compare top AI models by community ELO scores across coding, image, reasoning, writing & general.",
+    "Find the best ranking AI models in our tier list. Compare top AI models by community ELO scores across general, coding, image generation & vision.",
   keywords: [
     "best ranking ai", "AI model tier list", "AI leaderboard 2026",
     "best AI models ranked", "top AI models comparison",
@@ -98,18 +98,39 @@ export default function Home() {
   const totalModels = models.length
   const maxCount = topLabs.length > 0 ? topLabs[0].count : 1
 
-  const apps = [
-    { id: 1, name: "Cline", description: "Open source AI coding" },
-    { id: 2, name: "Command Code", description: "AI coding agent that learns your taste" },
-    { id: 3, name: "Poke", description: "AI assistant that lives in iMessage, Telegram, and SMS" },
-    { id: 4, name: "Zo Computer", description: "Powerful AI in your personal cloud" },
-    { id: 5, name: "Kilo Code", description: "AI coding agent for VS Code" },
-    { id: 6, name: "opencode", description: "AI coding agent built for the terminal" },
-    { id: 7, name: "Goblins", description: "Education AI app for tutoring" },
-    { id: 8, name: "Hermes Agent", description: "Self-improving AI agent" },
-    { id: 9, name: "Ditto", description: "Personalized AI matchmaking service" },
-    { id: 10, name: "AI Studio", description: "Google's platform for Gemini models", url: "https://aistudio.google.com/" },
-  ]
+  // Best model in each category (honest, links to each tier list)
+  const categoryLeaders = getCategoryStats()
+    .filter(c => c.topModel)
+    .map(c => {
+      const t = c.topModel!.tiers[c.id]
+      return {
+        id: c.id,
+        label: c.label,
+        slug: c.topModel!.slug,
+        name: c.topModel!.name,
+        provider: c.topModel!.provider,
+        tier: t?.tier ?? "",
+        score: t?.score ?? 0,
+      }
+    })
+
+  // Best value: top-tier (S/A) models with the lowest input price.
+  // Uses only reliable fields (tier + price); avoids the unreliable license flag.
+  const bestValue = models
+    .filter(m => {
+      const t = m.tiers[generalId]
+      return t != null && (t.tier === "S" || t.tier === "A") && m.input_price > 0
+    })
+    .sort((a, b) => a.input_price - b.input_price)
+    .slice(0, 10)
+    .map((m, index) => ({
+      slug: m.slug,
+      name: m.name,
+      provider: m.provider,
+      rank: index + 1,
+      tier: m.tiers[generalId]?.tier ?? "",
+      price: m.input_price * 1_000_000,
+    }))
 
   return (
     <>
@@ -122,7 +143,7 @@ export default function Home() {
           </h1>
           <p className="text-brand-ink-muted text-sm md:text-base max-w-2xl mx-auto mb-8">
             Community-driven tier list ranking 340+ AI models by real ELO scores.
-            Find the <strong className="text-brand-ink">best AI</strong> for coding, image generation, reasoning &amp; more.
+            Find the <strong className="text-brand-ink">best AI</strong> for coding, image generation, vision &amp; more.
           </p>
           <SearchBar models={models} />
           <p className="text-xs text-brand-ink-subtle mt-4">
@@ -134,7 +155,8 @@ export default function Home() {
       <HomeCards
         topModels={topModels}
         topLabs={topLabs}
-        apps={apps}
+        categoryLeaders={categoryLeaders}
+        bestValue={bestValue}
         maxScore={maxScore}
         maxCount={maxCount}
         totalModels={totalModels}
@@ -143,32 +165,27 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-4 pb-8 relative">
         <div className="max-w-3xl">
           <p className="text-brand-ink-muted text-sm leading-relaxed mb-3">
-            Unlike marketing benchmarks or synthetic tests, our <strong className="text-brand-ink">AI model rankings</strong> reflect
-            how models actually perform when judged by real people. Each model earns an S/A/B/C/D tier
-            based on its ELO score percentile: <strong className="text-brand-ink">S Tier</strong> (top 5%),
-            <strong className="text-brand-ink">A Tier</strong> (top 20%),
-            <strong className="text-brand-ink">B Tier</strong> (top 50%),
-            <strong className="text-brand-ink">C Tier</strong> (top 80%), and
-            <strong className="text-brand-ink">D Tier</strong> (bottom 20%). The
-            <strong className="text-brand-ink"> best ranking AI</strong> models consistently sit at the
-            top of our S Tier, representing the absolute best in each category. Rankings are updated
-            weekly from the latest Arena AI and OpenRouter data.
+            Unlike marketing benchmarks or synthetic tests, these rankings reflect how models
+            actually perform when judged by real people. Every model earns an S/A/B/C/D tier from
+            its <strong className="text-brand-ink">Arena ELO percentile</strong>:{" "}
+            <strong className="text-brand-ink">S</strong> is the top 5%,{" "}
+            <strong className="text-brand-ink">A</strong> the top 20%,{" "}
+            <strong className="text-brand-ink">B</strong> the top 50%,{" "}
+            <strong className="text-brand-ink">C</strong> the top 80%, and{" "}
+            <strong className="text-brand-ink">D</strong> the rest. Scores come straight from Arena AI
+            blind pairwise votes, refreshed weekly.
           </p>
           <p className="text-brand-ink-muted text-sm leading-relaxed mb-3">
-            Browse our <strong className="text-brand-ink">AI model tier list</strong> by category to find
-            the best model for your specific needs. Whether you are a developer evaluating coding
-            assistants, a researcher comparing reasoning capabilities, or a creator exploring image
-            generation tools, our <strong className="text-brand-ink">best ranking AI</strong> tier lists
-            help you make informed decisions. Each model page includes detailed specifications, pricing,
-            context window size, and license type so you can compare options side by side.
+            Browse by category to find the right model for the job. Whether you are a developer
+            weighing coding assistants, a team comparing vision models, or a creator exploring
+            image generation, each model page lists its tier, ELO score, pricing, context window,
+            and license so you can compare options side by side.
           </p>
           <p className="text-brand-ink-muted text-sm leading-relaxed">
-            With <strong className="text-brand-ink">{models.length} models</strong> tracked across{" "}
-            <strong className="text-brand-ink">{CATEGORIES.length} categories</strong> and{" "}
-            <strong className="text-brand-ink">{topLabs.length}+ providers</strong>, this is the
-            most up-to-date <strong className="text-brand-ink">best ranking AI</strong> leaderboard
-            available. All tiers and ELO scores are calculated from Arena AI blind user votes. Check
-            back every week as new models enter the arena and rankings evolve.
+            We currently track <strong className="text-brand-ink">{models.length} models</strong> across{" "}
+            <strong className="text-brand-ink">{CATEGORIES.length} categories</strong> from{" "}
+            <strong className="text-brand-ink">{topLabs.length}+ providers</strong>. Rankings shift as
+            new models ship and existing ones improve, so check back each week.
           </p>
         </div>
       </section>

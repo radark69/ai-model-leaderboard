@@ -62,20 +62,20 @@ export default function BlogPost() {
         <Link href="/blog" className="text-sm text-terracotta hover:text-terracotta-light transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
-        <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
+        <h1 className="text-2xl md:text-3xl font-bold text-brand-ink mb-3">
           How AI Model Rankings Work: A Guide to ELO Scores
         </h1>
-        <div className="flex items-center gap-3 text-sm text-zinc-500">
+        <div className="flex items-center gap-3 text-sm text-brand-ink-subtle">
           <span>June 15, 2026</span>
-          <span className="w-1 h-1 rounded-full bg-zinc-700" />
+          <span className="w-1 h-1 rounded-full bg-brand-hairline-strong" />
           <span>6 min read</span>
         </div>
-        <p className="text-xs text-zinc-600 mt-2">By AI Model Tier List Team</p>
+        <p className="text-xs text-brand-ink-subtle mt-2">By AI Model Tier List Team</p>
       </div>
 
-      <div className="prose prose-invert max-w-none text-zinc-300 text-sm leading-relaxed space-y-5">
+      <div className="prose prose-invert max-w-none text-brand-ink-muted text-sm leading-relaxed space-y-5">
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Understanding ELO in AI Rankings</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Understanding ELO in AI Rankings</h2>
           <p>
             The ELO rating system, originally developed for chess, has become the gold standard for ranking AI
             models. In the context of AI evaluation, ELO provides a statistical method for calculating the relative
@@ -92,7 +92,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Blind Pairwise Comparisons</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Blind Pairwise Comparisons</h2>
           <p>
             Arena AI (formerly LMSYS Chatbot Arena) collects rankings through blind pairwise comparisons.
             Here is how the process works: a user submits a prompt, and two anonymous AI models generate
@@ -109,7 +109,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">The S/A/B/C/D Tier System</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">The S/A/B/C/D Tier System</h2>
           <p>
             Our tier system translates raw ELO scores into intuitive S/A/B/C/D classifications. Each tier
             represents a percentile range of the overall model population, making it easy to understand how
@@ -117,38 +117,38 @@ export default function BlogPost() {
             ensuring they accurately reflect the current distribution of model quality.
           </p>
           <p>
-            <strong className="text-zinc-200">S Tier</strong> represents the top 5% of models. These are
+            <strong className="text-brand-ink">S Tier</strong> represents the top 5% of models. These are
             the absolute best performers across all providers and categories, representing the cutting edge
-            of AI capability. <strong className="text-zinc-200">A Tier</strong> covers the next 15% (top
+            of AI capability. <strong className="text-brand-ink">A Tier</strong> covers the next 15% (top
             5-20%), representing excellent models that are competitive with S Tier in many scenarios.
-            <strong className="text-zinc-200">B Tier</strong> covers the top 20-50% percentiles, representing
+            <strong className="text-brand-ink">B Tier</strong> covers the top 20-50% percentiles, representing
             solid, reliable models suitable for most production use cases.
-            <strong className="text-zinc-200">C Tier</strong> covers the top 50-80% range, representing
+            <strong className="text-brand-ink">C Tier</strong> covers the top 50-80% range, representing
             capable models that may have specific limitations, while
-            <strong className="text-zinc-200"> D Tier</strong> represents the bottom 20%, typically older or
+            <strong className="text-brand-ink"> D Tier</strong> represents the bottom 20%, typically older or
             smaller models that struggle to compete with modern alternatives.
           </p>
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Category-Specific Rankings</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Category-Specific Rankings</h2>
           <p>
-            A model that excels at coding may perform differently on creative writing tasks. This is why we
-            track models across five distinct categories: General (overall LLM quality), Coding (code
-            generation and problem solving), Image Generation (text-to-image quality), Reasoning (math,
-            logic, and complex reasoning), and Creative Writing (creative and long-form writing).
+            A model that excels at coding may perform differently on visual tasks. This is why we
+            track models across four distinct categories: General (overall LLM quality), Coding (code
+            generation and problem solving), Image Generation (text-to-image quality), and Vision
+            (multimodal image understanding).
           </p>
           <p>
             Each category has its own ELO rankings derived from category-specific Arena AI comparisons.
             When users vote on the Arena AI platform, their comparisons are tagged with the category of the
-            prompt. A math problem comparison contributes to the reasoning rankings, while a code generation
+            prompt. An image-understanding comparison contributes to the vision rankings, while a code generation
             prompt contributes to the coding rankings. This allows us to provide nuanced, category-specific
             tier lists that reflect a model's true strengths and weaknesses.
           </p>
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">How Rankings Are Updated</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">How Rankings Are Updated</h2>
           <p>
             Our rankings are refreshed weekly from Arena AI and OpenRouter APIs. The update process pulls
             the latest ELO scores, model additions, and pricing changes, then rebuilds the entire site

@@ -16,20 +16,20 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-white mb-6">Contact Us</h1>
+      <h1 className="text-3xl font-bold text-brand-ink mb-6">Contact Us</h1>
 
-      <div className="space-y-6 text-zinc-300 text-sm leading-relaxed">
+      <div className="space-y-6 text-brand-ink-muted text-sm leading-relaxed">
         <section>
-          <h2 className="text-lg font-semibold text-white mb-2">Get in Touch</h2>
-          <p className="text-zinc-400">
+          <h2 className="text-lg font-semibold text-brand-ink mb-2">Get in Touch</h2>
+          <p className="text-brand-ink-muted">
             Have feedback, suggestions, or found an issue with the rankings? We&apos;d
             love to hear from you. Reach out through any of the channels below.
           </p>
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-2">Report an Issue</h2>
-          <p className="text-zinc-400">
+          <h2 className="text-lg font-semibold text-brand-ink mb-2">Report an Issue</h2>
+          <p className="text-brand-ink-muted">
             Found a bug or missing model? We review all submissions during our weekly data update.
             Email us at <a href="mailto:contact@bestrankingai.com" className="text-terracotta hover:text-terracotta-light transition-colors">contact@bestrankingai.com</a>
             <br />
@@ -38,7 +38,7 @@ export default function ContactPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-2">Useful Pages</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-2">Useful Pages</h2>
           <ul className="space-y-1">
             <li>
               <Link href="/about" className="text-terracotta hover:text-terracotta-light transition-colors">
@@ -58,9 +58,9 @@ export default function ContactPage() {
           </ul>
         </section>
 
-        <section className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6">
-          <h2 className="text-lg font-semibold text-white mb-2">Missing a Model?</h2>
-          <p className="text-zinc-400">
+        <section className="bg-brand-surface/50 border border-brand-hairline rounded-lg p-6">
+          <h2 className="text-lg font-semibold text-brand-ink mb-2">Missing a Model?</h2>
+          <p className="text-brand-ink-muted">
             If you know of an AI model that should be in our rankings but isn&apos;t,
             please open a GitHub issue with the model&apos;s name and provider. We update
             our data weekly from Arena AI and OpenRouter, so new models are added

@@ -1,49 +1,49 @@
 "use client"
 
+import Link from "next/link"
 import ProviderIcon from "@/components/ProviderIcon"
 
 interface HomeCardsProps {
   topModels: { slug: string; name: string; provider: string; score: number; rank: number }[]
   topLabs: { provider: string; count: number }[]
-  apps: { id: number; name: string; description: string; url?: string }[]
+  categoryLeaders: { id: string; label: string; slug: string; name: string; provider: string; tier: string; score: number }[]
+  bestValue: { slug: string; name: string; provider: string; rank: number; tier: string; price: number }[]
   maxScore: number
   maxCount: number
   totalModels: number
 }
 
-const LABEL_COLORS: Record<string, string> = {
-  openai: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30 glow-emerald",
-  anthropic: "bg-amber-500/20 text-amber-300 border-amber-500/30 glow-amber",
-  qwen: "bg-teal-500/20 text-teal-300 border-teal-500/30 glow-teal",
-  google: "bg-blue-500/20 text-blue-300 border-blue-500/30",
-  mistralai: "bg-purple-500/20 text-purple-300 border-purple-500/30",
-  "meta-llama": "bg-orange-500/20 text-orange-300 border-orange-500/30",
-  deepseek: "bg-rose-500/20 text-rose-300 border-rose-500/30",
-  nvidia: "bg-green-500/20 text-green-300 border-green-500/30",
+const TIER_COLORS: Record<string, string> = {
+  S: "bg-amber-500/20 text-amber-300 border-amber-500/30",
+  A: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+  B: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+  C: "bg-zinc-500/20 text-zinc-300 border-zinc-500/30",
+  D: "bg-zinc-600/20 text-zinc-400 border-zinc-600/30",
 }
 
-function getProviderColor(provider: string): string {
-  return LABEL_COLORS[provider.toLowerCase()] || "bg-terracotta/20 text-terracotta border-terracotta/30 glow-terracotta"
+function tierColor(t: string): string {
+  return TIER_COLORS[t] || "bg-zinc-500/20 text-zinc-300 border-zinc-500/30"
 }
 
-export default function HomeCards({ topModels, topLabs, apps, maxScore, maxCount, totalModels }: HomeCardsProps) {
+export default function HomeCards({ topModels, topLabs, categoryLeaders, bestValue, maxScore, maxCount, totalModels }: HomeCardsProps) {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Top Models — overall by general ELO */}
         <div className="bg-brand-surface border border-brand-hairline rounded-card p-6 relative overflow-hidden">
           <div className="orb orb-terracotta" style={{ width: 250, height: 250, top: -80, right: -60 }} />
           <div className="relative z-10">
             <h2 className="text-xl font-bold text-brand-ink">Top Models</h2>
             <p className="text-brand-ink-muted text-sm mb-4">
-              Highest ELO scores across all categories
+              Highest overall ELO scores (general category)
             </p>
             <div className="space-y-3">
               {topModels.map((model) => (
-                <div key={model.slug} className="flex items-center gap-3">
+                <Link href={`/models/${model.slug}`} key={model.slug} className="flex items-center gap-3 group">
                   <span className="text-brand-ink-subtle text-sm w-6 font-medium tabular-nums">#{model.rank}</span>
                   <span className="flex items-center gap-2 flex-1 min-w-0">
                     <ProviderIcon provider={model.provider} size={18} />
-                    <span className="text-brand-ink text-sm truncate font-medium">
+                    <span className="text-brand-ink text-sm truncate font-medium group-hover:text-terracotta transition-colors">
                       {model.name}
                     </span>
                   </span>
@@ -58,18 +58,51 @@ export default function HomeCards({ topModels, topLabs, apps, maxScore, maxCount
                     />
                   </div>
                   <span className="text-brand-ink-muted text-xs tabular-nums font-medium">{model.score}</span>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
         </div>
 
+        {/* Best by Category — the current #1 in each category, links to tier lists */}
         <div className="bg-brand-surface border border-brand-hairline rounded-card p-6 relative overflow-hidden">
           <div className="orb orb-amber" style={{ width: 250, height: 250, top: -80, left: -60 }} />
           <div className="relative z-10">
+            <h2 className="text-xl font-bold text-brand-ink">Best AI by Category</h2>
+            <p className="text-brand-ink-muted text-sm mb-4">
+              The current #1 model in each category
+            </p>
+            <div className="space-y-3">
+              {categoryLeaders.map((c) => (
+                <Link href={`/tier/${c.id}`} key={c.id} className="flex items-center gap-3 group">
+                  <span className="w-24 shrink-0 text-brand-ink-subtle text-[11px] uppercase tracking-wide truncate">
+                    {c.label}
+                  </span>
+                  <span className="flex items-center gap-2 flex-1 min-w-0">
+                    <ProviderIcon provider={c.provider} size={16} />
+                    <span className="text-brand-ink text-sm truncate font-medium group-hover:text-terracotta transition-colors">
+                      {c.name}
+                    </span>
+                  </span>
+                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${tierColor(c.tier)}`}>
+                    {c.tier}
+                  </span>
+                  <span className="text-brand-ink-muted text-xs tabular-nums w-10 text-right">{c.score}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Top Labs — providers with the most models tracked */}
+        <div className="bg-brand-surface border border-brand-hairline rounded-card p-6 relative overflow-hidden">
+          <div className="orb orb-lavender" style={{ width: 200, height: 200, bottom: -60, right: -40 }} />
+          <div className="relative z-10">
             <h2 className="text-xl font-bold text-brand-ink">Top Labs</h2>
             <p className="text-brand-ink-muted text-sm mb-4">
-              Model count by provider
+              Providers with the most models tracked
             </p>
             <div className="space-y-3">
               {topLabs.map((lab) => {
@@ -92,65 +125,45 @@ export default function HomeCards({ topModels, topLabs, apps, maxScore, maxCount
                         }}
                       />
                     </div>
-                    <span className="text-brand-ink-muted text-xs tabular-nums">{pct}%</span>
+                    <span className="text-brand-ink-muted text-xs tabular-nums" title={`${lab.count} models`}>{pct}%</span>
                   </div>
                 )
               })}
             </div>
-            <div className="flex justify-between mt-2 text-xs text-brand-ink-subtle">
-              <span>Apr 17, 2026</span>
-              <span>Jun 15, 2026</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-brand-surface border border-brand-hairline rounded-card p-6">
-          <h2 className="text-xl font-bold text-brand-ink mb-1">Top Apps</h2>
-          <p className="text-brand-ink-muted text-sm mb-4">
-            Top opted-in applications by AI Gateway token volume this week
-          </p>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-            {apps.map((app) => {
-              const inner = (
-                <div className="flex items-start gap-2">
-                  <span className="text-brand-ink-subtle text-sm w-5 shrink-0 tabular-nums">{app.id}</span>
-                  <div>
-                    <div className="text-brand-ink text-sm font-medium">{app.name}</div>
-                    <div className="text-brand-ink-muted text-xs">{app.description}</div>
-                  </div>
-                </div>
-              )
-              return app.url ? (
-                <a key={app.id} href={app.url} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
-                  {inner}
-                </a>
-              ) : (
-                <div key={app.id}>{inner}</div>
-              )
-            })}
           </div>
         </div>
 
+        {/* Best Value — top-tier (S/A) models with the lowest input price */}
         <div className="bg-brand-surface border border-brand-hairline rounded-card p-6 relative overflow-hidden">
-          <div className="orb orb-lavender" style={{ width: 200, height: 200, bottom: -60, right: -40 }} />
+          <div className="orb orb-terracotta" style={{ width: 200, height: 200, bottom: -60, left: -40, opacity: 0.06 }} />
           <div className="relative z-10">
-            <h2 className="text-xl font-bold text-brand-ink mb-1">Top Providers</h2>
+            <h2 className="text-xl font-bold text-brand-ink">Best Value</h2>
             <p className="text-brand-ink-muted text-sm mb-4">
-              Leading AI labs by model count
+              S &amp; A tier models with the lowest input price ($/M tokens)
             </p>
-            <div className="space-y-2">
-              {topLabs.map((provider, i) => (
-                <div key={provider.provider} className="flex items-center gap-2 text-sm">
-                  <span className="text-brand-ink-subtle w-5 shrink-0 text-right tabular-nums">{i + 1}</span>
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${getProviderColor(provider.provider)}`}>
-                    {provider.provider.slice(0, 4)}
-                  </span>
-                  <span className="text-brand-ink capitalize">{provider.provider}</span>
-                </div>
-              ))}
-            </div>
+            {bestValue.length > 0 ? (
+              <div className="space-y-3">
+                {bestValue.map((model) => (
+                  <Link href={`/models/${model.slug}`} key={model.slug} className="flex items-center gap-3 group">
+                    <span className="text-brand-ink-subtle text-sm w-6 font-medium tabular-nums">#{model.rank}</span>
+                    <span className="flex items-center gap-2 flex-1 min-w-0">
+                      <ProviderIcon provider={model.provider} size={18} />
+                      <span className="text-brand-ink text-sm truncate font-medium group-hover:text-terracotta transition-colors">
+                        {model.name}
+                      </span>
+                    </span>
+                    <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold border ${tierColor(model.tier)}`}>
+                      {model.tier}
+                    </span>
+                    <span className="text-brand-ink-muted text-xs tabular-nums w-14 text-right">
+                      ${model.price < 1 ? model.price.toFixed(2) : model.price.toFixed(1)}/M
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="text-brand-ink-subtle text-sm">No priced top-tier models available.</p>
+            )}
           </div>
         </div>
       </div>

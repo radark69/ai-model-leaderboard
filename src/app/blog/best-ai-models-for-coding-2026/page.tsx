@@ -63,20 +63,20 @@ export default function BlogPost() {
         <Link href="/blog" className="text-sm text-terracotta hover:text-terracotta-light transition-colors mb-4 inline-block">
           &larr; Back to Blog
         </Link>
-        <h1 className="text-2xl md:text-3xl font-bold text-white mb-3">
+        <h1 className="text-2xl md:text-3xl font-bold text-brand-ink mb-3">
           The Best AI Models for Coding in 2026
         </h1>
-        <div className="flex items-center gap-3 text-sm text-zinc-500">
+        <div className="flex items-center gap-3 text-sm text-brand-ink-subtle">
           <span>June 14, 2026</span>
-          <span className="w-1 h-1 rounded-full bg-zinc-700" />
+          <span className="w-1 h-1 rounded-full bg-brand-hairline-strong" />
           <span>7 min read</span>
         </div>
-        <p className="text-xs text-zinc-600 mt-2">By AI Model Tier List Team</p>
+        <p className="text-xs text-brand-ink-subtle mt-2">By AI Model Tier List Team</p>
       </div>
 
-      <div className="prose prose-invert max-w-none text-zinc-300 text-sm leading-relaxed space-y-5">
+      <div className="prose prose-invert max-w-none text-brand-ink-muted text-sm leading-relaxed space-y-5">
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">The State of AI Coding Assistants in 2026</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">The State of AI Coding Assistants in 2026</h2>
           <p>
             AI coding assistants have become an indispensable tool for software developers in 2026. With
             dozens of models competing for attention, choosing the right coding AI can significantly impact
@@ -93,7 +93,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Top-Tier Coding Models</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Top-Tier Coding Models</h2>
           <p>
             The S tier of coding AI models is dominated by the latest generation of flagship models from
             major providers. These models demonstrate exceptional ability to generate correct, efficient,
@@ -112,7 +112,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Open Source vs Closed Source for Coding</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Open Source vs Closed Source for Coding</h2>
           <p>
             One of the most interesting developments in 2026 is the convergence of open source and closed
             source coding models. Open source models from providers like Meta (Llama), Mistral, and
@@ -131,7 +131,7 @@ export default function BlogPost() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-white mb-3">Choosing a Coding AI for Your Workflow</h2>
+          <h2 className="text-lg font-semibold text-brand-ink mb-3">Choosing a Coding AI for Your Workflow</h2>
           <p>
             The best coding AI for your needs depends on your development workflow and the type of
             coding you do. For day-to-day web development, models with strong TypeScript, React, and

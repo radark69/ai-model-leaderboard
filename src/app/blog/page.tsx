@@ -61,8 +61,8 @@ const posts = [
 export default function BlogPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
-      <h1 className="text-3xl font-bold text-white mb-2">Blog</h1>
-      <p className="text-zinc-400 text-sm mb-10">
+      <h1 className="text-3xl font-bold text-brand-ink mb-2">Blog</h1>
+      <p className="text-brand-ink-muted text-sm mb-10">
         Guides, analysis, and insights about AI model rankings and how to choose the right LLM for your needs.
       </p>
 
@@ -71,17 +71,17 @@ export default function BlogPage() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="block bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 hover:border-zinc-600 transition-colors"
+            className="block bg-brand-surface/50 border border-brand-hairline rounded-xl p-6 hover:border-brand-hairline-strong transition-colors"
           >
-            <h2 className="text-lg font-semibold text-white mb-2 hover:text-terracotta-light transition-colors">
+            <h2 className="text-lg font-semibold text-brand-ink mb-2 hover:text-terracotta-light transition-colors">
               {post.title}
             </h2>
-            <p className="text-zinc-400 text-sm leading-relaxed mb-3">
+            <p className="text-brand-ink-muted text-sm leading-relaxed mb-3">
               {post.excerpt}
             </p>
-            <div className="flex items-center gap-3 text-xs text-zinc-500">
+            <div className="flex items-center gap-3 text-xs text-brand-ink-subtle">
               <span>{post.date}</span>
-              <span className="w-1 h-1 rounded-full bg-zinc-700" />
+              <span className="w-1 h-1 rounded-full bg-brand-hairline-strong" />
               <span>{post.readTime}</span>
             </div>
           </Link>

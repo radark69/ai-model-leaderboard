@@ -71,7 +71,7 @@ export default function RootLayout({
                   "@id": "https://bestrankingai.com/#website",
                   url: "https://bestrankingai.com",
                   name: "Best Ranking AI \u2014 AI Model Tier List & Leaderboard",
-                  description: "Best ranking AI models compared in one leaderboard. AI model tier list ranking the best AI models for coding, image generation, reasoning, writing & general use.",
+                  description: "Best ranking AI models compared in one leaderboard. AI model tier list ranking the best AI models for general use, coding, image generation & vision.",
                 },
                 {
                   "@type": "Organization",

@@ -82,6 +82,54 @@ export default async function ModelDetail({ params }: Props) {
     )
     .slice(0, 4)
 
+  // ---- Fact-based, per-model description (avoids identical boilerplate) ----
+  const bestCat = rankedTiers.length
+    ? rankedTiers.reduce((a, c) =>
+        (model.tiers[c.id]?.score ?? 0) > (model.tiers[a.id]?.score ?? 0) ? c : a,
+      )
+    : null
+
+  let bestRankStr = ""
+  let valueStr = ""
+  if (bestCat) {
+    const lb = allModels
+      .filter((m) => m.tiers[bestCat.id])
+      .sort((a, b) => (a.tiers[bestCat.id]!.rank) - (b.tiers[bestCat.id]!.rank))
+    const pos = lb.findIndex((m) => m.slug === model.slug) + 1
+    if (pos > 0) bestRankStr = `#${pos} of ${lb.length}`
+    const priced = lb.filter((m) => m.input_price > 0).map((m) => m.input_price).sort((a, b) => a - b)
+    if (model.input_price === 0) {
+      valueStr = "It is currently free to use — an unusual pairing with a ranking this high."
+    } else if (priced.length > 2) {
+      const median = priced[Math.floor(priced.length / 2)]
+      valueStr = model.input_price <= median
+        ? "Its input price sits at or below the median for ranked models in this category, so it is a strong value pick."
+        : "It sits toward the premium end of pricing among ranked models in this category."
+    }
+  }
+
+  const ctxStr = model.context_window >= 200_000
+    ? `Its ${model.context_window.toLocaleString()}-token context window is among the largest available, suited to long documents, large codebases, and extended conversations.`
+    : model.context_window >= 32_000
+      ? `It supports a ${model.context_window.toLocaleString()}-token context window.`
+      : model.context_window > 0
+        ? `It has a ${model.context_window.toLocaleString()}-token context window.`
+        : ""
+
+  const licensePhrase = model.license === "open"
+    ? "an open-weights"
+    : model.license === "closed"
+      ? "a proprietary, API-only"
+      : "an"
+
+  const inP = model.input_price === 0 ? "free" : `$${(model.input_price * 1_000_000).toFixed(2)}`
+  const outP = model.output_price === 0 ? "free" : `$${(model.output_price * 1_000_000).toFixed(2)}`
+  const priceSentence = model.input_price === 0 && model.output_price === 0
+    ? `${model.name} is currently free to use on OpenRouter.`
+    : `Pricing is ${inP} per million input tokens and ${outP} per million output tokens.`
+
+  const otherCats = rankedTiers.filter((c) => !bestCat || c.id !== bestCat.id)
+
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -149,7 +197,7 @@ export default async function ModelDetail({ params }: Props) {
             <div className="flex flex-col sm:flex-row gap-2 shrink-0">
               <a
                 href={`/go/${model.slug}`}
-                className="inline-block bg-terracotta hover:bg-terracotta-dark text-white px-6 py-2.5 rounded-button text-sm font-medium transition-all duration-200 text-center hover:shadow-glow"
+                className="inline-block bg-terracotta hover:bg-terracotta-dark text-brand-ink px-6 py-2.5 rounded-button text-sm font-medium transition-all duration-200 text-center hover:shadow-glow"
               >
                 Use on OpenRouter &rarr;
               </a>
@@ -254,14 +302,25 @@ export default async function ModelDetail({ params }: Props) {
         <div className="orb orb-amber" style={{ width: 150, height: 150, bottom: -50, left: -30 }} />
         <div className="relative z-10">
           <p className="text-brand-ink-muted text-sm leading-relaxed">
-            {model.name} is a{model.license === "open" ? "n open-weights" : " "}
-            AI model developed by {model.provider}, offering a context window of{" "}
-            {model.context_window.toLocaleString()} tokens. It is priced at{" "}
-            {model.input_price === 0 ? "Free" : `$${(model.input_price * 1_000_000).toFixed(2)}`} per million input tokens and{" "}
-            {model.output_price === 0 ? "Free" : `$${(model.output_price * 1_000_000).toFixed(2)}`} per million output tokens.
-            {rankedTiers.length > 0 ? ` ${model.name} achieves its strongest performance in the ${rankedTiers[0].label} category with a ${model.tiers[rankedTiers[0].id]?.tier} tier ranking (ELO ${model.tiers[rankedTiers[0].id]?.score}).` : ""}
-            {rankedTiers.length > 1 ? ` It also ranks well in ${rankedTiers.slice(1, 3).map(c => `${c.label} (${model.tiers[c.id]?.tier} tier)`).join(" and ")}.` : ""}
-            {" "}Use the tier links above to see how this model compares against competitors in each category, or use the compare tool to evaluate it side by side with other models.
+            {model.name} is {licensePhrase} AI model from {model.provider}.
+            {bestCat
+              ? ` It ranks ${bestRankStr} in our ${bestCat.label} tier list, earning ${model.tiers[bestCat.id]?.tier}-tier status with an Arena ELO of ${model.tiers[bestCat.id]?.score}.`
+              : " It is tracked in our database but has not yet gathered enough Arena votes to earn a ranking."}
+            {ctxStr ? ` ${ctxStr}` : ""}
+          </p>
+          <p className="text-brand-ink-muted text-sm leading-relaxed mt-3">
+            {priceSentence}{valueStr ? ` ${valueStr}` : ""}
+            {otherCats.length > 0
+              ? ` Beyond ${bestCat?.label}, ${model.name} also ranks in ${otherCats.map((c) => `${c.label} (${model.tiers[c.id]?.tier} tier)`).join(", ")}.`
+              : ""}
+          </p>
+          <p className="text-brand-ink-muted text-sm leading-relaxed mt-3">
+            Use the tier links above to see how {model.name} compares with other models in each
+            category, or open the{" "}
+            <Link href="/compare" className="text-terracotta hover:text-terracotta-light transition-colors">
+              compare tool
+            </Link>{" "}
+            to put it head-to-head with an alternative.
           </p>
           <p className="text-brand-ink-subtle text-xs mt-3">
             Model data sourced from Arena AI and OpenRouter. Rankings based on blind community preference votes and may not reflect performance in specialized domains. Always evaluate models against your specific requirements.
