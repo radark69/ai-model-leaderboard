@@ -4,13 +4,16 @@ import { useState, useMemo } from "react"
 import Link from "next/link"
 import type { Model, TierInfo } from "@/lib/types"
 import ProviderIcon from "@/components/ProviderIcon"
+import { buttonVariants } from "@/components/ui/button"
+import { cn, shortName } from "@/lib/utils"
 
+// Canonical tier palette — matches @/components/ui/badge
 const TIER_STYLES: Record<string, { color: string; label: string; glow: string }> = {
-  S: { color: "text-amber-300 border-amber-500/40 bg-amber-500/10", label: "S", glow: "glow-amber" },
-  A: { color: "text-teal-300 border-teal-500/40 bg-teal-500/10", label: "A", glow: "glow-teal" },
-  B: { color: "text-emerald-300 border-emerald-500/40 bg-emerald-500/10", label: "B", glow: "glow-emerald" },
-  C: { color: "text-terracotta-light border-terracotta/40 bg-terracotta/10", label: "C", glow: "glow-terracotta" },
-  D: { color: "text-red-400 border-red-500/40 bg-red-500/10", label: "D", glow: "glow-red" },
+  S: { color: "text-amber-300 border-amber-500/30 bg-amber-500/15", label: "S", glow: "" },
+  A: { color: "text-emerald-300 border-emerald-500/30 bg-emerald-500/15", label: "A", glow: "" },
+  B: { color: "text-sky-300 border-sky-500/30 bg-sky-500/15", label: "B", glow: "" },
+  C: { color: "text-zinc-300 border-zinc-500/30 bg-zinc-500/15", label: "C", glow: "" },
+  D: { color: "text-rose-300 border-rose-500/30 bg-rose-500/15", label: "D", glow: "" },
 }
 
 const TIER_ORDER = ["S", "A", "B", "C", "D"]
@@ -50,13 +53,12 @@ export default function TierList({
 
   const topForChart = useMemo(() => models.slice(0, 10), [models])
   const maxElo = topForChart.length > 0 ? topForChart[0].info.score : 1
-  const CHART_COLORS = ["#cc785c", "#e08a6e", "#e8a55a", "#5db8a6", "#34d399", "#60a5fa", "#a78bfa", "#f472b6", "#fb923c", "#cc785c"]
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-brand-ink mt-2 mb-1">
-          {categoryLabel}
+          Best {categoryLabel} AI Models
         </h1>
         <p className="text-brand-ink-muted text-sm">
           Arena AI ELO rankings &mdash; S (top 5%), A (top 20%), B (top 50%), C (top 80%), D (bottom 20%)
@@ -69,24 +71,26 @@ export default function TierList({
           <h2 className="text-sm font-semibold text-brand-ink mb-4 relative z-10">Top 10 {categoryLabel} Models by ELO</h2>
           <div className="space-y-2 relative z-10">
             {topForChart.map(({ model, info }, i) => {
-              const barWidth = (info.score / maxElo) * 100
+              // Scale bars to the score range (not zero) so ranking differences
+              // are visible — top-10 ELOs are typically within ~2% of each other.
+              const minElo = topForChart[topForChart.length - 1].info.score
+              const range = maxElo - minElo || 1
+              const barWidth = 15 + 85 * ((info.score - minElo) / range)
               return (
                 <div key={model.slug} className="flex items-center gap-3 group">
                   <span className="text-xs text-brand-ink-subtle w-5 text-right tabular-nums shrink-0">
                     {i + 1}
                   </span>
-                  <span className="text-xs text-brand-ink-muted w-48 truncate shrink-0">{model.name}</span>
+                  <span className="text-xs text-brand-ink-muted w-28 sm:w-48 truncate shrink-0" title={model.name}>{shortName(model.name)}</span>
                   <div className="flex-1 h-5 bg-brand-surface-elevated rounded-full overflow-hidden relative">
                     <div
-                      className="h-full rounded-full shimmer-bar relative"
+                      className="h-full rounded-full shimmer-bar"
                       style={{
                         width: `${barWidth}%`,
-                        background: `linear-gradient(90deg, ${CHART_COLORS[i % CHART_COLORS.length]}, ${CHART_COLORS[(i + 1) % CHART_COLORS.length]})`,
+                        background: "linear-gradient(90deg, #cc785c, #e8a55a)",
                         backgroundSize: "200% 100%",
                       }}
-                    >
-                      <div className="absolute inset-0 bg-shimmer-gradient shimmer-bar rounded-full" />
-                    </div>
+                    />
                   </div>
                   <span className="text-xs text-brand-ink tabular-nums w-12 text-right shrink-0 font-medium">
                     {info.score}
@@ -180,7 +184,7 @@ export default function TierList({
                       <ProviderIcon provider={model.provider} size={18} />
                       <div className="flex flex-col">
                         <span className="text-sm font-medium text-brand-ink group-hover/link:text-terracotta transition-colors">
-                          {model.name}
+                          {shortName(model.name)}
                         </span>
                         <span className="text-xs text-brand-ink-muted">
                           {model.provider}
@@ -210,7 +214,7 @@ export default function TierList({
                     <a
                       href={`/go/${model.slug}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-block text-xs bg-terracotta hover:bg-terracotta-dark text-brand-ink px-3 py-1.5 rounded-button transition-all duration-200 font-medium hover:shadow-glow"
+                      className={cn(buttonVariants({ variant: "primary", size: "sm" }))}
                     >
                       Use
                     </a>
@@ -238,7 +242,7 @@ export default function TierList({
                   <ProviderIcon provider={model.provider} size={16} />
                   <div>
                     <div className="text-sm font-medium text-brand-ink truncate">
-                      {model.name}
+                      {shortName(model.name)}
                     </div>
                     <div className="text-xs text-brand-ink-muted truncate">
                       {model.provider}
@@ -258,7 +262,7 @@ export default function TierList({
               <a
                 href={`/go/${model.slug}`}
                 onClick={(e) => e.stopPropagation()}
-                className="shrink-0 text-xs bg-terracotta hover:bg-terracotta-dark text-brand-ink px-3 py-1.5 rounded-button transition-all duration-200 font-medium hover:shadow-glow"
+                className={cn(buttonVariants({ variant: "primary", size: "sm" }), "shrink-0")}
               >
                 Use
               </a>

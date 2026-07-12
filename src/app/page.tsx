@@ -3,6 +3,7 @@ import { getModels, getLastUpdated, getCategoryStats } from "@/lib/models"
 import { CATEGORIES } from "@/lib/types"
 import HomeCards from "@/components/HomeCards"
 import SearchBar from "@/components/SearchBar"
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 
 export const metadata: Metadata = {
   title: "Best Ranking AI Models \u2014 Tier List & Leaderboard 2026",
@@ -214,22 +215,16 @@ export default function Home() {
         <h2 className="text-xl font-bold text-brand-ink mb-6">
           Frequently Asked Questions
         </h2>
-        <div className="space-y-3">
+        <Accordion type="single" collapsible className="space-y-3">
           {faqData.map((faq, i) => (
-            <details
-              key={i}
-              className="bg-brand-surface border border-brand-hairline rounded-card open:border-terracotta/30 transition-colors group"
-            >
-              <summary className="px-5 py-4 text-sm font-medium text-brand-ink cursor-pointer hover:text-terracotta transition-colors list-none flex items-center justify-between">
-                <span>{faq.question}</span>
-                <span className="text-brand-ink-subtle text-xs group-open:rotate-45 transition-transform pl-2">+</span>
-              </summary>
-              <p className="px-5 pb-4 text-sm text-brand-ink-muted leading-relaxed border-t border-brand-hairline pt-3">
+            <AccordionItem key={i} value={`faq-${i}`}>
+              <AccordionTrigger>{faq.question}</AccordionTrigger>
+              <AccordionContent>
                 {faq.answer(topGeneral?.name ?? "the current leader")}
-              </p>
-            </details>
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </section>
     </>
   )

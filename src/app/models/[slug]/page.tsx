@@ -53,15 +53,16 @@ function formatPrice(n: number) {
 }
 
 function formatContext(n: number) {
-  return n.toLocaleString()
+  return n.toLocaleString("en-US")
 }
 
+// Canonical tier palette — matches @/components/ui/badge and TierList
 const TIER_BG: Record<string, string> = {
-  S: "bg-amber-500/20 text-amber-300 border-amber-500/30 glow-amber",
-  A: "bg-teal-500/20 text-teal-300 border-teal-500/30 glow-teal",
-  B: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30 glow-emerald",
-  C: "bg-terracotta/20 text-terracotta-light border-terracotta/30 glow-terracotta",
-  D: "bg-red-500/20 text-red-300 border-red-500/30 glow-red",
+  S: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+  A: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+  B: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+  C: "bg-zinc-500/15 text-zinc-300 border-zinc-500/30",
+  D: "bg-rose-500/15 text-rose-300 border-rose-500/30",
 }
 
 export default async function ModelDetail({ params }: Props) {
@@ -109,11 +110,11 @@ export default async function ModelDetail({ params }: Props) {
   }
 
   const ctxStr = model.context_window >= 200_000
-    ? `Its ${model.context_window.toLocaleString()}-token context window is among the largest available, suited to long documents, large codebases, and extended conversations.`
+    ? `Its ${model.context_window.toLocaleString("en-US")}-token context window is among the largest available, suited to long documents, large codebases, and extended conversations.`
     : model.context_window >= 32_000
-      ? `It supports a ${model.context_window.toLocaleString()}-token context window.`
+      ? `It supports a ${model.context_window.toLocaleString("en-US")}-token context window.`
       : model.context_window > 0
-        ? `It has a ${model.context_window.toLocaleString()}-token context window.`
+        ? `It has a ${model.context_window.toLocaleString("en-US")}-token context window.`
         : ""
 
   const licensePhrase = model.license === "open"
@@ -148,7 +149,7 @@ export default async function ModelDetail({ params }: Props) {
     name: model.name,
     applicationCategory: "AI",
     operatingSystem: "Web",
-    description: `${model.name} by ${model.provider}. ${rankedTiers.length ? `Tier rankings: ${rankedTiers.map(c => `${c.label}: ${model.tiers[c.id]?.tier} (ELO ${model.tiers[c.id]?.score})`).join(", ")}.` : ""} Context: ${model.context_window.toLocaleString()} tokens. License: ${model.license}.`,
+    description: `${model.name} by ${model.provider}. ${rankedTiers.length ? `Tier rankings: ${rankedTiers.map(c => `${c.label}: ${model.tiers[c.id]?.tier} (ELO ${model.tiers[c.id]?.score})`).join(", ")}.` : ""} Context: ${model.context_window.toLocaleString("en-US")} tokens. License: ${model.license}.`,
     offers: {
       "@type": "Offer",
       price: model.input_price + model.output_price > 0 ? Math.min(model.input_price, model.output_price) : 0,
@@ -275,7 +276,7 @@ export default async function ModelDetail({ params }: Props) {
                 Input Price
               </span>
               <span className="text-brand-ink-muted">
-                {formatPrice(model.input_price)} / 1M tokens
+                {formatPrice(model.input_price)}
               </span>
             </div>
             <div>
@@ -283,7 +284,7 @@ export default async function ModelDetail({ params }: Props) {
                 Output Price
               </span>
               <span className="text-brand-ink-muted">
-                {formatPrice(model.output_price)} / 1M tokens
+                {formatPrice(model.output_price)}
               </span>
             </div>
           </div>
