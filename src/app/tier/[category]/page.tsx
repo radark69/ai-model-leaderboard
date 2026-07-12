@@ -99,9 +99,7 @@ export default async function TierPage({ params }: Props) {
           Compare the best {cat.label.toLowerCase()} AI models ranked by community ELO scores from
           Arena AI blind pairwise comparisons. Our {cat.label.toLowerCase()} AI model tier list
           includes {leaderboard.length} models from {new Set(leaderboard.map(l => l.model.provider)).size} leading AI labs
-          including {leaderboard.length > 0 ? `${leaderboard[0].model.provider}` : ""}
-          {leaderboard.length > 2 ? `, ${leaderboard[1].model.provider}` : ""}
-          {leaderboard.length > 3 ? `, and ${leaderboard[2].model.provider}` : ""}. Each model
+          including {[...new Set(leaderboard.map(l => l.model.provider))].slice(0, 3).join(", ")}. Each model
           earns an S/A/B/C/D tier based on its performance in blind user evaluations where voters
           choose the better response without knowing which model generated it.
         </p>
