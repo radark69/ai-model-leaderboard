@@ -7,18 +7,22 @@ import { CATEGORIES } from "@/lib/types"
 import ProviderIcon from "@/components/ProviderIcon"
 
 export default function CompareForm({ models }: { models: Model[] }) {
-  const [slugA, setSlugA] = useState("")
-  const [slugB, setSlugB] = useState("")
+  // Default to the top two ranked models so the page opens with a live
+  // comparison instead of an empty state.
+  const ranked = useMemo(() => models.filter((m) => m.tiers["general"] != null), [models])
+  const [slugA, setSlugA] = useState(ranked[0]?.slug ?? "")
+  const [slugB, setSlugB] = useState(ranked[1]?.slug ?? "")
 
   const a = useMemo(() => models.find((m) => m.slug === slugA), [models, slugA])
   const b = useMemo(() => models.find((m) => m.slug === slugB), [models, slugB])
 
+  // Canonical tier palette — matches @/components/ui/badge
   const TIER_BG: Record<string, string> = {
-    S: "bg-amber-500/20 text-amber-300",
-    A: "bg-teal-500/20 text-teal-300",
-    B: "bg-emerald-500/20 text-emerald-300",
-    C: "bg-terracotta/20 text-terracotta-light",
-    D: "bg-red-500/20 text-red-300",
+    S: "bg-amber-500/15 text-amber-300",
+    A: "bg-emerald-500/15 text-emerald-300",
+    B: "bg-sky-500/15 text-sky-300",
+    C: "bg-zinc-500/15 text-zinc-300",
+    D: "bg-rose-500/15 text-rose-300",
   }
 
   function getWinner(catId: string): "a" | "b" | null {

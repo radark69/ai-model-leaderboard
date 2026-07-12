@@ -91,7 +91,10 @@ export default async function TierPage({ params }: Props) {
           <span className="text-brand-ink">{cat.label}</span>
         </div>
       </div>
-      <section className="max-w-7xl mx-auto px-4 pb-2 space-y-3">
+      <TierList models={leaderboard} categoryLabel={cat.label} />
+
+      <section className="max-w-7xl mx-auto px-4 py-8 space-y-3 border-t border-brand-hairline mt-4">
+        <h2 className="text-lg font-semibold text-brand-ink">About the {cat.label} tier list</h2>
         <p className="text-brand-ink-muted text-sm leading-relaxed">
           Compare the best {cat.label.toLowerCase()} AI models ranked by community ELO scores from
           Arena AI blind pairwise comparisons. Our {cat.label.toLowerCase()} AI model tier list
@@ -107,18 +110,15 @@ export default async function TierPage({ params }: Props) {
         </p>
         <p className="text-brand-ink-muted text-sm leading-relaxed">
           Find the top-rated {cat.label.toLowerCase()} AI for your workflow and see how models
-          compare across S, A, B, C, and D tiers. Use the search and filter tools below to narrow
+          compare across S, A, B, C, and D tiers. Use the search and filter tools above to narrow
           down models by name or tier. Click any model to view detailed specifications including
           pricing, context window size, and license type. Rankings are updated weekly from the
           latest Arena AI and OpenRouter data.
         </p>
-      </section>
-      <div className="max-w-7xl mx-auto px-4 pb-2">
-        <p className="text-xs text-brand-ink-subtle">
+        <p className="text-xs text-brand-ink-subtle pt-1">
           Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
         </p>
-      </div>
-      <TierList models={leaderboard} categoryLabel={cat.label} />
+      </section>
 
       <section className="max-w-7xl mx-auto px-4 pb-16">
         <h2 className="text-lg font-semibold text-brand-ink mb-4">Browse More Categories</h2>
