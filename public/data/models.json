@@ -10,13 +10,13 @@
     "tiers": {
       "general": {
         "tier": "S",
-        "score": 1508,
+        "score": 1509,
         "rank": 1
       },
       "coding": {
-        "tier": "S",
-        "score": 1629,
-        "rank": 3
+        "tier": "B",
+        "score": 1630,
+        "rank": 5
       },
       "image": null,
       "vision": {
@@ -41,15 +41,15 @@
         "rank": 2
       },
       "coding": {
-        "tier": "A",
-        "score": 1568,
-        "rank": 6
+        "tier": "B",
+        "score": 1566,
+        "rank": 9
       },
       "image": null,
       "vision": {
         "tier": "A",
-        "score": 1304,
-        "rank": 2
+        "score": 1303,
+        "rank": 3
       }
     }
   },
@@ -64,46 +64,19 @@
     "tiers": {
       "general": {
         "tier": "A",
-        "score": 1498,
+        "score": 1497,
         "rank": 4
       },
       "coding": {
-        "tier": "A",
+        "tier": "C",
         "score": 1538,
-        "rank": 13
+        "rank": 16
       },
       "image": null,
       "vision": {
         "tier": "B",
         "score": 1294,
         "rank": 8
-      }
-    }
-  },
-  {
-    "slug": "anthropic--claude-opus-5",
-    "name": "Claude Opus 5",
-    "provider": "anthropic",
-    "context_window": 1000000,
-    "input_price": 0.000005,
-    "output_price": 0.000025,
-    "license": "closed",
-    "tiers": {
-      "general": {
-        "tier": "B",
-        "score": 1495,
-        "rank": 5
-      },
-      "coding": {
-        "tier": "S",
-        "score": 1673,
-        "rank": 2
-      },
-      "image": null,
-      "vision": {
-        "tier": "B",
-        "score": 1299,
-        "rank": 5
       }
     }
   },
@@ -118,19 +91,19 @@
     "tiers": {
       "general": {
         "tier": "B",
-        "score": 1493,
+        "score": 1492,
         "rank": 6
       },
       "coding": {
-        "tier": "A",
-        "score": 1559,
-        "rank": 7
+        "tier": "B",
+        "score": 1561,
+        "rank": 10
       },
       "image": null,
       "vision": {
         "tier": "B",
         "score": 1298,
-        "rank": 6
+        "rank": 5
       }
     }
   },
@@ -145,18 +118,45 @@
     "tiers": {
       "general": {
         "tier": "B",
-        "score": 1493,
+        "score": 1492,
         "rank": 6
       },
       "coding": {
-        "tier": "A",
-        "score": 1559,
-        "rank": 7
+        "tier": "B",
+        "score": 1561,
+        "rank": 10
       },
       "image": null,
       "vision": {
         "tier": "B",
         "score": 1298,
+        "rank": 5
+      }
+    }
+  },
+  {
+    "slug": "anthropic--claude-opus-5",
+    "name": "Claude Opus 5",
+    "provider": "anthropic",
+    "context_window": 1000000,
+    "input_price": 0.000005,
+    "output_price": 0.000025,
+    "license": "closed",
+    "tiers": {
+      "general": {
+        "tier": "B",
+        "score": 1492,
+        "rank": 7
+      },
+      "coding": {
+        "tier": "S",
+        "score": 1705,
+        "rank": 1
+      },
+      "image": null,
+      "vision": {
+        "tier": "B",
+        "score": 1295,
         "rank": 6
       }
     }
@@ -172,73 +172,19 @@
     "tiers": {
       "general": {
         "tier": "B",
-        "score": 1493,
-        "rank": 7
+        "score": 1490,
+        "rank": 9
       },
       "coding": {
-        "tier": "A",
+        "tier": "D",
         "score": 1536,
-        "rank": 14
+        "rank": 17
       },
       "image": null,
       "vision": {
         "tier": "C",
         "score": 1283,
-        "rank": 14
-      }
-    }
-  },
-  {
-    "slug": "google--gemini-3.1-pro-preview-customtools",
-    "name": "Google: Gemini 3.1 Pro Preview Custom Tools",
-    "provider": "google",
-    "context_window": 1048576,
-    "input_price": 0.000002,
-    "output_price": 0.000012,
-    "license": "closed",
-    "tiers": {
-      "general": {
-        "tier": "B",
-        "score": 1486,
-        "rank": 9
-      },
-      "coding": {
-        "tier": "B",
-        "score": 1445,
-        "rank": 38
-      },
-      "image": null,
-      "vision": {
-        "tier": "D",
-        "score": 1278,
-        "rank": 20
-      }
-    }
-  },
-  {
-    "slug": "google--gemini-3.1-pro-preview",
-    "name": "Google: Gemini 3.1 Pro Preview",
-    "provider": "google",
-    "context_window": 1048576,
-    "input_price": 0.000002,
-    "output_price": 0.000012,
-    "license": "closed",
-    "tiers": {
-      "general": {
-        "tier": "B",
-        "score": 1486,
-        "rank": 9
-      },
-      "coding": {
-        "tier": "B",
-        "score": 1445,
-        "rank": 38
-      },
-      "image": null,
-      "vision": {
-        "tier": "D",
-        "score": 1278,
-        "rank": 20
+        "rank": 15
       }
     }
   },
@@ -252,24 +198,20 @@
     "license": "closed",
     "tiers": {
       "general": {
-        "tier": "B",
+        "tier": "C",
         "score": 1486,
-        "rank": 10
+        "rank": 11
       },
-      "coding": {
-        "tier": "B",
-        "score": 1438,
-        "rank": 41
-      },
+      "coding": null,
       "image": {
         "tier": "A",
-        "score": 1245,
-        "rank": 8
+        "score": 1246,
+        "rank": 9
       },
       "vision": {
         "tier": "B",
         "score": 1289,
-        "rank": 9
+        "rank": 10
       }
     }
   },
@@ -283,25 +225,59 @@
     "license": "closed",
     "tiers": {
       "general": {
-        "tier": "B",
+        "tier": "C",
         "score": 1486,
-        "rank": 10
+        "rank": 11
       },
-      "coding": {
-        "tier": "B",
-        "score": 1438,
-        "rank": 41
-      },
+      "coding": null,
       "image": {
         "tier": "A",
         "score": 1232,
-        "rank": 10
+        "rank": 11
       },
       "vision": {
         "tier": "B",
         "score": 1289,
-        "rank": 9
+        "rank": 10
       }
+    }
+  },
+  {
+    "slug": "google--gemini-3.1-pro-preview-customtools",
+    "name": "Google: Gemini 3.1 Pro Preview Custom Tools",
+    "provider": "google",
+    "context_window": 1048576,
+    "input_price": 0.000002,
+    "output_price": 0.000012,
+    "license": "closed",
+    "tiers": {
+      "general": {
+        "tier": "C",
+        "score": 1485,
+        "rank": 12
+      },
+      "coding": null,
+      "image": null,
+      "vision": null
+    }
+  },
+  {
+    "slug": "google--gemini-3.1-pro-preview",
+    "name": "Google: Gemini 3.1 Pro Preview",
+    "provider": "google",
+    "context_window": 1048576,
+    "input_price": 0.000002,
+    "output_price": 0.000012,
+    "license": "closed",
+    "tiers": {
+      "general": {
+        "tier": "C",
+        "score": 1485,
+        "rank": 12
+      },
+      "coding": null,
+      "image": null,
+      "vision": null
     }
   },
   {
@@ -316,12 +292,12 @@
       "general": {
         "tier": "C",
         "score": 1485,
-        "rank": 11
+        "rank": 13
       },
       "coding": {
-        "tier": "S",
-        "score": 1682,
-        "rank": 1
+        "tier": "A",
+        "score": 1676,
+        "rank": 2
       },
       "image": null,
       "vision": null
@@ -338,16 +314,20 @@
     "tiers": {
       "general": {
         "tier": "C",
-        "score": 1485,
-        "rank": 12
+        "score": 1483,
+        "rank": 15
       },
       "coding": {
-        "tier": "S",
-        "score": 1625,
-        "rank": 4
+        "tier": "B",
+        "score": 1620,
+        "rank": 6
       },
       "image": null,
-      "vision": null
+      "vision": {
+        "tier": "D",
+        "score": 1280,
+        "rank": 18
+      }
     }
   },
   {
@@ -361,19 +341,19 @@
     "tiers": {
       "general": {
         "tier": "C",
-        "score": 1485,
-        "rank": 12
+        "score": 1483,
+        "rank": 15
       },
       "coding": {
-        "tier": "S",
-        "score": 1625,
-        "rank": 4
+        "tier": "B",
+        "score": 1620,
+        "rank": 6
       },
       "image": null,
       "vision": {
-        "tier": "B",
+        "tier": "C",
         "score": 1287,
-        "rank": 10
+        "rank": 11
       }
     }
   },
@@ -388,19 +368,19 @@
     "tiers": {
       "general": {
         "tier": "C",
-        "score": 1482,
-        "rank": 14
+        "score": 1483,
+        "rank": 16
       },
       "coding": {
-        "tier": "A",
-        "score": 1524,
-        "rank": 16
+        "tier": "D",
+        "score": 1533,
+        "rank": 18
       },
       "image": null,
       "vision": {
-        "tier": "A",
-        "score": 1301,
-        "rank": 3
+        "tier": "B",
+        "score": 1290,
+        "rank": 9
       }
     }
   },
@@ -414,20 +394,16 @@
     "license": "closed",
     "tiers": {
       "general": {
-        "tier": "C",
+        "tier": "D",
         "score": 1477,
-        "rank": 16
+        "rank": 18
       },
-      "coding": {
-        "tier": "C",
-        "score": 1390,
-        "rank": 58
-      },
+      "coding": null,
       "image": null,
       "vision": {
         "tier": "D",
-        "score": 1278,
-        "rank": 18
+        "score": 1280,
+        "rank": 19
       }
     }
   },
@@ -443,72 +419,14 @@
       "general": {
         "tier": "D",
         "score": 1476,
-        "rank": 17
+        "rank": 19
       },
-      "coding": {
-        "tier": "B",
-        "score": 1492,
-        "rank": 25
-      },
+      "coding": null,
       "image": null,
       "vision": {
         "tier": "C",
-        "score": 1285,
-        "rank": 12
-      }
-    }
-  },
-  {
-    "slug": "openai--gpt-5.2-chat",
-    "name": "OpenAI: GPT-5.2 Chat",
-    "provider": "openai",
-    "context_window": 128000,
-    "input_price": 0.00000175,
-    "output_price": 0.000014,
-    "license": "closed",
-    "tiers": {
-      "general": {
-        "tier": "D",
-        "score": 1476,
-        "rank": 18
-      },
-      "coding": {
-        "tier": "B",
-        "score": 1419,
-        "rank": 47
-      },
-      "image": null,
-      "vision": {
-        "tier": "D",
-        "score": 1278,
-        "rank": 19
-      }
-    }
-  },
-  {
-    "slug": "openai--gpt-5.2",
-    "name": "OpenAI: GPT-5.2",
-    "provider": "openai",
-    "context_window": 400000,
-    "input_price": 0.00000175,
-    "output_price": 0.000014,
-    "license": "closed",
-    "tiers": {
-      "general": {
-        "tier": "D",
-        "score": 1476,
-        "rank": 18
-      },
-      "coding": {
-        "tier": "B",
-        "score": 1419,
-        "rank": 47
-      },
-      "image": null,
-      "vision": {
-        "tier": "D",
-        "score": 1278,
-        "rank": 19
+        "score": 1284,
+        "rank": 13
       }
     }
   },
@@ -524,18 +442,14 @@
       "general": {
         "tier": "D",
         "score": 1476,
-        "rank": 19
+        "rank": 20
       },
-      "coding": {
-        "tier": "B",
-        "score": 1454,
-        "rank": 35
-      },
+      "coding": null,
       "image": null,
       "vision": {
-        "tier": "B",
+        "tier": "C",
         "score": 1287,
-        "rank": 10
+        "rank": 11
       }
     }
   },
@@ -551,40 +465,73 @@
       "general": {
         "tier": "D",
         "score": 1476,
-        "rank": 19
+        "rank": 20
       },
-      "coding": {
-        "tier": "B",
-        "score": 1454,
-        "rank": 35
-      },
+      "coding": null,
       "image": null,
       "vision": {
-        "tier": "B",
+        "tier": "C",
         "score": 1287,
-        "rank": 10
+        "rank": 11
       }
     }
   },
   {
-    "slug": "qwen--qwen3.7-max",
-    "name": "Qwen: Qwen3.7 Max",
-    "provider": "qwen",
-    "context_window": 1000000,
-    "input_price": 0.000001475,
-    "output_price": 0.000004425,
+    "slug": "~deepseek--deepseek-v4-flash-latest",
+    "name": "DeepSeek V4 Flash Latest",
+    "provider": "~deepseek",
+    "context_window": 1048576,
+    "input_price": 9e-8,
+    "output_price": 1.8e-7,
     "license": "closed",
     "tiers": {
-      "general": {
-        "tier": "D",
-        "score": 1475,
-        "rank": 20
-      },
-      "coding": {
-        "tier": "A",
-        "score": 1517,
-        "rank": 20
-      },
+      "general": null,
+      "coding": null,
+      "image": null,
+      "vision": null
+    }
+  },
+  {
+    "slug": "deepseek--deepseek-v4-flash-0731",
+    "name": "DeepSeek: DeepSeek V4 Flash 0731",
+    "provider": "deepseek",
+    "context_window": 1048576,
+    "input_price": 9e-8,
+    "output_price": 1.8e-7,
+    "license": "open",
+    "tiers": {
+      "general": null,
+      "coding": null,
+      "image": null,
+      "vision": null
+    }
+  },
+  {
+    "slug": "thinkingmachines--inkling-small",
+    "name": "Thinking Machines: Inkling Small",
+    "provider": "thinkingmachines",
+    "context_window": 524288,
+    "input_price": 5e-7,
+    "output_price": 0.0000012,
+    "license": "closed",
+    "tiers": {
+      "general": null,
+      "coding": null,
+      "image": null,
+      "vision": null
+    }
+  },
+  {
+    "slug": "qwen--qwen3.7-flash",
+    "name": "Qwen: Qwen3.7 Flash",
+    "provider": "qwen",
+    "context_window": 1000000,
+    "input_price": 3e-8,
+    "output_price": 1.3e-7,
+    "license": "closed",
+    "tiers": {
+      "general": null,
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -624,8 +571,8 @@
     "name": "Poolside: Laguna S 2.1",
     "provider": "poolside",
     "context_window": 1048576,
-    "input_price": 1e-7,
-    "output_price": 2e-7,
+    "input_price": 9e-8,
+    "output_price": 1.8e-7,
     "license": "closed",
     "tiers": {
       "general": null,
@@ -659,11 +606,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1447,
-        "rank": 36
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -693,11 +636,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1419,
-        "rank": 49
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -752,8 +691,8 @@
     "name": "OpenAI: GPT-5.6 Luna Pro",
     "provider": "openai",
     "context_window": 1050000,
-    "input_price": 0.000001,
-    "output_price": 0.000006,
+    "input_price": 1e-7,
+    "output_price": 6e-7,
     "license": "closed",
     "tiers": {
       "general": null,
@@ -767,12 +706,16 @@
     "name": "OpenAI: GPT-5.6 Luna",
     "provider": "openai",
     "context_window": 1050000,
-    "input_price": 0.000001,
-    "output_price": 0.000006,
+    "input_price": 1e-7,
+    "output_price": 6e-7,
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": null,
+      "coding": {
+        "tier": "D",
+        "score": 1523,
+        "rank": 20
+      },
       "image": null,
       "vision": null
     }
@@ -782,8 +725,8 @@
     "name": "OpenAI: GPT-5.6 Terra Pro",
     "provider": "openai",
     "context_window": 1050000,
-    "input_price": 0.0000025,
-    "output_price": 0.000015,
+    "input_price": 0.000001,
+    "output_price": 0.000006,
     "license": "closed",
     "tiers": {
       "general": null,
@@ -797,8 +740,8 @@
     "name": "OpenAI: GPT-5.6 Terra",
     "provider": "openai",
     "context_window": 1050000,
-    "input_price": 0.0000025,
-    "output_price": 0.000015,
+    "input_price": 0.000001,
+    "output_price": 0.000006,
     "license": "closed",
     "tiers": {
       "general": null,
@@ -833,9 +776,9 @@
     "tiers": {
       "general": null,
       "coding": {
-        "tier": "A",
+        "tier": "C",
         "score": 1549,
-        "rank": 9
+        "rank": 12
       },
       "image": null,
       "vision": {
@@ -900,11 +843,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "A",
-        "score": 1518,
-        "rank": 19
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -950,9 +889,9 @@
     "tiers": {
       "general": null,
       "coding": {
-        "tier": "A",
-        "score": 1543,
-        "rank": 11
+        "tier": "C",
+        "score": 1542,
+        "rank": 14
       },
       "image": null,
       "vision": null
@@ -971,8 +910,8 @@
       "coding": null,
       "image": {
         "tier": "A",
-        "score": 1250,
-        "rank": 7
+        "score": 1251,
+        "rank": 8
       },
       "vision": null
     }
@@ -1020,7 +959,7 @@
       "coding": null,
       "image": {
         "tier": "A",
-        "score": 1261,
+        "score": 1263,
         "rank": 5
       },
       "vision": null
@@ -1046,15 +985,15 @@
     "name": "Z.ai: GLM 5.2",
     "provider": "z-ai",
     "context_window": 1048576,
-    "input_price": 8.078e-7,
-    "output_price": 0.0000025388,
+    "input_price": 0.00000119,
+    "output_price": 0.00000374,
     "license": "closed",
     "tiers": {
       "general": null,
       "coding": {
-        "tier": "S",
-        "score": 1587,
-        "rank": 5
+        "tier": "B",
+        "score": 1586,
+        "rank": 7
       },
       "image": null,
       "vision": null
@@ -1089,11 +1028,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1473,
-        "rank": 30
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1148,8 +1083,8 @@
     "name": "NVIDIA: Nemotron 3 Ultra",
     "provider": "nvidia",
     "context_window": 512288,
-    "input_price": 5e-7,
-    "output_price": 0.0000022,
+    "input_price": 6e-7,
+    "output_price": 0.0000036,
     "license": "open",
     "tiers": {
       "general": null,
@@ -1198,11 +1133,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1493,
-        "rank": 24
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1233,15 +1164,15 @@
     "tiers": {
       "general": null,
       "coding": {
-        "tier": "A",
+        "tier": "C",
         "score": 1539,
-        "rank": 12
+        "rank": 15
       },
       "image": null,
       "vision": {
         "tier": "D",
         "score": 1279,
-        "rank": 17
+        "rank": 20
       }
     }
   },
@@ -1256,16 +1187,31 @@
     "tiers": {
       "general": null,
       "coding": {
-        "tier": "A",
+        "tier": "C",
         "score": 1539,
-        "rank": 12
+        "rank": 15
       },
       "image": null,
       "vision": {
         "tier": "D",
         "score": 1279,
-        "rank": 17
+        "rank": 20
       }
+    }
+  },
+  {
+    "slug": "qwen--qwen3.7-max",
+    "name": "Qwen: Qwen3.7 Max",
+    "provider": "qwen",
+    "context_window": 1000000,
+    "input_price": 0.000001475,
+    "output_price": 0.000004425,
+    "license": "closed",
+    "tiers": {
+      "general": null,
+      "coding": null,
+      "image": null,
+      "vision": null
     }
   },
   {
@@ -1323,15 +1269,11 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1256,
-        "rank": 88
-      },
+      "coding": null,
       "image": {
         "tier": "A",
-        "score": 1250,
-        "rank": 7
+        "score": 1251,
+        "rank": 8
       },
       "vision": null
     }
@@ -1361,11 +1303,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1358,
-        "rank": 70
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1380,11 +1318,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1194,
-        "rank": 98
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1415,44 +1349,6 @@
     "tiers": {
       "general": null,
       "coding": null,
-      "image": null,
-      "vision": null
-    }
-  },
-  {
-    "slug": "poolside--laguna-m.1",
-    "name": "Poolside: Laguna M.1",
-    "provider": "poolside",
-    "context_window": 262144,
-    "input_price": 2e-7,
-    "output_price": 4e-7,
-    "license": "closed",
-    "tiers": {
-      "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1349,
-        "rank": 73
-      },
-      "image": null,
-      "vision": null
-    }
-  },
-  {
-    "slug": "poolside--laguna-m.1:free",
-    "name": "Poolside: Laguna M.1 (free)",
-    "provider": "poolside",
-    "context_window": 262144,
-    "input_price": 0,
-    "output_price": 0,
-    "license": "closed",
-    "tiers": {
-      "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1349,
-        "rank": 73
-      },
       "image": null,
       "vision": null
     }
@@ -1507,8 +1403,8 @@
     "name": "MoonshotAI Kimi Latest",
     "provider": "~moonshotai",
     "context_window": 1048576,
-    "input_price": 0.000003,
-    "output_price": 0.000015,
+    "input_price": 0.0000029,
+    "output_price": 0.000014,
     "license": "closed",
     "tiers": {
       "general": null,
@@ -1612,16 +1508,12 @@
     "name": "Qwen: Qwen3.6 Max Preview",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 0.00000104,
-    "output_price": 0.00000624,
+    "input_price": 0.000001027,
+    "output_price": 0.000006162,
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1478,
-        "rank": 28
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1651,11 +1543,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1447,
-        "rank": 37
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1670,7 +1558,11 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": null,
+      "coding": {
+        "tier": "B",
+        "score": 1577,
+        "rank": 8
+      },
       "image": null,
       "vision": null
     }
@@ -1700,11 +1592,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "A",
-        "score": 1518,
-        "rank": 19
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1719,11 +1607,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1474,
-        "rank": 29
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1738,11 +1622,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1436,
-        "rank": 43
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1757,16 +1637,12 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1390,
-        "rank": 58
-      },
+      "coding": null,
       "image": null,
       "vision": {
         "tier": "D",
-        "score": 1278,
-        "rank": 18
+        "score": 1280,
+        "rank": 19
       }
     }
   },
@@ -1820,16 +1696,12 @@
     "name": "MoonshotAI: Kimi K2.6",
     "provider": "moonshotai",
     "context_window": 262144,
-    "input_price": 6.46e-7,
-    "output_price": 0.00000272,
+    "input_price": 6e-7,
+    "output_price": 0.00000341,
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1510,
-        "rank": 21
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1844,11 +1716,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "A",
-        "score": 1518,
-        "rank": 18
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1858,16 +1726,12 @@
     "name": "Google: Gemma 4 26B A4B ",
     "provider": "google",
     "context_window": 262144,
-    "input_price": 1.2e-7,
-    "output_price": 3.5e-7,
+    "input_price": 7e-8,
+    "output_price": 3.4e-7,
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1366,
-        "rank": 66
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1882,11 +1746,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1366,
-        "rank": 66
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1896,16 +1756,12 @@
     "name": "Google: Gemma 4 31B",
     "provider": "google",
     "context_window": 262144,
-    "input_price": 1.4e-7,
-    "output_price": 4e-7,
+    "input_price": 1e-7,
+    "output_price": 3.4e-7,
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1364,
-        "rank": 67
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1920,11 +1776,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1364,
-        "rank": 67
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1939,11 +1791,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1458,
-        "rank": 34
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1958,11 +1806,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1399,
-        "rank": 54
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -1977,11 +1821,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1239,
-        "rank": 93
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2011,11 +1851,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1374,
-        "rank": 64
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2090,11 +1926,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1398,
-        "rank": 55
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2109,16 +1941,12 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1390,
-        "rank": 58
-      },
+      "coding": null,
       "image": null,
       "vision": {
         "tier": "D",
-        "score": 1278,
-        "rank": 18
+        "score": 1280,
+        "rank": 19
       }
     }
   },
@@ -2132,16 +1960,12 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1399,
-        "rank": 53
-      },
+      "coding": null,
       "image": null,
       "vision": {
         "tier": "D",
-        "score": 1278,
-        "rank": 18
+        "score": 1280,
+        "rank": 19
       }
     }
   },
@@ -2170,11 +1994,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1435,
-        "rank": 44
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2249,16 +2069,12 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1390,
-        "rank": 58
-      },
+      "coding": null,
       "image": null,
       "vision": {
         "tier": "D",
-        "score": 1278,
-        "rank": 18
+        "score": 1280,
+        "rank": 19
       }
     }
   },
@@ -2272,11 +2088,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1166,
-        "rank": 100
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2306,11 +2118,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1256,
-        "rank": 88
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2343,7 +2151,7 @@
       "coding": null,
       "image": {
         "tier": "A",
-        "score": 1261,
+        "score": 1263,
         "rank": 5
       },
       "vision": null
@@ -2354,16 +2162,12 @@
     "name": "Qwen: Qwen3.5-35B-A3B",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 1.5e-7,
+    "input_price": 1.4e-7,
     "output_price": 0.000001,
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1250,
-        "rank": 90
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2378,11 +2182,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1357,
-        "rank": 71
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2392,16 +2192,12 @@
     "name": "Qwen: Qwen3.5-122B-A10B",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 2.6e-7,
-    "output_price": 0.00000208,
+    "input_price": 4e-7,
+    "output_price": 0.0000032,
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1359,
-        "rank": 69
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2416,11 +2212,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1238,
-        "rank": 94
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2435,11 +2227,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1409,
-        "rank": 50
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2469,11 +2257,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "A",
-        "score": 1523,
-        "rank": 17
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2503,11 +2287,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1400,
-        "rank": 52
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2522,11 +2302,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1386,
-        "rank": 61
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2543,8 +2319,8 @@
       "general": null,
       "coding": {
         "tier": "B",
-        "score": 1435,
-        "rank": 44
+        "score": 1586,
+        "rank": 7
       },
       "image": null,
       "vision": null
@@ -2570,7 +2346,7 @@
     "name": "Qwen: Qwen3 Coder Next",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 1.1e-7,
+    "input_price": 1.2e-7,
     "output_price": 8e-7,
     "license": "open",
     "tiers": {
@@ -2620,11 +2396,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1436,
-        "rank": 42
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2654,11 +2426,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1297,
-        "rank": 83
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2718,11 +2486,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1433,
-        "rank": 45
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2737,11 +2501,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1338,
-        "rank": 76
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2786,11 +2546,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1388,
-        "rank": 60
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2805,11 +2561,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1433,
-        "rank": 45
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2824,11 +2576,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1438,
-        "rank": 40
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2864,6 +2612,21 @@
     }
   },
   {
+    "slug": "openai--gpt-5.2-chat",
+    "name": "OpenAI: GPT-5.2 Chat",
+    "provider": "openai",
+    "context_window": 128000,
+    "input_price": 0.00000175,
+    "output_price": 0.000014,
+    "license": "closed",
+    "tiers": {
+      "general": null,
+      "coding": null,
+      "image": null,
+      "vision": null
+    }
+  },
+  {
     "slug": "openai--gpt-5.2-pro",
     "name": "OpenAI: GPT-5.2 Pro",
     "provider": "openai",
@@ -2873,30 +2636,22 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1419,
-        "rank": 47
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
   },
   {
-    "slug": "mistralai--devstral-2512",
-    "name": "Mistral: Devstral 2 2512",
-    "provider": "mistralai",
-    "context_window": 262144,
-    "input_price": 4e-7,
-    "output_price": 0.000002,
-    "license": "open",
+    "slug": "openai--gpt-5.2",
+    "name": "OpenAI: GPT-5.2",
+    "provider": "openai",
+    "context_window": 400000,
+    "input_price": 0.00000175,
+    "output_price": 0.000014,
+    "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1193,
-        "rank": 99
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2926,11 +2681,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1339,
-        "rank": 75
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -2960,11 +2711,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1341,
-        "rank": 74
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3054,11 +2801,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1323,
-        "rank": 80
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3118,30 +2861,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1341,
-        "rank": 74
-      },
-      "image": null,
-      "vision": null
-    }
-  },
-  {
-    "slug": "openai--gpt-5.1-chat",
-    "name": "OpenAI: GPT-5.1 Chat",
-    "provider": "openai",
-    "context_window": 128000,
-    "input_price": 0.00000125,
-    "output_price": 0.00001,
-    "license": "closed",
-    "tiers": {
-      "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1341,
-        "rank": 74
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3156,11 +2876,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1336,
-        "rank": 77
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3175,11 +2891,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1244,
-        "rank": 91
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3194,11 +2906,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1322,
-        "rank": 81
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3288,11 +2996,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1297,
-        "rank": 83
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3362,8 +3066,8 @@
     "name": "Qwen: Qwen3 VL 8B Thinking",
     "provider": "qwen",
     "context_window": 131072,
-    "input_price": 1.17e-7,
-    "output_price": 0.000001365,
+    "input_price": 1.8e-7,
+    "output_price": 0.0000021,
     "license": "open",
     "tiers": {
       "general": null,
@@ -3403,36 +3107,6 @@
     }
   },
   {
-    "slug": "openai--o3-deep-research",
-    "name": "OpenAI: o3 Deep Research",
-    "provider": "openai",
-    "context_window": 200000,
-    "input_price": 0.00001,
-    "output_price": 0.00004,
-    "license": "closed",
-    "tiers": {
-      "general": null,
-      "coding": null,
-      "image": null,
-      "vision": null
-    }
-  },
-  {
-    "slug": "openai--o4-mini-deep-research",
-    "name": "OpenAI: o4 Mini Deep Research",
-    "provider": "openai",
-    "context_window": 200000,
-    "input_price": 0.000002,
-    "output_price": 0.000008,
-    "license": "closed",
-    "tiers": {
-      "general": null,
-      "coding": null,
-      "image": null,
-      "vision": null
-    }
-  },
-  {
     "slug": "google--gemini-2.5-flash-image",
     "name": "Google: Nano Banana (Gemini 2.5 Flash Image)",
     "provider": "google",
@@ -3445,8 +3119,8 @@
       "coding": null,
       "image": {
         "tier": "B",
-        "score": 1151,
-        "rank": 25
+        "score": 1150,
+        "rank": 26
       },
       "vision": null
     }
@@ -3456,8 +3130,8 @@
     "name": "Qwen: Qwen3 VL 30B A3B Thinking",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 1.3e-7,
-    "output_price": 0.00000156,
+    "input_price": 2e-7,
+    "output_price": 0.0000024,
     "license": "open",
     "tiers": {
       "general": null,
@@ -3471,8 +3145,8 @@
     "name": "Qwen: Qwen3 VL 30B A3B Instruct",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 1.5e-7,
-    "output_price": 6e-7,
+    "input_price": 1.3e-7,
+    "output_price": 5.2e-7,
     "license": "open",
     "tiers": {
       "general": null,
@@ -3506,11 +3180,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "C",
-        "score": 1339,
-        "rank": 75
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3540,11 +3210,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1272,
-        "rank": 86
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -3584,8 +3250,8 @@
     "name": "Qwen: Qwen3 VL 235B A22B Thinking",
     "provider": "qwen",
     "context_window": 131072,
-    "input_price": 2.6e-7,
-    "output_price": 0.0000026,
+    "input_price": 9.8e-7,
+    "output_price": 0.00000395,
     "license": "open",
     "tiers": {
       "general": null,
@@ -3640,21 +3306,6 @@
     }
   },
   {
-    "slug": "openai--gpt-5-codex",
-    "name": "OpenAI: GPT-5 Codex",
-    "provider": "openai",
-    "context_window": 400000,
-    "input_price": 0.00000125,
-    "output_price": 0.00001,
-    "license": "closed",
-    "tiers": {
-      "general": null,
-      "coding": null,
-      "image": null,
-      "vision": null
-    }
-  },
-  {
     "slug": "deepseek--deepseek-v3.1-terminus",
     "name": "DeepSeek: DeepSeek V3.1 Terminus",
     "provider": "deepseek",
@@ -3689,8 +3340,8 @@
     "name": "Qwen: Qwen3 Next 80B A3B Thinking",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 9.75e-8,
-    "output_price": 7.8e-7,
+    "input_price": 1.5e-7,
+    "output_price": 0.0000012,
     "license": "open",
     "tiers": {
       "general": null,
@@ -3734,8 +3385,8 @@
     "name": "Qwen: Qwen Plus 0728 (thinking)",
     "provider": "qwen",
     "context_window": 1000000,
-    "input_price": 2.6e-7,
-    "output_price": 7.8e-7,
+    "input_price": 4e-7,
+    "output_price": 0.0000012,
     "license": "closed",
     "tiers": {
       "general": null,
@@ -3779,8 +3430,8 @@
     "name": "Qwen: Qwen3 30B A3B Thinking 2507",
     "provider": "qwen",
     "context_window": 81920,
-    "input_price": 1.3e-7,
-    "output_price": 0.00000156,
+    "input_price": 2e-7,
+    "output_price": 0.0000024,
     "license": "open",
     "tiers": {
       "general": null,
@@ -3880,21 +3531,6 @@
     }
   },
   {
-    "slug": "openai--gpt-5-chat",
-    "name": "OpenAI: GPT-5 Chat",
-    "provider": "openai",
-    "context_window": 128000,
-    "input_price": 0.00000125,
-    "output_price": 0.00001,
-    "license": "closed",
-    "tiers": {
-      "general": null,
-      "coding": null,
-      "image": null,
-      "vision": null
-    }
-  },
-  {
     "slug": "openai--gpt-5-mini",
     "name": "OpenAI: GPT-5 Mini",
     "provider": "openai",
@@ -3945,7 +3581,7 @@
     "provider": "openai",
     "context_window": 131072,
     "input_price": 3e-8,
-    "output_price": 1.4e-7,
+    "output_price": 1.3e-7,
     "license": "closed",
     "tiers": {
       "general": null,
@@ -4005,7 +3641,7 @@
     "provider": "qwen",
     "context_window": 262144,
     "input_price": 7e-8,
-    "output_price": 2.7e-7,
+    "output_price": 2.8e-7,
     "license": "open",
     "tiers": {
       "general": null,
@@ -4064,8 +3700,8 @@
     "name": "Qwen: Qwen3 235B A22B Thinking 2507",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 3e-7,
-    "output_price": 0.000003,
+    "input_price": 2.3e-7,
+    "output_price": 0.0000023,
     "license": "open",
     "tiers": {
       "general": null,
@@ -4084,11 +3720,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1272,
-        "rank": 85
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -4128,8 +3760,8 @@
     "name": "Qwen: Qwen3 235B A22B Instruct 2507",
     "provider": "qwen",
     "context_window": 262144,
-    "input_price": 9e-8,
-    "output_price": 5.5e-7,
+    "input_price": 1.495e-7,
+    "output_price": 5.98e-7,
     "license": "open",
     "tiers": {
       "general": null,
@@ -4148,11 +3780,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "B",
-        "score": 1510,
-        "rank": 21
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -4237,8 +3865,8 @@
     "name": "Mistral: Mistral Small 3.2 24B",
     "provider": "mistralai",
     "context_window": 256000,
-    "input_price": 1e-7,
-    "output_price": 3e-7,
+    "input_price": 7.5e-8,
+    "output_price": 2e-7,
     "license": "open",
     "tiers": {
       "general": null,
@@ -4275,8 +3903,8 @@
       "coding": null,
       "image": {
         "tier": "B",
-        "score": 1151,
-        "rank": 25
+        "score": 1150,
+        "rank": 26
       },
       "vision": null
     }
@@ -4291,11 +3919,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1224,
-        "rank": 96
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -4325,11 +3949,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1224,
-        "rank": 96
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -4359,11 +3979,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "A",
-        "score": 1523,
-        "rank": 17
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -4393,11 +4009,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1267,
-        "rank": 87
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -4412,11 +4024,7 @@
     "license": "closed",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1224,
-        "rank": 96
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
@@ -4737,21 +4345,6 @@
     }
   },
   {
-    "slug": "openai--gpt-4o-search-preview",
-    "name": "OpenAI: GPT-4o Search Preview",
-    "provider": "openai",
-    "context_window": 128000,
-    "input_price": 0.0000025,
-    "output_price": 0.00001,
-    "license": "closed",
-    "tiers": {
-      "general": null,
-      "coding": null,
-      "image": null,
-      "vision": null
-    }
-  },
-  {
     "slug": "rekaai--reka-flash-3",
     "name": "Reka Flash 3",
     "provider": "rekaai",
@@ -5026,8 +4619,8 @@
     "name": "DeepSeek: DeepSeek V3",
     "provider": "deepseek",
     "context_window": 163840,
-    "input_price": 2.002e-7,
-    "output_price": 8.001e-7,
+    "input_price": 2.574e-7,
+    "output_price": 0.0000010287,
     "license": "open",
     "tiers": {
       "general": null,
@@ -5064,7 +4657,7 @@
       "coding": null,
       "image": {
         "tier": "B",
-        "score": 1118,
+        "score": 1119,
         "rank": 37
       },
       "vision": null
@@ -5194,7 +4787,7 @@
     "slug": "thedrummer--unslopnemo-12b",
     "name": "TheDrummer: UnslopNemo 12B",
     "provider": "thedrummer",
-    "context_window": 32768,
+    "context_window": 1024000,
     "input_price": 4e-7,
     "output_price": 4e-7,
     "license": "closed",
@@ -5225,8 +4818,8 @@
     "name": "Qwen: Qwen2.5 7B Instruct",
     "provider": "qwen",
     "context_window": 32768,
-    "input_price": 4e-8,
-    "output_price": 1e-7,
+    "input_price": 1e-7,
+    "output_price": 2e-7,
     "license": "open",
     "tiers": {
       "general": null,
@@ -5590,11 +5183,7 @@
     "license": "open",
     "tiers": {
       "general": null,
-      "coding": {
-        "tier": "D",
-        "score": 1230,
-        "rank": 95
-      },
+      "coding": null,
       "image": null,
       "vision": null
     }
