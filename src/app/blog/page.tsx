@@ -17,6 +17,38 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "chatgpt-vs-claude-vs-gemini-2026",
+    title: "ChatGPT vs Claude vs Gemini: Which AI Is Best in 2026",
+    excerpt:
+      "A data-driven comparison of ChatGPT, Claude, and Gemini using Arena AI ELO rankings. See which model wins on reasoning, writing, coding, and everyday use.",
+    date: "August 10, 2026",
+    readTime: "7 min read",
+  },
+  {
+    slug: "best-ai-image-generators-2026",
+    title: "Best AI Image Generators Ranked for 2026",
+    excerpt:
+      "Compare the best AI image generators of 2026 by Arena ELO score. See which text-to-image models lead on photorealism, prompt adherence, and style range.",
+    date: "August 8, 2026",
+    readTime: "6 min read",
+  },
+  {
+    slug: "best-free-ai-models-2026",
+    title: "Best Free AI Models You Can Use in 2026",
+    excerpt:
+      "The best free AI models in 2026, ranked by Arena ELO score. Compare free-tier chatbots and open-weight models you can use without paying.",
+    date: "August 6, 2026",
+    readTime: "6 min read",
+  },
+  {
+    slug: "best-ai-models-vision-multimodal-2026",
+    title: "Best AI Models for Vision & Multimodal Tasks in 2026",
+    excerpt:
+      "Which AI models understand images best in 2026? Compare vision and multimodal AI by Arena ELO score for document reading, chart analysis, and visual Q&A.",
+    date: "August 4, 2026",
+    readTime: "6 min read",
+  },
+  {
     slug: "best-ranking-ai-models-2026",
     title: "Best AI Models 2026: Rankings & Tier List",
     excerpt:
