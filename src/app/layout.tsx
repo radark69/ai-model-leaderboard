@@ -98,6 +98,14 @@ export default function RootLayout({
             gtag('config', 'G-V7BKY8VY04');
           `}
         </Script>
+        {process.env.NEXT_PUBLIC_ADSENSE_CLIENT && (
+          <Script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

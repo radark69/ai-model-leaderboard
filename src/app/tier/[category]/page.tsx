@@ -6,6 +6,7 @@ import { CATEGORIES } from "@/lib/types"
 
 const BASE = "https://bestrankingai.com"
 import TierList from "@/components/TierList"
+import AdSense from "@/components/AdSense"
 import type { MetadataRoute } from "next"
 
 interface Props {
@@ -93,6 +94,8 @@ export default async function TierPage({ params }: Props) {
       </div>
       <TierList models={leaderboard} categoryLabel={cat.label} />
 
+      <AdSense slot="1234567893" layout="horizontal" className="my-8" />
+
       <section className="max-w-7xl mx-auto px-4 py-8 space-y-3 border-t border-brand-hairline mt-4">
         <h2 className="text-lg font-semibold text-brand-ink">About the {cat.label} tier list</h2>
         <p className="text-brand-ink-muted text-sm leading-relaxed">
@@ -113,10 +116,12 @@ export default async function TierPage({ params }: Props) {
           pricing, context window size, and license type. Rankings are updated weekly from the
           latest Arena AI and OpenRouter data.
         </p>
-        <p className="text-xs text-brand-ink-subtle pt-1">
-          Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
+<p className="text-xs text-brand-ink-subtle pt-1">
+          Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI & OpenRouter
         </p>
       </section>
+
+      <AdSense slot="1234567894" layout="rectangle" className="my-8 mx-auto" />
 
       <section className="max-w-7xl mx-auto px-4 pb-16">
         <h2 className="text-lg font-semibold text-brand-ink mb-4">Browse More Categories</h2>

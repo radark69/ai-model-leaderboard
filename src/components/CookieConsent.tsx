@@ -10,13 +10,21 @@ export default function CookieConsent() {
     if (!consent) setVisible(true)
   }, [])
 
+  function updateGtagConsent(adStorage: "granted" | "denied") {
+    if (typeof window !== "undefined" && window.gtag) {
+      window.gtag("consent", "update", { ad_storage: adStorage, analytics_storage: "granted" })
+    }
+  }
+
   function accept() {
     localStorage.setItem("cookie-consent", "accepted")
+    updateGtagConsent("granted")
     setVisible(false)
   }
 
   function decline() {
     localStorage.setItem("cookie-consent", "declined")
+    updateGtagConsent("denied")
     setVisible(false)
   }
 

@@ -4,6 +4,7 @@ import { CATEGORIES } from "@/lib/types"
 import HomeCards from "@/components/HomeCards"
 import SearchBar from "@/components/SearchBar"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
+import AdSense from "@/components/AdSense"
 
 export const metadata: Metadata = {
   title: "Best Ranking AI Models \u2014 Tier List & Leaderboard 2026",
@@ -147,11 +148,13 @@ export default function Home() {
             Find the <strong className="text-brand-ink">best AI</strong> for coding, image generation, vision &amp; more.
           </p>
           <SearchBar models={models} />
-          <p className="text-xs text-brand-ink-subtle mt-4">
-            Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI &amp; OpenRouter
+<p className="text-xs text-brand-ink-subtle mt-4">
+            Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI & OpenRouter
           </p>
         </div>
       </section>
+
+      <AdSense slot="1234567890" layout="horizontal" className="my-8" />
 
       <HomeCards
         topModels={topModels}
@@ -191,6 +194,8 @@ export default function Home() {
         </div>
       </section>
 
+      <AdSense slot="1234567891" layout="rectangle" className="my-8 mx-auto" />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -225,6 +230,8 @@ export default function Home() {
             </AccordionItem>
           ))}
         </Accordion>
+
+        <AdSense slot="1234567892" layout="horizontal" className="my-8" />
       </section>
     </>
   )

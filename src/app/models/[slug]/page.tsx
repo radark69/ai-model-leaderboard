@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { getModelBySlug, getModels } from "@/lib/models"
 import { CATEGORIES } from "@/lib/types"
 import ProviderIcon from "@/components/ProviderIcon"
+import AdSense from "@/components/AdSense"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -329,6 +330,8 @@ export default async function ModelDetail({ params }: Props) {
         </div>
       </div>
 
+      <AdSense slot="1234567895" layout="horizontal" className="my-8" />
+
       {similarModels.length > 0 && (
         <div className="mt-10">
           <h2 className="text-lg font-semibold text-brand-ink mb-4">
@@ -355,6 +358,8 @@ export default async function ModelDetail({ params }: Props) {
           </div>
         </div>
       )}
+
+      <AdSense slot="1234567896" layout="rectangle" className="my-8 mx-auto" />
     </div>
     </>
   )
