@@ -1,12 +1,10 @@
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
 import Script from "next/script"
 import "./globals.css"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import CookieConsent from "@/components/CookieConsent"
 
-const inter = Inter({ subsets: ["latin"] })
 
 const BASE = "https://bestrankingai.com"
 
@@ -86,7 +84,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} min-h-screen flex flex-col`}>
+      <body className="min-h-screen flex flex-col font-sans">
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-V7BKY8VY04"
           strategy="afterInteractive"
@@ -115,3 +113,4 @@ export default function RootLayout({
     </html>
   )
 }
+

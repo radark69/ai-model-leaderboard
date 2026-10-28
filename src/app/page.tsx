@@ -1,10 +1,8 @@
 import type { Metadata } from "next"
-import { getModels, getLastUpdated, getCategoryStats } from "@/lib/models"
-import { CATEGORIES } from "@/lib/types"
-import HomeCards from "@/components/HomeCards"
-import SearchBar from "@/components/SearchBar"
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
+import { getModels } from "@/lib/models"
+import Leaderboard from "@/components/Leaderboard"
 import AdSense from "@/components/AdSense"
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 
 export const metadata: Metadata = {
   title: "Best Ranking AI Models \u2014 Tier List & Leaderboard 2026",
@@ -72,167 +70,16 @@ const faqData = [
 
 export default function Home() {
   const models = getModels()
-  const topGeneral = models
-    .filter(m => m.tiers["general"] != null)
-    .sort((a, b) => (b.tiers["general"]?.score ?? 0) - (a.tiers["general"]?.score ?? 0))[0]
-
-  const generalCategory = CATEGORIES.find(c => c.id === "general")
-  const generalId = generalCategory?.id || CATEGORIES[0]?.id || "general"
-  const topModels = models
-    .filter(m => m.tiers[generalId] != null)
-    .sort((a, b) => (b.tiers[generalId]?.score ?? 0) - (a.tiers[generalId]?.score ?? 0))
-    .slice(0, 10)
-    .map((m, index) => ({
-      ...m,
-      rank: index + 1,
-      score: m.tiers[generalId]?.score ?? 0,
-    }))
-  const maxScore = topModels.length > 0 ? topModels[0].score : 1
-
-  const providerCounts: Record<string, number> = {}
-  models.forEach(m => {
-    providerCounts[m.provider] = (providerCounts[m.provider] || 0) + 1
-  })
-  const topLabs = Object.entries(providerCounts)
-    .map(([provider, count]) => ({ provider, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 10)
-  const totalModels = models.length
-  const maxCount = topLabs.length > 0 ? topLabs[0].count : 1
-
-  // Best model in each category (honest, links to each tier list)
-  const categoryLeaders = getCategoryStats()
-    .filter(c => c.topModel)
-    .map(c => {
-      const t = c.topModel!.tiers[c.id]
-      return {
-        id: c.id,
-        label: c.label,
-        slug: c.topModel!.slug,
-        name: c.topModel!.name,
-        provider: c.topModel!.provider,
-        tier: t?.tier ?? "",
-        score: t?.score ?? 0,
-      }
-    })
-
-  // Best value: top-tier (S/A) models with the lowest input price.
-  // Uses only reliable fields (tier + price); avoids the unreliable license flag.
-  const bestValue = models
-    .filter(m => {
-      const t = m.tiers[generalId]
-      return t != null && (t.tier === "S" || t.tier === "A") && m.input_price > 0
-    })
-    .sort((a, b) => a.input_price - b.input_price)
-    .slice(0, 10)
-    .map((m, index) => ({
-      slug: m.slug,
-      name: m.name,
-      provider: m.provider,
-      rank: index + 1,
-      tier: m.tiers[generalId]?.tier ?? "",
-      price: m.input_price * 1_000_000,
-    }))
-
-  return (
-    <>
-      <section className="max-w-7xl mx-auto px-4 pt-12 pb-8 relative text-center">
-        <div className="orb orb-terracotta" style={{ width: 500, height: 500, top: -200, left: '50%', transform: 'translateX(-50%)', opacity: 0.08 }} />
-        <div className="orb orb-amber" style={{ width: 350, height: 350, top: 100, right: -100, opacity: 0.06 }} />
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-b from-brand-ink via-terracotta-light to-terracotta">
-            Best Ranking AI Models
-          </h1>
-          <p className="text-brand-ink-muted text-sm md:text-base max-w-2xl mx-auto mb-8">
-            Community-driven tier list ranking 340+ AI models by real ELO scores.
-            Find the <strong className="text-brand-ink">best AI</strong> for coding, image generation, vision &amp; more.
-          </p>
-          <SearchBar models={models} />
-<p className="text-xs text-brand-ink-subtle mt-4">
-            Last updated: {getLastUpdated()} &mdash; Data refreshed weekly from Arena AI & OpenRouter
-          </p>
-        </div>
-      </section>
-
-      <AdSense slot="1234567890" layout="horizontal" className="my-8" />
-
-      <HomeCards
-        topModels={topModels}
-        topLabs={topLabs}
-        categoryLeaders={categoryLeaders}
-        bestValue={bestValue}
-        maxScore={maxScore}
-        maxCount={maxCount}
-        totalModels={totalModels}
-      />
-
-      <section className="max-w-7xl mx-auto px-4 pb-8 relative">
-        <div className="max-w-3xl">
-          <p className="text-brand-ink-muted text-sm leading-relaxed mb-3">
-            Unlike marketing benchmarks or synthetic tests, these rankings reflect how models
-            actually perform when judged by real people. Every model earns an S/A/B/C/D tier from
-            its <strong className="text-brand-ink">Arena ELO percentile</strong>:{" "}
-            <strong className="text-brand-ink">S</strong> is the top 5%,{" "}
-            <strong className="text-brand-ink">A</strong> the top 20%,{" "}
-            <strong className="text-brand-ink">B</strong> the top 50%,{" "}
-            <strong className="text-brand-ink">C</strong> the top 80%, and{" "}
-            <strong className="text-brand-ink">D</strong> the rest. Scores come straight from Arena AI
-            blind pairwise votes, refreshed weekly.
-          </p>
-          <p className="text-brand-ink-muted text-sm leading-relaxed mb-3">
-            Browse by category to find the right model for the job. Whether you are a developer
-            weighing coding assistants, a team comparing vision models, or a creator exploring
-            image generation, each model page lists its tier, ELO score, pricing, context window,
-            and license so you can compare options side by side.
-          </p>
-          <p className="text-brand-ink-muted text-sm leading-relaxed">
-            We currently track <strong className="text-brand-ink">{models.length} models</strong> across{" "}
-            <strong className="text-brand-ink">{CATEGORIES.length} categories</strong> from{" "}
-            <strong className="text-brand-ink">{topLabs.length}+ providers</strong>. Rankings shift as
-            new models ship and existing ones improve, so check back each week.
-          </p>
-        </div>
-      </section>
-
-      <AdSense slot="1234567891" layout="rectangle" className="my-8 mx-auto" />
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "@id": "https://bestrankingai.com/#faq",
-            mainEntityOfPage: "https://bestrankingai.com",
-            mainEntity: faqData.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: f.answer(topGeneral?.name ?? "the current leader"),
-              },
-            })),
-          }),
-        }}
-      />
-
-      <section className="max-w-5xl mx-auto px-4 pb-16">
-        <h2 className="text-xl font-bold text-brand-ink mb-6">
-          Frequently Asked Questions
-        </h2>
-        <Accordion type="single" collapsible className="space-y-3">
-          {faqData.map((faq, i) => (
-            <AccordionItem key={i} value={`faq-${i}`}>
-              <AccordionTrigger>{faq.question}</AccordionTrigger>
-              <AccordionContent>
-                {faq.answer(topGeneral?.name ?? "the current leader")}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-
-        <AdSense slot="1234567892" layout="horizontal" className="my-8" />
-      </section>
-    </>
-  )
+  const leader = [...models].filter(m => m.tiers.general).sort((a,b) => (b.tiers.general?.score ?? 0) - (a.tiers.general?.score ?? 0))[0]
+  return <>
+    <Leaderboard models={models} />
+    <section className="faq-section page-width">
+      <div><span className="eyebrow">THE DETAILS</span><h2>A little more clarity.</h2><p>Understand the scores behind your next choice.</p><a href="/how-it-works" className="text-link">Explore our methodology →</a></div>
+      <Accordion type="single" collapsible className="space-y-3">
+        {faqData.map((faq, i) => <AccordionItem key={i} value={`faq-${i}`}><AccordionTrigger>{faq.question}</AccordionTrigger><AccordionContent>{faq.answer(leader?.name ?? "the current leader")}</AccordionContent></AccordionItem>)}
+      </Accordion>
+    </section>
+    <AdSense slot="1234567892" layout="horizontal" className="mx-auto my-6" />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqData.map(f=>({"@type":"Question",name:f.question,acceptedAnswer:{"@type":"Answer",text:f.answer(leader?.name ?? "the current leader")}}))})}} />
+  </>
 }

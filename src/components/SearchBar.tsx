@@ -51,7 +51,8 @@ export default function SearchBar({ models }: SearchBarProps) {
         <input
           ref={inputRef}
           type="text"
-          placeholder='Search 339 models by name or provider... (Cmd+K)'
+          aria-label="Search all models"
+          placeholder={`Search all ${models.length} models…`}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setFocused(true)}
@@ -59,7 +60,7 @@ export default function SearchBar({ models }: SearchBarProps) {
           className="flex-1 bg-transparent text-brand-ink placeholder:text-brand-ink-subtle focus:outline-none text-base"
         />
         {query && (
-          <button onClick={() => { setQuery(""); inputRef.current?.focus() }} className="text-brand-ink-subtle hover:text-brand-ink transition-colors">
+          <button aria-label="Clear all-model search" onClick={() => { setQuery(""); inputRef.current?.focus() }} className="text-brand-ink-subtle hover:text-brand-ink transition-colors">
             <X size={18} />
           </button>
         )}
@@ -109,3 +110,4 @@ export default function SearchBar({ models }: SearchBarProps) {
     </div>
   )
 }
+

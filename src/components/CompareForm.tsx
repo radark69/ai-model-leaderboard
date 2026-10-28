@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import Link from "next/link"
 import type { Model } from "@/lib/types"
 import { CATEGORIES } from "@/lib/types"
@@ -12,6 +12,14 @@ export default function CompareForm({ models }: { models: Model[] }) {
   const ranked = useMemo(() => models.filter((m) => m.tiers["general"] != null), [models])
   const [slugA, setSlugA] = useState(ranked[0]?.slug ?? "")
   const [slugB, setSlugB] = useState(ranked[1]?.slug ?? "")
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const first = params.get("a")
+    const second = params.get("b")
+    if (first && models.some(m => m.slug === first)) setSlugA(first)
+    if (second && models.some(m => m.slug === second)) setSlugB(second)
+  }, [models])
 
   const a = useMemo(() => models.find((m) => m.slug === slugA), [models, slugA])
   const b = useMemo(() => models.find((m) => m.slug === slugB), [models, slugB])
@@ -108,7 +116,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
                 {a.name}
               </Link>
               <p className="flex items-center justify-center gap-1 text-xs text-brand-ink-muted mt-1">
-                <ProviderIcon provider={a.provider} size={14} />
+                <ProviderIcon provider={a.provider} modelName={a.name} size={14} />
                 {a.provider}
               </p>
             </div>
@@ -120,7 +128,7 @@ export default function CompareForm({ models }: { models: Model[] }) {
                 {b.name}
               </Link>
               <p className="flex items-center justify-center gap-1 text-xs text-brand-ink-muted mt-1">
-                <ProviderIcon provider={b.provider} size={14} />
+                <ProviderIcon provider={b.provider} modelName={b.name} size={14} />
                 {b.provider}
               </p>
             </div>
@@ -240,3 +248,4 @@ export default function CompareForm({ models }: { models: Model[] }) {
     </div>
   )
 }
+

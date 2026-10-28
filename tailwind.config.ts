@@ -10,22 +10,22 @@ const config: Config = {
       },
       colors: {
         brand: {
-          canvas: "#12100e",
-          surface: "#1c1917",
-          "surface-elevated": "#252320",
-          "surface-soft": "#1f1e1b",
-          ink: "#faf9f5",
-          "ink-muted": "#a09d96",
-          "ink-subtle": "#8a857a",
-          hairline: "#2a2724",
-          "hairline-strong": "#3a3632",
+          canvas: "#0b1020",
+          surface: "#11192c",
+          "surface-elevated": "#1b2842",
+          "surface-soft": "#16213a",
+          ink: "#f0f4ff",
+          "ink-muted": "#a5b0c8",
+          "ink-subtle": "#91a0bc",
+          hairline: "#273650",
+          "hairline-strong": "#3a4c6d",
         },
         terracotta: {
-          DEFAULT: "#cc785c",
-          light: "#e08a6e",
-          dark: "#b8654c",
-          muted: "#8c5a48",
-          glow: "rgba(204, 120, 92, 0.3)",
+          DEFAULT: "#8ea7ff",
+          light: "#b1c3ff",
+          dark: "#718ce0",
+          muted: "#647ab3",
+          glow: "rgba(142, 167, 255, 0.3)",
         },
         amber: {
           glow: "rgba(232, 165, 90, 0.3)",
@@ -40,16 +40,16 @@ const config: Config = {
         button: "8px",
       },
       boxShadow: {
-        glow: "0 0 20px rgba(204, 120, 92, 0.15)",
-        "glow-lg": "0 0 40px rgba(204, 120, 92, 0.2)",
+        glow: "0 0 20px rgba(142, 167, 255, 0.15)",
+        "glow-lg": "0 0 40px rgba(142, 167, 255, 0.2)",
         card: "0 0 0 1px rgba(42, 39, 36, 0.8)",
-        "card-hover": "0 0 0 1px rgba(204, 120, 92, 0.2), 0 4px 20px rgba(0, 0, 0, 0.3)",
-        tier: "0 0 12px rgba(204, 120, 92, 0.25)",
+        "card-hover": "0 0 0 1px rgba(142, 167, 255, 0.2), 0 4px 20px rgba(0, 0, 0, 0.3)",
+        tier: "0 0 12px rgba(142, 167, 255, 0.25)",
       },
       keyframes: {
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 0 8px rgba(204, 120, 92, 0.2)" },
-          "50%": { boxShadow: "0 0 20px rgba(204, 120, 92, 0.4)" },
+          "0%, 100%": { boxShadow: "0 0 8px rgba(142, 167, 255, 0.2)" },
+          "50%": { boxShadow: "0 0 20px rgba(142, 167, 255, 0.4)" },
         },
         shimmer: {
           "0%": { backgroundPosition: "-200% 0" },
@@ -97,3 +97,4 @@ const config: Config = {
 }
 
 export default config
+

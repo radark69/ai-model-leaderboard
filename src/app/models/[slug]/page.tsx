@@ -192,7 +192,7 @@ export default async function ModelDetail({ params }: Props) {
                   {model.name}
                 </h1>
                 <p className="flex items-center gap-1.5 text-brand-ink-muted text-sm">
-                  <ProviderIcon provider={model.provider} size={16} />
+                  <ProviderIcon provider={model.provider} modelName={model.name} size={16} />
                   {model.provider}
                 </p>
               </div>
@@ -345,7 +345,7 @@ export default async function ModelDetail({ params }: Props) {
                 className="bg-brand-surface border border-brand-hairline rounded-card p-4 hover:border-terracotta/30 hover:shadow-card-hover transition-all duration-200"
               >
                 <div className="flex items-center gap-1.5">
-                  <ProviderIcon provider={m.provider} size={14} />
+                  <ProviderIcon provider={m.provider} modelName={m.name} size={14} />
                   <div className="text-sm font-medium text-brand-ink truncate">
                     {m.name}
                   </div>
@@ -364,3 +364,4 @@ export default async function ModelDetail({ params }: Props) {
     </>
   )
 }
+

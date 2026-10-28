@@ -181,7 +181,7 @@ export default function TierList({
                       href={`/models/${model.slug}`}
                       className="flex items-center gap-2 group/link"
                     >
-                      <ProviderIcon provider={model.provider} size={18} />
+                      <ProviderIcon provider={model.provider} modelName={model.name} size={18} />
                       <div className="flex flex-col">
                         <span className="text-sm font-medium text-brand-ink group-hover/link:text-terracotta transition-colors">
                           {shortName(model.name)}
@@ -239,7 +239,7 @@ export default function TierList({
                 {i + 1}
               </span>
                 <div className="flex items-center gap-2 flex-1 min-w-0">
-                  <ProviderIcon provider={model.provider} size={16} />
+                  <ProviderIcon provider={model.provider} modelName={model.name} size={16} />
                   <div>
                     <div className="text-sm font-medium text-brand-ink truncate">
                       {shortName(model.name)}
@@ -279,3 +279,4 @@ export default function TierList({
     </div>
   )
 }
+
